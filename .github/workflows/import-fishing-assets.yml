@@ -1,0 +1,68 @@
+name: Import Fishing Frenzy source assets
+
+on:
+  push:
+    branches:
+      - fishing-frenzy-godot
+    paths:
+      - ".github/workflows/import-fishing-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-and-inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download original release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/source work/extracted
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://github.com/RancakaraGames/Gta-clone/releases/download/Vroyal/com.weile.bygame.zip" \
+            --output work/source/com.weile.bygame.zip
+          echo "e9a88483d5a45b46492a5f819cbff54213f8b0863c705d01c9c07cc382744c3a  work/source/com.weile.bygame.zip" | sha256sum --check
+          unzip -tq work/source/com.weile.bygame.zip
+          unzip -q work/source/com.weile.bygame.zip -d work/extracted
+
+      - name: Create asset inventory
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv
+          import hashlib
+          from pathlib import Path
+          root = Path("work/extracted")
+          rows = []
+          for p in sorted(root.rglob("*")):
+              if p.is_file():
+                  h = hashlib.sha256()
+                  with p.open("rb") as f:
+                      for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                          h.update(chunk)
+                  rows.append((str(p.relative_to(root)), p.stat().st_size, p.suffix.lower(), h.hexdigest()))
+          with open("work/asset_inventory.csv", "w", newline="", encoding="utf-8") as f:
+              w = csv.writer(f)
+              w.writerow(["path", "size_bytes", "extension", "sha256"])
+              w.writerows(rows)
+          print(f"Files extracted: {len(rows)}")
+          print(f"Total bytes: {sum(r[1] for r in rows)}")
+          print("Top-level entries:")
+          for p in sorted(root.iterdir()):
+              print(("DIR  " if p.is_dir() else "FILE ") + p.name)
+          PY
+
+      - name: Upload source archive and extracted assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: fishing-frenzy-source-assets
+          path: |
+            work/source/com.weile.bygame.zip
+            work/extracted/
+            work/asset_inventory.csv
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 1
