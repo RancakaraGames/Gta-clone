@@ -30,3 +30,5 @@ total_webp = sum(row[4] for row in rows)
 print(f"Total images: {len(rows)}")
 print(f"PNG source: {total_source / 1024 / 1024:.1f} MiB")
 print(f"WebP output: {total_webp / 1024 / 1024:.1f} MiB")
+
+# Source image conversion is intentionally lossless in alpha and optimized for mobile loading.
