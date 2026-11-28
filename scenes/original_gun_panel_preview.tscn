@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_-6590599819951672459_Sprite_-6590599819951672459.webp" id="1_panel"]
 [ext_resource type="Texture2D" path="res://assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_1044192680266257798_Sprite_1044192680266257798.webp" id="2_pedestal"]
 [ext_resource type="Texture2D" path="res://assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_3135977798146166293_Sprite_3135977798146166293.webp" id="3_button"]
+[ext_resource type="Script" path="res://scripts/original_gun_panel_preview.gd" id="4_script"]
 
 [node name="OriginalGunPanelPreview" type="Control"]
 layout_mode = 3
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_script")
 
 [node name="PanelRoot" type="Control" parent="."]
 layout_mode = 1
