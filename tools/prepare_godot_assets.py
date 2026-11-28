@@ -125,7 +125,7 @@ if object_inventory.exists() and component_inventory.exists():
                 mapped_rows.append([
                     row.get("bundle", ""), row.get("path_id", ""),
                     script_id, script_names.get((row.get("bundle", ""), script_id), "UNRESOLVED"),
-                    game_match.group(1) if game_match else ""
+                    ref_values.get("gameobject_path_id", "")
                 ])
     with (DEST / "unity_component_map.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
