@@ -5,10 +5,12 @@ on:
     branches:
       - fishing-frenzy-godot
     paths:
-      - ".github/workflows/extract-unity-assets-run.yml"
-      - "tools/extract_unity_assets.py"
       - "tools/prepare_godot_assets.py"
   workflow_dispatch:
+
+concurrency:
+  group: fishing-frenzy-godot-asset-import
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -45,10 +47,10 @@ jobs:
       - name: Extract Unity objects
         run: python tools/extract_unity_assets.py
 
-      - name: Prepare Godot images
+      - name: Prepare Godot assets
         run: python tools/prepare_godot_assets.py
 
-      - name: Commit imported images to project branch
+      - name: Commit imported assets to project branch
         shell: bash
         run: |
           set -euo pipefail
@@ -58,7 +60,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No asset changes to commit"
           else
-            git commit -m "Import extracted Fishing Frenzy images for Godot"
+            git commit -m "Import extracted Fishing Frenzy assets for Godot"
+            git pull --rebase origin fishing-frenzy-godot
             git push origin HEAD:fishing-frenzy-godot
           fi
 
