@@ -97,7 +97,7 @@ if object_inventory_path.exists() and script_inventory_path.exists() and ui_inve
         writer.writerows(mapped)
     print(f"Created UI asset mapping with {len(mapped)} component rows")
 
-for filename in ["unity_object_inventory.csv", "unity_script_inventory.csv", "type_summary.txt", "extraction_errors.csv"]:
+for filename in ["unity_object_inventory.csv", "unity_script_inventory.csv", "unity_hierarchy_inventory.csv", "unity_component_links.csv", "unity_skinned_mesh_inventory.csv", "unity_ui_component_inventory.csv", "type_summary.txt", "extraction_errors.csv"]:
     source_file = ROOT / filename
     if source_file.exists():
         shutil.copy2(source_file, DEST / filename)
