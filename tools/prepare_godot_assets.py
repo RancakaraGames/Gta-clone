@@ -133,6 +133,33 @@ if object_inventory.exists() and component_inventory.exists():
         writer.writerows(mapped_rows)
     print(f"Resolved {len(mapped_rows)} MonoBehaviour script references")
 
+
+# Build a readable sprite catalog that links Godot files to original Unity names.
+if object_inventory.exists():
+    sprite_rows = []
+    with object_inventory.open("r", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("type") == "Sprite" and row.get("exported_file"):
+                source_name = Path(row["exported_file"]).name
+                godot_name = source_name.rsplit(".", 1)[0] + ".webp"
+                godot_dir = "sprites"
+                target = DEST / godot_dir / godot_name
+                if target.exists():
+                    sprite_rows.append([
+                        row.get("bundle", ""), row.get("path_id", ""),
+                        row.get("object_name", ""), str(target.relative_to(Path(".")))
+                    ])
+    with (DEST / "sprite_catalog.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["bundle", "unity_path_id", "unity_sprite_name", "godot_path"])
+        writer.writerows(sprite_rows)
+    fish_rows = [row for row in sprite_rows if row[2].lower().startswith(("tj_", "fishavatar", "fish_"))]
+    with (DEST / "fish_sprite_catalog.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["bundle", "unity_path_id", "unity_sprite_name", "godot_path"])
+        writer.writerows(fish_rows)
+    print(f"Catalogued {len(sprite_rows)} original sprites; {len(fish_rows)} fish-related sprites")
+
 index_path = DEST / "asset_index.csv"
 with index_path.open("w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
