@@ -50,6 +50,7 @@ errors = []
 script_rows = []
 hierarchy_rows = []
 component_rows = []
+ui_rows = []
 counts = {}
 
 bundle_files = sorted(p for p in SOURCE.rglob("*") if p.is_file())
@@ -128,6 +129,21 @@ for bundle in bundle_files:
                     "", "", "",
                     f"script_path_id={pointer_id(script_ref)}; gameobject_path_id={pointer_id(game_object_ref)}",
                 ))
+                ui_rows.append((
+                    bundle.name, obj.path_id, str(display_name),
+                    pointer_id(script_ref), pointer_id(game_object_ref),
+                    pointer_id(getattr(data, "m_Sprite", None)),
+                    pointer_id(getattr(data, "m_Font", None)),
+                    pointer_id(getattr(data, "m_Material", None)),
+                    pointer_id(getattr(data, "m_TargetGraphic", None)),
+                    str(field(data, "m_Text")),
+                    str(field(data, "m_FontSize")),
+                    vector_text(getattr(data, "m_Color", None)),
+                    str(field(data, "m_Type")),
+                    str(field(data, "m_RaycastTarget")),
+                    str(field(data, "m_Interactable")),
+                    str(field(data, "m_Enabled")),
+                ))
 
             if typ in ("Transform", "RectTransform"):
                 game_object_ref = getattr(data, "m_GameObject", None)
@@ -171,6 +187,11 @@ with (OUT / "unity_component_links.csv").open("w", newline="", encoding="utf-8")
     w.writerow(["bundle", "gameobject_path_id", "gameobject_name", "component_path_ids"])
     w.writerows(component_rows)
 
+with (OUT / "unity_ui_component_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "component_path_id", "object_name", "script_path_id", "gameobject_path_id", "sprite_path_id", "font_path_id", "material_path_id", "target_graphic_path_id", "text_content", "font_size", "color", "image_type", "raycast_target", "interactable", "enabled"])
+    w.writerows(ui_rows)
+
 with (OUT / "extraction_errors.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["bundle", "object", "error"])
@@ -191,6 +212,7 @@ print(f"Objects inventoried: {len(rows)}")
 print(f"Script records: {len(script_rows)}")
 print(f"Hierarchy records: {len(hierarchy_rows)}")
 print(f"GameObject component records: {len(component_rows)}")
+print(f"UI component records: {len(ui_rows)}")
 print(f"Export errors: {len(errors)}")
 for typ, count in sorted(counts.items()):
     print(f"{typ}: {count}")
