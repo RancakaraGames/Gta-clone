@@ -50,3 +50,5 @@ total_output = sum(row[4] for row in rows)
 print(f"Total exported files: {len(rows)}")
 print(f"Source bytes: {total_source / 1024 / 1024:.1f} MiB")
 print(f"Godot-ready bytes: {total_output / 1024 / 1024:.1f} MiB")
+
+# Rebuild the exported Unity metadata and model/audio copies with the same source checksum.
