@@ -1,20 +1,24 @@
-# ROYAL PLAY
+# ROYALPLAY — Fishing Frenzy Mod Project
 
-Proyek lobby ROYAL PLAY untuk Godot 4.7.2.
+This repository is now the Unity workspace for the RoyalPlay modification effort.
 
-## Membuka proyek
-1. Download ZIP dari GitHub.
-2. Ekstrak ZIP.
-3. Buka Godot Project Manager.
-4. Pilih Import dan pilih file project.godot.
-5. Jalankan proyek.
+- Original game: Fishing Frenzy: Sea World
+- Engine: Unity
+- Version detected in supplied APK: 2022.3.62f2
+- Status: clean project foundation; not yet a playable reconstruction.
 
-## Struktur
-- scenes/Lobby.tscn — seluruh susunan UI dibuat sebagai node Godot yang bisa diedit di Scene Editor.
-- project.godot — pengaturan proyek.
+The supplied APK contains compiled Unity/IL2CPP data, not the original editable Unity source project. Scenes, scripts, prefabs and editable assets must be recovered or recreated where technically and legally appropriate.
 
-Lobby menggunakan node Control, Panel, ColorRect, TextureRect, Label, dan Button. Tidak ada script pembangun UI. Kamu bisa mengubah posisi, ukuran, warna, teks, dan tombol langsung dari Inspector.
+## Open
+1. Install Unity Hub and Unity Editor 2022.3.62f2 (or compatible 2022.3 LTS).
+2. Clone this repository and open its folder in Unity Hub.
+3. Gameplay is not implemented yet.
 
-Menu yang disiapkan: Domino, 2 Player Fishing, Bandar Qiu Qiu, dan Fish Royale. Tidak ada game slot.
+## Roadmap
+- [ ] Inspect APK manifest, package identifier and native libraries.
+- [ ] Inventory Unity assets and bundles.
+- [ ] Reconstruct editable project structure.
+- [ ] Apply RoyalPlay branding.
+- [ ] Build and test Android.
 
-Catatan: ini fondasi tampilan lobby. Ilustrasi final dan sistem gameplay/multiplayer belum disertakan.
+Do not commit the original APK, proprietary asset bundles, credentials or player data to this public repository. Keep your original APK backup locally.
