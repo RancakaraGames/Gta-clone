@@ -34,6 +34,11 @@ for source_kind, dest_kind, extension in [
         rows.append((source_kind, str(src), str(target), src.stat().st_size, target.stat().st_size))
     print(f"{source_kind}: copied {len(files)} files")
 
+script_inventory = ROOT / "unity_script_inventory.csv"
+if script_inventory.exists():
+    shutil.copy2(script_inventory, DEST / "unity_script_inventory.csv")
+    print("Copied Unity script/component inventory")
+
 index_path = DEST / "asset_index.csv"
 with index_path.open("w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
