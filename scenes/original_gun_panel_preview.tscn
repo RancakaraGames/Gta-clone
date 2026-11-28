@@ -19,8 +19,8 @@ layout_mode = 1
 anchors_preset = 0
 offset_left = 800.0
 offset_top = 34.0
-offset_right = 1203.0
-offset_bottom = 638.0
+offset_right = 1392.0
+offset_bottom = 922.0
 scale = Vector2(0.68, 0.68)
 custom_minimum_size = Vector2(592, 888)
 
