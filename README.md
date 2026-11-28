@@ -1,31 +1,38 @@
 # Fishing Frenzy — Godot 4 reconstruction
 
-This branch is the Godot project for rebuilding the supplied Fishing Frenzy: Sea World game. It is not a new Unity project and does not contain a direct conversion of the original compiled Unity code.
+This branch rebuilds the supplied Fishing Frenzy: Sea World game from the original Unity game-data archive. The compiled Unity/IL2CPP source code is not directly convertible to GDScript, so gameplay and scenes must be reconstructed.
 
 ## Current progress
 
-- Godot 4 project foundation and a playable touch/mouse prototype.
-- Original Unity AssetBundles downloaded and checked against the Release archive checksum.
-- 75 Unity bundles scanned; 13,677 Unity objects inventoried with no extraction errors in the successful extraction run.
+- Godot 4 foundation and a touch/mouse gameplay prototype.
+- Original archive downloaded from Release `Vroyal` and checksum-verified.
+- 75 Unity bundles scanned; 13,677 Unity objects inventoried with zero extraction errors.
 - Imported into `assets/original/`:
-  - 604 Sprite images converted to WebP.
-  - 533 Texture2D images converted to WebP.
-  - 32 Mesh exports in OBJ format.
+  - 604 Sprite images and 533 Texture2D images converted to WebP.
+  - 32 static Mesh OBJ exports.
+  - 10 SkinnedMeshRenderer OBJ geometry exports, including the original `Fish_100000308` model.
   - 3 extracted WAV audio samples.
-  - Asset mapping CSV and Unity script/component inventory.
-- Added `scenes/fish_model_preview.tscn` as a separate scene to inspect an extracted fish mesh.
+  - Unity object, transform hierarchy, component, UI, and sprite-to-file inventories.
+- Added `scenes/asset_gallery.tscn` to browse the original sprite library on Android.
+- Added `scenes/fish_308_preview.tscn` to inspect the extracted Fish308 mesh with its original base-color texture.
 
 ## Open on Android
 
-Open the folder containing `project.godot` in Godot 4. To inspect the extracted fish model, open `scenes/fish_model_preview.tscn`.
+Open the folder containing `project.godot` in Godot 4.
+
+- Main touch prototype: run the project normally.
+- Original sprite browser: open `scenes/asset_gallery.tscn`.
+- Fish308 3D preview: open `scenes/fish_308_preview.tscn`.
+
+The exported OBJ preview contains static mesh geometry only; the original 114-bone rig and animation clips still need to be rebuilt/imported for proper swimming animation.
 
 ## Remaining reconstruction work
 
-1. Identify and map the original textures/materials to the exported meshes.
-2. Rebuild the original lobby, room selection, HUD, cannon, fish movement, hit effects, and menus using the extracted art.
-3. Reimplement the gameplay and virtual coin logic in GDScript; compiled Unity/IL2CPP code is not directly convertible.
-4. Add bot opponents and test offline play before implementing multiplayer.
+1. Restore fish rigging, materials, and animation from the original Unity hierarchy.
+2. Rebuild the original fishing room, background, HUD, cannon, projectile, fish paths, hit effects, and menus.
+3. Reimplement coin spending, fish HP/rewards, bot players, and offline match flow in GDScript.
+4. Validate touch controls and performance on Android before adding multiplayer.
 
 ## Asset visibility
 
-This GitHub repository is currently public. The extracted art and audio are therefore publicly visible. Keep the repository private unless you have the rights or permission to redistribute those original game assets.
+This GitHub repository is currently public. The extracted game art and audio are therefore publicly visible. Keep the repository private unless you have the rights or permission to redistribute those original assets.
