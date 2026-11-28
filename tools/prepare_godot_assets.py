@@ -121,7 +121,6 @@ if object_inventory.exists() and component_inventory.exists():
             ref_values = dict(part.strip().split("=", 1) for part in refs.split(";") if "=" in part)
             if "script_path_id" in ref_values:
                 script_id = ref_values["script_path_id"]
-                script_id = script_match.group(1)
                 mapped_rows.append([
                     row.get("bundle", ""), row.get("path_id", ""),
                     script_id, script_names.get((row.get("bundle", ""), script_id), "UNRESOLVED"),
