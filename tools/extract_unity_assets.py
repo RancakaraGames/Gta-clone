@@ -1,7 +1,6 @@
 from pathlib import Path
 import csv
 import re
-import traceback
 import UnityPy
 
 SOURCE = Path("work/extracted/com.weile.bygame/files/Bundles")
@@ -13,8 +12,19 @@ def safe_name(value, fallback):
     value = re.sub(r"[^A-Za-z0-9._-]+", "_", value).strip("._")
     return (value[:100] or fallback)
 
+def field(data, *names):
+    for name in names:
+        value = getattr(data, name, None)
+        if value not in (None, ""):
+            return value
+    return ""
+
+def pointer_id(value):
+    return getattr(value, "path_id", "") if value else ""
+
 rows = []
 errors = []
+script_rows = []
 counts = {}
 
 bundle_files = sorted(p for p in SOURCE.rglob("*") if p.is_file())
@@ -30,6 +40,7 @@ for bundle in bundle_files:
         try:
             data = obj.read()
             obj_name = getattr(data, "name", "") or f"{typ}_{obj.path_id}"
+            display_name = field(data, "m_Name", "name") or obj_name
             name = safe_name(obj_name, f"{typ}_{obj.path_id}")
             base = OUT / typ
             base.mkdir(parents=True, exist_ok=True)
@@ -72,8 +83,26 @@ for bundle in bundle_files:
                 except Exception:
                     pass
 
-            rows.append((bundle.name, typ, obj.path_id, obj_name, exported))
+            rows.append((bundle.name, typ, obj.path_id, str(display_name), exported))
             counts[typ] = counts.get(typ, 0) + 1
+
+            if typ == "MonoScript":
+                script_rows.append((
+                    bundle.name, obj.path_id,
+                    str(field(data, "name", "m_Name")),
+                    str(field(data, "class_name", "m_ClassName")),
+                    str(field(data, "namespace", "m_Namespace")),
+                    str(field(data, "assembly_name", "m_AssemblyName")),
+                    str(field(data, "execution_order", "m_ExecutionOrder")),
+                ))
+            elif typ == "MonoBehaviour":
+                script_ref = getattr(data, "m_Script", None)
+                game_object_ref = getattr(data, "m_GameObject", None)
+                script_rows.append((
+                    bundle.name, obj.path_id, str(display_name),
+                    "", "", "",
+                    f"script_path_id={pointer_id(script_ref)}; gameobject_path_id={pointer_id(game_object_ref)}",
+                ))
         except Exception as exc:
             errors.append((bundle.name, f"{typ}:{obj.path_id}", repr(exc)))
 
@@ -81,6 +110,11 @@ with (OUT / "unity_object_inventory.csv").open("w", newline="", encoding="utf-8"
     w = csv.writer(f)
     w.writerow(["bundle", "type", "path_id", "object_name", "exported_file"])
     w.writerows(rows)
+
+with (OUT / "unity_script_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "path_id", "object_name", "class_name", "namespace", "assembly_name", "references_or_execution_order"])
+    w.writerows(script_rows)
 
 with (OUT / "extraction_errors.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
@@ -90,12 +124,14 @@ with (OUT / "extraction_errors.csv").open("w", newline="", encoding="utf-8") as 
 with (OUT / "type_summary.txt").open("w", encoding="utf-8") as f:
     f.write(f"Bundles scanned: {len(bundle_files)}\n")
     f.write(f"Objects inventoried: {len(rows)}\n")
+    f.write(f"Script records: {len(script_rows)}\n")
     f.write(f"Export errors: {len(errors)}\n\n")
     for typ, count in sorted(counts.items()):
         f.write(f"{typ}: {count}\n")
 
 print(f"Bundles scanned: {len(bundle_files)}")
 print(f"Objects inventoried: {len(rows)}")
+print(f"Script records: {len(script_rows)}")
 print(f"Export errors: {len(errors)}")
 for typ, count in sorted(counts.items()):
     print(f"{typ}: {count}")
