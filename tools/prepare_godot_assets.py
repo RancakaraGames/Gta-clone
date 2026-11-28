@@ -20,7 +20,7 @@ for source_kind, dest_kind in KINDS:
         rows.append((source_kind, str(src), str(target), src.stat().st_size, target.stat().st_size))
     print(f"{source_kind}: converted {len(files)} images")
 
-for source_kind, dest_kind in [("Mesh", "models"), ("AudioClip", "audio")]:
+for source_kind, dest_kind in [("Mesh", "models"), ("SkinnedMeshRenderer", "models/skinned"), ("AudioClip", "audio")]:
     source_dir = ROOT / source_kind
     target_dir = DEST / dest_kind
     target_dir.mkdir(parents=True, exist_ok=True)
