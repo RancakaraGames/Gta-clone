@@ -20,10 +20,7 @@ for source_kind, dest_kind in KINDS:
         rows.append((source_kind, str(src), str(target), src.stat().st_size, target.stat().st_size))
     print(f"{source_kind}: converted {len(files)} images")
 
-for source_kind, dest_kind, extension in [
-    ("Mesh", "models", ".obj"),
-    ("AudioClip", "audio", None),
-]:
+for source_kind, dest_kind in [("Mesh", "models"), ("AudioClip", "audio")]:
     source_dir = ROOT / source_kind
     target_dir = DEST / dest_kind
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -34,10 +31,15 @@ for source_kind, dest_kind, extension in [
         rows.append((source_kind, str(src), str(target), src.stat().st_size, target.stat().st_size))
     print(f"{source_kind}: copied {len(files)} files")
 
-script_inventory = ROOT / "unity_script_inventory.csv"
-if script_inventory.exists():
-    shutil.copy2(script_inventory, DEST / "unity_script_inventory.csv")
-    print("Copied Unity script/component inventory")
+for metadata_name in [
+    "unity_script_inventory.csv",
+    "unity_hierarchy_inventory.csv",
+    "unity_component_links.csv",
+]:
+    source = ROOT / metadata_name
+    if source.exists():
+        shutil.copy2(source, DEST / metadata_name)
+        print(f"Copied {metadata_name}")
 
 index_path = DEST / "asset_index.csv"
 with index_path.open("w", newline="", encoding="utf-8") as f:
@@ -50,5 +52,3 @@ total_output = sum(row[4] for row in rows)
 print(f"Total exported files: {len(rows)}")
 print(f"Source bytes: {total_source / 1024 / 1024:.1f} MiB")
 print(f"Godot-ready bytes: {total_output / 1024 / 1024:.1f} MiB")
-
-# Rebuild the exported Unity metadata and model/audio copies with the same source checksum.
