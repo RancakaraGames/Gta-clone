@@ -50,6 +50,7 @@ errors = []
 script_rows = []
 hierarchy_rows = []
 component_rows = []
+skinned_rows = []
 ui_rows = []
 counts = {}
 
@@ -131,7 +132,7 @@ for bundle in bundle_files:
                 root_bone_ref = getattr(data, "m_RootBone", None)
                 bones = getattr(data, "m_Bones", []) or []
                 materials = getattr(data, "m_Materials", []) or []
-                component_rows.append((
+                skinned_rows.append((
                     bundle.name, obj.path_id, str(display_name),
                     pointer_id(getattr(data, "m_GameObject", None)),
                     pointer_id(mesh_ref), pointer_id(root_bone_ref),
@@ -213,6 +214,11 @@ with (OUT / "unity_component_links.csv").open("w", newline="", encoding="utf-8")
     w.writerow(["bundle", "gameobject_path_id", "gameobject_name", "component_path_ids"])
     w.writerows(component_rows)
 
+with (OUT / "unity_skinned_mesh_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "renderer_path_id", "renderer_name", "gameobject_path_id", "mesh_path_id", "root_bone_path_id", "bone_count", "material_count", "exported_file"])
+    w.writerows(skinned_rows)
+
 with (OUT / "unity_ui_component_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["bundle", "component_path_id", "object_name", "script_path_id", "gameobject_path_id", "sprite_path_id", "font_path_id", "material_path_id", "target_graphic_path_id", "text_content", "font_size", "color", "image_type", "raycast_target", "interactable", "enabled"])
@@ -229,6 +235,7 @@ with (OUT / "type_summary.txt").open("w", encoding="utf-8") as f:
     f.write(f"Script records: {len(script_rows)}\n")
     f.write(f"Hierarchy records: {len(hierarchy_rows)}\n")
     f.write(f"GameObject component records: {len(component_rows)}\n")
+    f.write(f"Skinned mesh records: {len(skinned_rows)}\n")
     f.write(f"Export errors: {len(errors)}\n\n")
     for typ, count in sorted(counts.items()):
         f.write(f"{typ}: {count}\n")
@@ -238,6 +245,7 @@ print(f"Objects inventoried: {len(rows)}")
 print(f"Script records: {len(script_rows)}")
 print(f"Hierarchy records: {len(hierarchy_rows)}")
 print(f"GameObject component records: {len(component_rows)}")
+print(f"Skinned mesh records: {len(skinned_rows)}")
 print(f"UI component records: {len(ui_rows)}")
 print(f"Export errors: {len(errors)}")
 for typ, count in sorted(counts.items()):
