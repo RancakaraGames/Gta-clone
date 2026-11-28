@@ -42,6 +42,61 @@ for metadata_name in [
         shutil.copy2(source, DEST / metadata_name)
         print(f"Copied {metadata_name}")
 
+# Build a cross-bundle map from Unity UI components to their referenced sprites.
+object_inventory_path = ROOT / "unity_object_inventory.csv"
+script_inventory_path = ROOT / "unity_script_inventory.csv"
+ui_inventory_path = ROOT / "unity_ui_component_inventory.csv"
+if object_inventory_path.exists() and script_inventory_path.exists() and ui_inventory_path.exists():
+    with object_inventory_path.open(encoding="utf-8", newline="") as f:
+        object_rows = list(csv.DictReader(f))
+    with script_inventory_path.open(encoding="utf-8", newline="") as f:
+        script_rows = list(csv.DictReader(f))
+    with ui_inventory_path.open(encoding="utf-8", newline="") as f:
+        ui_rows = list(csv.DictReader(f))
+
+    gameobject_names = {
+        (row["bundle"], row["path_id"]): row["object_name"]
+        for row in object_rows if row["type"] == "GameObject"
+    }
+    script_classes = {
+        (row["bundle"], row["path_id"]): row["class_name"]
+        for row in script_rows if row["class_name"]
+    }
+    sprite_files = {}
+    for row in object_rows:
+        if row["type"] == "Sprite" and row["exported_file"]:
+            sprite_files.setdefault(
+                row["path_id"],
+                "assets/original/sprites/" + Path(row["exported_file"]).name.replace(".png", ".webp")
+            )
+
+    mapping_path = DEST / "ui_asset_mapping.csv"
+    mapped = []
+    for row in ui_rows:
+        component_class = script_classes.get((row["bundle"], row["script_path_id"]), "")
+        sprite_file = sprite_files.get(row["sprite_path_id"], "")
+        text_content = row["text_content"]
+        if component_class in {"Image", "RawImage", "Text", "LanguageText", "LanguageImage", "Button", "TextGradient", "Gradient2"} or sprite_file or text_content:
+            mapped.append((
+                row["bundle"],
+                row["gameobject_path_id"],
+                gameobject_names.get((row["bundle"], row["gameobject_path_id"]), ""),
+                component_class,
+                row["component_path_id"],
+                text_content,
+                row["sprite_path_id"],
+                sprite_file,
+                row["font_size"],
+                row["color"],
+                row["image_type"],
+                row["target_graphic_path_id"],
+            ))
+    with mapping_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["bundle", "gameobject_path_id", "gameobject_name", "component_class", "component_path_id", "text_content", "sprite_path_id", "godot_sprite_file", "font_size", "color", "image_type", "target_graphic_path_id"])
+        writer.writerows(mapped)
+    print(f"Created UI asset mapping with {len(mapped)} component rows")
+
 index_path = DEST / "asset_index.csv"
 with index_path.open("w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
