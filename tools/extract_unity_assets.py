@@ -22,9 +22,34 @@ def field(data, *names):
 def pointer_id(value):
     return getattr(value, "path_id", "") if value else ""
 
+def pointer_list(values):
+    result = []
+    for value in values or []:
+        ptr = getattr(value, "component", None)
+        if ptr is None and isinstance(value, dict):
+            ptr = value.get("component", value.get("m_Component"))
+        pid = pointer_id(ptr if ptr is not None else value)
+        if pid != "":
+            result.append(str(pid))
+    return ";".join(result)
+
+def vector_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple)):
+        return ",".join(str(x) for x in value)
+    parts = []
+    for key in ("x", "y", "z", "w"):
+        item = getattr(value, key, None)
+        if item is not None:
+            parts.append(str(item))
+    return ",".join(parts) if parts else str(value)
+
 rows = []
 errors = []
 script_rows = []
+hierarchy_rows = []
+component_rows = []
 counts = {}
 
 bundle_files = sorted(p for p in SOURCE.rglob("*") if p.is_file())
@@ -103,6 +128,26 @@ for bundle in bundle_files:
                     "", "", "",
                     f"script_path_id={pointer_id(script_ref)}; gameobject_path_id={pointer_id(game_object_ref)}",
                 ))
+
+            if typ in ("Transform", "RectTransform"):
+                game_object_ref = getattr(data, "m_GameObject", None)
+                parent_ref = getattr(data, "m_Father", None)
+                children = getattr(data, "m_Children", []) or []
+                hierarchy_rows.append((
+                    bundle.name, typ, obj.path_id,
+                    pointer_id(game_object_ref), pointer_id(parent_ref),
+                    pointer_list(children),
+                    vector_text(getattr(data, "m_LocalPosition", None)),
+                    vector_text(getattr(data, "m_LocalScale", None)),
+                    vector_text(getattr(data, "m_AnchoredPosition", None)),
+                    vector_text(getattr(data, "m_SizeDelta", None)),
+                    vector_text(getattr(data, "m_AnchorMin", None)),
+                    vector_text(getattr(data, "m_AnchorMax", None)),
+                    vector_text(getattr(data, "m_Pivot", None)),
+                ))
+            elif typ == "GameObject":
+                components = pointer_list(getattr(data, "m_Component", []))
+                component_rows.append((bundle.name, obj.path_id, str(display_name), components))
         except Exception as exc:
             errors.append((bundle.name, f"{typ}:{obj.path_id}", repr(exc)))
 
@@ -116,6 +161,16 @@ with (OUT / "unity_script_inventory.csv").open("w", newline="", encoding="utf-8"
     w.writerow(["bundle", "path_id", "object_name", "class_name", "namespace", "assembly_name", "references_or_execution_order"])
     w.writerows(script_rows)
 
+with (OUT / "unity_hierarchy_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "transform_type", "transform_path_id", "gameobject_path_id", "parent_transform_path_id", "child_transform_path_ids", "local_position", "local_scale", "anchored_position", "size_delta", "anchor_min", "anchor_max", "pivot"])
+    w.writerows(hierarchy_rows)
+
+with (OUT / "unity_component_links.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "gameobject_path_id", "gameobject_name", "component_path_ids"])
+    w.writerows(component_rows)
+
 with (OUT / "extraction_errors.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["bundle", "object", "error"])
@@ -125,6 +180,8 @@ with (OUT / "type_summary.txt").open("w", encoding="utf-8") as f:
     f.write(f"Bundles scanned: {len(bundle_files)}\n")
     f.write(f"Objects inventoried: {len(rows)}\n")
     f.write(f"Script records: {len(script_rows)}\n")
+    f.write(f"Hierarchy records: {len(hierarchy_rows)}\n")
+    f.write(f"GameObject component records: {len(component_rows)}\n")
     f.write(f"Export errors: {len(errors)}\n\n")
     for typ, count in sorted(counts.items()):
         f.write(f"{typ}: {count}\n")
@@ -132,6 +189,8 @@ with (OUT / "type_summary.txt").open("w", encoding="utf-8") as f:
 print(f"Bundles scanned: {len(bundle_files)}")
 print(f"Objects inventoried: {len(rows)}")
 print(f"Script records: {len(script_rows)}")
+print(f"Hierarchy records: {len(hierarchy_rows)}")
+print(f"GameObject component records: {len(component_rows)}")
 print(f"Export errors: {len(errors)}")
 for typ, count in sorted(counts.items()):
     print(f"{typ}: {count}")
