@@ -1,6 +1,9 @@
 extends Control
 
+@onready var view_button: Button = $PanelRoot/ViewButton
+
 func _ready() -> void:
-    # This is a visual reconstruction of the extracted Unity BgGun prefab.
-    # It is kept as a separate preview scene until the complete gameplay HUD is rebuilt.
-    pass
+    view_button.pressed.connect(_on_view_button_pressed)
+
+func _on_view_button_pressed() -> void:
+    view_button.text = "炮台信息已打开"
