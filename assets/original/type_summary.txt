@@ -3,6 +3,7 @@ Objects inventoried: 13677
 Script records: 3661
 Hierarchy records: 3038
 GameObject component records: 3038
+Skinned mesh records: 10
 Export errors: 0
 
 AnimationClip: 14
