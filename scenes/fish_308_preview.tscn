@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/original/models/skinned/25f18528e85b4768f986e02b37caa959_-176864886309172864_SkinnedMeshRenderer_-176864886309172864.obj" id="1_fish"]
+[ext_resource type="Texture2D" path="res://assets/original/textures/25f18528e85b4768f986e02b37caa959_8054339578393725072_Texture2D_8054339578393725072.webp" id="2_albedo"]
+[ext_resource type="Script" path="res://scripts/fish_308_preview.gd" id="3_preview"]
+
+[sub_resource type="StandardMaterial3D" id="Fish308_Material"]
+albedo_texture = ExtResource("2_albedo")
+roughness = 0.58
+metallic = 0.08
+
+[sub_resource type="Environment" id="Ocean_Environment"]
+background_mode = 1
+background_color = Color(0.006, 0.045, 0.095, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.3, 0.62, 0.82, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+
+[node name="Fish308Preview" type="Node3D"]
+script = ExtResource("3_preview")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Ocean_Environment")
+
+[node name="Fish308" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.72, 0.72, 0.72)
+mesh = ExtResource("1_fish")
+material_override = SubResource("Fish308_Material")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-32, -24, 0)
+light_color = Color(0.78, 0.91, 1, 1)
+light_energy = 1.5
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(-3, 2, 3)
+light_color = Color(0.2, 0.7, 1, 1)
+light_energy = 1.0
+omni_range = 8.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 0.65, 8.5)
+current = true
+fov = 45
