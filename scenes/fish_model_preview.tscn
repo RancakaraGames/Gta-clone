@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/original/models/048db0a9e3b3b1450af0f2faa81c39fa_-3094278888125415308_Mesh_-3094278888125415308.obj" id="1_fish"]
+[ext_resource type="Script" path="res://scripts/fish_model_preview.gd" id="2_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fish"]
+albedo_color = Color(0.12, 0.72, 0.86, 1)
+metallic = 0.12
+roughness = 0.38
+
+[sub_resource type="Environment" id="Environment_ocean"]
+background_mode = 1
+background_color = Color(0.008, 0.09, 0.16, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.35, 0.65, 0.78, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+
+[node name="OriginalFishPreview" type="Node3D"]
+script = ExtResource("2_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ocean")
+
+[node name="FishModel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+mesh = ExtResource("1_fish")
+material_override = SubResource("StandardMaterial3D_fish")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, -28, 0)
+light_color = Color(0.72, 0.9, 1, 1)
+light_energy = 1.6
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 0, 3.6)
+current = true
+fov = 48
