@@ -108,9 +108,35 @@ for bundle in bundle_files:
                         exported = str(target)
                 except Exception:
                     pass
+            elif typ == "SkinnedMeshRenderer":
+                try:
+                    mesh_ref = getattr(data, "m_Mesh", None)
+                    mesh_data = mesh_ref.read() if mesh_ref else None
+                    mesh_text = mesh_data.export() if mesh_data else ""
+                    if isinstance(mesh_text, str) and mesh_text.strip():
+                        mesh_dir = OUT / "SkinnedMeshRenderer"
+                        mesh_dir.mkdir(parents=True, exist_ok=True)
+                        target = mesh_dir / f"{prefix}.obj"
+                        mesh_text = mesh_text.replace("\\r\\n", "\\n")
+                        target.write_text(mesh_text, encoding="utf-8")
+                        exported = str(target)
+                except Exception as exc:
+                    errors.append((bundle.name, f"SKINNED_MESH:{obj.path_id}", repr(exc)))
 
             rows.append((bundle.name, typ, obj.path_id, str(display_name), exported))
             counts[typ] = counts.get(typ, 0) + 1
+
+            if typ == "SkinnedMeshRenderer":
+                mesh_ref = getattr(data, "m_Mesh", None)
+                root_bone_ref = getattr(data, "m_RootBone", None)
+                bones = getattr(data, "m_Bones", []) or []
+                materials = getattr(data, "m_Materials", []) or []
+                component_rows.append((
+                    bundle.name, obj.path_id, str(display_name),
+                    pointer_id(getattr(data, "m_GameObject", None)),
+                    pointer_id(mesh_ref), pointer_id(root_bone_ref),
+                    len(bones), len(materials), exported
+                ))
 
             if typ == "MonoScript":
                 script_rows.append((
