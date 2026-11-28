@@ -35,6 +35,7 @@ for metadata_name in [
     "unity_script_inventory.csv",
     "unity_hierarchy_inventory.csv",
     "unity_component_links.csv",
+    "unity_ui_component_inventory.csv",
 ]:
     source = ROOT / metadata_name
     if source.exists():
