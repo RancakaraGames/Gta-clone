@@ -12,6 +12,17 @@ This map records names found in the extracted Unity AssetBundles. It is a refere
 - Player UI: `PlayerName` and `UIChoosePlayerHead`.
 - Battle UI: `UIItem_battle_emoji` and `battleEmojiScrollView`.
 
+## Recovered prefab hierarchy
+
+The extraction also recovered 3,038 Transform/RectTransform records and 3,038 GameObject-to-component links. Useful prefab roots include:
+
+- HUD / player-related bundle: `BgGun`, `UIPersonalMain`, `BgInfomation`, `BgShenShou`, `BgShenJiang`, and `BgGodWar`.
+- Score and battle UI bundle: `UIKillFishRecord`, `UIPersonalShowCoinAdd`, `UIChoosePlayerHead`, and `UIItem_battle_emoji`.
+- Player profile / collection bundle: `Personal`, `KillFishRecord`, `UICollect`, `UICollectPopup`, and `ZhuangBan`.
+- 3D fish prefab root: `Fish308`, containing fish, weapon/ice variants, bones, and animation-related objects.
+
+Use `assets/original/unity_hierarchy_inventory.csv` and `assets/original/unity_component_links.csv` to trace parent-child transforms and component references.
+
 ## Identified Unity component types
 
 The bundle inventory includes standard Unity UI components (`Image`, `Text`, `Button`, `ScrollRect`, `Toggle`, layout groups) and project components such as:
