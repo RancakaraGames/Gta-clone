@@ -103,6 +103,36 @@ for filename in ["unity_object_inventory.csv", "unity_script_inventory.csv", "ty
         shutil.copy2(source_file, DEST / filename)
         print(f"Copied {filename}")
 
+
+# Resolve MonoBehaviour script references to their original MonoScript names.
+object_inventory = ROOT / "unity_object_inventory.csv"
+component_inventory = ROOT / "unity_script_inventory.csv"
+if object_inventory.exists() and component_inventory.exists():
+    import re
+    script_names = {}
+    with object_inventory.open("r", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("type") == "MonoScript":
+                script_names[(row.get("bundle", ""), row.get("path_id", ""))] = row.get("object_name", "")
+    mapped_rows = []
+    with component_inventory.open("r", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            refs = row.get("references_or_execution_order", "")
+            script_match = re.search(r"script_path_id=(-?\\d+)", refs)
+            game_match = re.search(r"gameobject_path_id=(-?\\d+)", refs)
+            if script_match:
+                script_id = script_match.group(1)
+                mapped_rows.append([
+                    row.get("bundle", ""), row.get("path_id", ""),
+                    script_id, script_names.get((row.get("bundle", ""), script_id), "UNRESOLVED"),
+                    game_match.group(1) if game_match else ""
+                ])
+    with (DEST / "unity_component_map.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["bundle", "component_path_id", "script_path_id", "script_name", "gameobject_path_id"])
+        writer.writerows(mapped_rows)
+    print(f"Resolved {len(mapped_rows)} MonoBehaviour script references")
+
 index_path = DEST / "asset_index.csv"
 with index_path.open("w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
