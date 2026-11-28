@@ -118,9 +118,9 @@ if object_inventory.exists() and component_inventory.exists():
     with component_inventory.open("r", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             refs = row.get("references_or_execution_order", "")
-            script_match = re.search(r"script_path_id=(-?\\d+)", refs)
-            game_match = re.search(r"gameobject_path_id=(-?\\d+)", refs)
-            if script_match:
+            ref_values = dict(part.strip().split("=", 1) for part in refs.split(";") if "=" in part)
+            if "script_path_id" in ref_values:
+                script_id = ref_values["script_path_id"]
                 script_id = script_match.group(1)
                 mapped_rows.append([
                     row.get("bundle", ""), row.get("path_id", ""),
