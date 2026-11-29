@@ -8,7 +8,7 @@ BUNDLE = "3d62f0b3be29a2a2b3e40caa72dcfb35.unity3d"
 HIERARCHY_FILE = ROOT / "unity_hierarchy_inventory.csv"
 COMPONENT_FILE = ROOT / "unity_component_links.csv"
 UI_FILE = ROOT / "ui_asset_mapping.csv"
-OUTPUT = Path("scenes/original_battle_stage.tscn")
+OUTPUT = Path("scenes/original_battle_ui_prefabs.tscn")
 
 def read_csv(path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
@@ -97,7 +97,7 @@ lines = ['[gd_scene load_steps=' + str(1 + len(textures)) + ' format=3]', '']
 for path, resource_id in textures.items():
     lines.append('[ext_resource type="Texture2D" path="' + path.replace('"', '') + '" id="' + resource_id + '"]')
 lines.append('')
-lines.append('[node name="OriginalBattleStage" type="Control"]')
+lines.append('[node name="OriginalBattleUIPrefabs" type="Control"]')
 lines.append('layout_mode = 3')
 lines.append('anchors_preset = 15')
 lines.append('anchor_right = 1.0')
@@ -175,4 +175,4 @@ for node in ordered:
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-print(f"Built {OUTPUT} from {len(ordered)} original Unity UI hierarchy nodes and {len(ui_rows)} component records")
+print(f"Built {OUTPUT} from {len(ordered)} original Unity battle-UI prefab hierarchy nodes and {len(ui_rows)} component records")
