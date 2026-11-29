@@ -1,0 +1,7553 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Texture2D" path="assets/original/sprites/7b43468dea763e7f969576d3df76b80a_6456033024857456042_Sprite_6456033024857456042.webp" id="tex17"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_-4281332391617854143_Sprite_-4281332391617854143.webp" id="tex17"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_-635684447005313867_Sprite_-635684447005313867.webp" id="tex3"]
+[ext_resource type="Texture2D" path="assets/original/sprites/7b43468dea763e7f969576d3df76b80a_-1148912143998648243_Sprite_-1148912143998648243.webp" id="tex17"]
+[ext_resource type="Texture2D" path="assets/original/sprites/7b43468dea763e7f969576d3df76b80a_8841861774213392486_Sprite_8841861774213392486.webp" id="tex18"]
+[ext_resource type="Texture2D" path="assets/original/sprites/7b43468dea763e7f969576d3df76b80a_9025875346900694456_Sprite_9025875346900694456.webp" id="tex16"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_-5203593314611782753_Sprite_-5203593314611782753.webp" id="tex7"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_-9058834119147465289_Sprite_-9058834119147465289.webp" id="tex18"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_6863766984728819768_Sprite_6863766984728819768.webp" id="tex14"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_7083043317327629219_Sprite_7083043317327629219.webp" id="tex10"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_-2434566332984837080_Sprite_-2434566332984837080.webp" id="tex16"]
+[ext_resource type="Texture2D" path="assets/original/sprites/7b43468dea763e7f969576d3df76b80a_7339132793184299370_Sprite_7339132793184299370.webp" id="tex14"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_7682965952306879502_Sprite_7682965952306879502.webp" id="tex13"]
+[ext_resource type="Texture2D" path="assets/original/sprites/372ca2a2700a7b91229cdc2652133f1b_2161956287518191260_Sprite_2161956287518191260.webp" id="tex14"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_8152608620861399423_Sprite_8152608620861399423.webp" id="tex15"]
+[ext_resource type="Texture2D" path="assets/original/sprites/372ca2a2700a7b91229cdc2652133f1b_8449671437763755551_Sprite_8449671437763755551.webp" id="tex16"]
+[ext_resource type="Texture2D" path="assets/original/sprites/dd5f0c0394e49e357f47aced1d25765a_1583148750213978536_Sprite_1583148750213978536.webp" id="tex17"]
+
+[node name="OriginalBattleStage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UIPersonlSetName_89872925" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.0
+offset_top = -356.0
+offset_right = 596.0
+offset_bottom = 356.0
+mouse_filter = 2
+
+[node name="btn_tomorrow_48343693" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = 208.5
+offset_right = 196.0
+offset_bottom = 328.5
+mouse_filter = 2
+
+[node name="UIGodWarItem_81118581" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 48.0
+offset_top = 340.6050109863281
+offset_right = 464.0
+offset_bottom = 670.6050109863281
+mouse_filter = 2
+
+[node name="UIOtherInfoTips_94325511" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="UIItem_normal_emoji_89936479" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -8.0
+offset_top = -10.0
+offset_right = 192.0
+offset_bottom = 190.0
+mouse_filter = 2
+
+[node name="btn_goLook_32864776" type="Control" parent="./UIGodWarItem_81118581"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = 61.0
+offset_right = 124.0
+offset_bottom = 149.0
+mouse_filter = 2
+
+[node name="UIPersonalShowCoinAdd_92794128" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="DiaLogBgMin_72470825" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.0
+offset_top = -356.0
+offset_right = 596.0
+offset_bottom = 356.0
+mouse_filter = 2
+
+[node name="InputField_Name_04619843" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -229.58499908447266
+offset_top = -127.18500137329102
+offset_right = 410.2249984741211
+offset_bottom = -24.53499984741211
+mouse_filter = 2
+
+[node name="UIKillFishRecord_59009332" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="UICommonPopupW1192_21829909" type="Control" parent="./DiaLogBgMin_72470825"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.0
+offset_top = -356.0
+offset_right = 596.0
+offset_bottom = 356.0
+mouse_filter = 2
+
+[node name="bq_25198235" type="Control" parent="./UIItem_normal_emoji_89936479"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="Background_10242379" type="Control" parent="./UIPersonalShowCoinAdd_92794128"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -703.0
+offset_top = -481.0
+offset_right = 703.0
+offset_bottom = 481.0
+mouse_filter = 2
+
+[node name="btn_yellow_94014373" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 15.999999046325684
+offset_top = -27.999969482421875
+offset_right = 407.9999990463257
+offset_bottom = 92.00003051757812
+mouse_filter = 2
+
+[node name="UIShenShouItem_02733805" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -308.39500427246094
+offset_right = 208.0
+offset_bottom = 24.495010375976562
+mouse_filter = 2
+
+[node name="BgBottom_36875816" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 112.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="UIItem_c_27818459" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.94000244140625
+offset_top = -84.0
+offset_right = 261.05999755859375
+offset_bottom = 84.0
+mouse_filter = 2
+
+[node name="pannel_node_66644900" type="Control" parent="./UIOtherInfoTips_94325511"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -89.0
+offset_right = 270.0
+offset_bottom = 89.0
+mouse_filter = 2
+
+[node name="BgTop2_25619128" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -112.0
+offset_right = 596.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_2_02482523" type="Control" parent="./UIShenShouItem_02733805"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0300064086914
+offset_top = -182.1850128173828
+offset_right = 232.45000457763672
+offset_bottom = 183.46498107910156
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIShenShouItem_02733805/Image_2_02482523"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Image_14085563" type="Control" parent="./btn_tomorrow_48343693"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -21.5
+offset_right = 43.5
+offset_bottom = 21.5
+mouse_filter = 2
+
+[node name="ShenShouItem_08269575" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -308.39500427246094
+offset_right = 208.0
+offset_bottom = 24.495010375976562
+mouse_filter = 2
+
+[node name="btn_blue_72900956" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -407.9999990463257
+offset_top = -27.999969482421875
+offset_right = -15.999999046325684
+offset_bottom = 92.00003051757812
+mouse_filter = 2
+
+[node name="propbg_focus_47153238" type="Control" parent="./UIItem_c_27818459"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="Text_NotHave_51500540" type="Control" parent="./UIGodWarItem_81118581"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 61.84000015258789
+offset_right = 200.0
+offset_bottom = 162.1599998474121
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./UIGodWarItem_81118581/Text_NotHave_51500540"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "未激活"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_close_42413234" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -120.0
+offset_top = -80.0
+offset_right = -24.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="btn_info_74771305" type="Control" parent="./pannel_node_66644900"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -18.0
+offset_right = 0.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="Text_Legacy_06531453" type="Control" parent="./btn_info_74771305"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -26.0
+offset_right = 55.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_info_74771305/Text_Legacy_06531453"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "详情>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="NotHave_57461406" type="Control" parent="./UIShenShouItem_02733805"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.3699975013733
+offset_top = -169.72500669956207
+offset_right = 212.7499976158142
+offset_bottom = 166.4450067281723
+mouse_filter = 2
+
+[node name="UIChoosePlayerHead_57918116" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -443.0799865722656
+offset_right = 960.0
+offset_bottom = 443.0799865722656
+mouse_filter = 2
+
+[node name="btn_title_45384623" type="Control" parent="./UIChoosePlayerHead_57918116"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -318.3999938964844
+offset_right = 120.0
+offset_bottom = -262.3999938964844
+mouse_filter = 2
+
+[node name="Image_1_16815079" type="Control" parent="./Background_10242379"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -423.0
+offset_top = -528.0
+offset_right = 423.0
+offset_bottom = -322.0
+mouse_filter = 2
+
+[node name="btn_Click_66584096" type="Control" parent="./ShenShouItem_08269575"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.9996371300076
+offset_top = -169.7265067100525
+offset_right = 208.0003628699924
+offset_bottom = 166.44350671768188
+mouse_filter = 2
+
+[node name="UICommonTipBag_41702194" type="Control" parent="./UIPersonalShowCoinAdd_92794128"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.2750244140625
+offset_top = -313.1200008392334
+offset_right = 596.2750244140625
+offset_bottom = 358.8799991607666
+mouse_filter = 2
+
+[node name="Image_1_66068308" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = 363.00498962402344
+offset_right = 0.0
+offset_bottom = 421.0349884033203
+mouse_filter = 2
+
+[node name="Image_1_61255155" type="Control" parent="./UIChoosePlayerHead_57918116"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 493.20001220703125
+offset_top = -193.9000015258789
+offset_right = 949.2000122070312
+offset_bottom = 372.0999984741211
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIChoosePlayerHead_57918116/Image_1_61255155"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex15")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="btn_share_41399245" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = 208.5
+offset_right = 196.0
+offset_bottom = 328.5
+mouse_filter = 2
+
+[node name="Have_70996582" type="Control" parent="./UIShenShouItem_02733805"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0000011920929
+offset_top = 63.36000061035156
+offset_right = 196.44000124931335
+offset_bottom = 159.44000244140625
+mouse_filter = 2
+
+[node name="Star0_10403718" type="Control" parent="./Have_70996582"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 44.700035095214844
+offset_top = 55.09498596191406
+offset_right = 76.70003509521484
+offset_bottom = 85.09498596191406
+mouse_filter = 2
+
+[node name="ShenJiangItem_21696156" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -164.99998497962952
+offset_right = 158.0
+offset_bottom = 165.00001502037048
+mouse_filter = 2
+
+[node name="txt_info_53095818" type="Control" parent="./UIPersonalShowCoinAdd_92794128"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.9000015258789
+offset_top = -439.5
+offset_right = 579.0999984741211
+offset_bottom = -384.5
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./UIPersonalShowCoinAdd_92794128/txt_info_53095818"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "基础0+首购0+特权加成0"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ShareAward_06658559" type="Control" parent="./btn_share_41399245"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 155.8000030517578
+offset_top = -96.0
+offset_right = 287.8000030517578
+offset_bottom = 36.0
+mouse_filter = 2
+
+[node name="Dressed_89319844" type="Control" parent="./UIItem_c_27818459"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_27818459/Dressed_89319844"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="showValueBg3_47915918" type="Control" parent="./Background_10242379"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.1450134217739
+offset_top = -400.2050018310547
+offset_right = 279.44501343369484
+offset_bottom = -317.7949981689453
+mouse_filter = 2
+
+[node name="UICommonPopupW1720_87331270" type="Control" parent="./UIKillFishRecord_59009332"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -476.0
+offset_right = 860.0
+offset_bottom = 476.0
+mouse_filter = 2
+
+[node name="UIChangePwd_45970362" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="btn_title_34973554" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -80.0
+offset_right = 0.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="btn_goLook_66330335" type="Control" parent="./ShenShouItem_08269575"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.20000004768372
+offset_top = 65.4000015258789
+offset_right = 121.79999995231628
+offset_bottom = 153.4000015258789
+mouse_filter = 2
+
+[node name="btn_close_25235930" type="Control" parent="./UIPersonalShowCoinAdd_92794128"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 477.0
+offset_top = -406.0
+offset_right = 573.0
+offset_bottom = -310.0
+mouse_filter = 2
+
+[node name="btn_ok_02179474" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = 208.5
+offset_right = 196.0
+offset_bottom = 328.5
+mouse_filter = 2
+
+[node name="UIItem_battle_emoji_58614245" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -8.0
+offset_top = -10.0
+offset_right = 192.0
+offset_bottom = 190.0
+mouse_filter = 2
+
+[node name="btnClick_04373165" type="Control" parent="./UIItem_normal_emoji_89936479"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="showValueBg0_06822632" type="Control" parent="./Background_10242379"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -547.9450378417969
+offset_top = -336.7949981689453
+offset_right = -252.45504760742188
+offset_bottom = -254.38499450683594
+mouse_filter = 2
+
+[node name="jian_36946882" type="Control" parent="./UIItem_battle_emoji_58614245"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -74.0
+offset_top = -59.0
+offset_right = -8.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="Image_2" type="TextureRect" parent="./UIItem_battle_emoji_58614245/jian_36946882"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex14")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="BgTop1_68698338" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -112.0
+offset_right = 596.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_27639229" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -558.6799926757812
+offset_top = -105.69999694824219
+offset_right = -240.67999267578125
+offset_bottom = -45.69999694824219
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./UIPersonlSetName_89872925/Text_27639229"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "输入昵称:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Img_NotHave_65976544" type="Control" parent="./UIGodWarItem_81118581"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -211.24500304460526
+offset_top = -170.2374951839447
+offset_right = 210.60500305891037
+offset_bottom = 165.0024950504303
+mouse_filter = 2
+
+[node name="UIUnBindPhone_37535459" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Scroll_View_79820895" type="Control" parent="./UIChoosePlayerHead_57918116"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -559.7600049972534
+offset_top = -241.24899291992188
+offset_right = 528.5000047683716
+offset_bottom = 335.0509948730469
+mouse_filter = 2
+
+[node name="Text_Legacy_03820811" type="Control" parent="./btn_tomorrow_48343693"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_tomorrow_48343693/Text_Legacy_03820811"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "明日再来"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="lock_24414170" type="Control" parent="./UIItem_c_27818459"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Placeholder_05466342" type="Control" parent="./InputField_Name_04619843"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.520009994506836
+offset_top = 7.000007629394531
+offset_right = -9.999990463256836
+offset_bottom = -5.999992370605469
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./InputField_Name_04619843/Placeholder_05466342"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "   输入新昵称"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_34431242" type="Control" parent="./UIChoosePlayerHead_57918116"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1170.2857666015625
+offset_top = -540.0
+offset_right = 1170.2857666015625
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="Image_52989675" type="Control" parent="./btn_ok_02179474"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -21.5
+offset_right = 43.5
+offset_bottom = 21.5
+mouse_filter = 2
+
+[node name="TitleText_52543363" type="Control" parent="./btn_title_34973554"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.0
+offset_top = -48.0
+offset_right = 596.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_title_34973554/TitleText_52543363"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "登录"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="cover_27279582" type="Control" parent="./UIItem_battle_emoji_58614245"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="ImageUserID_15052640" type="Control" parent="./UIKillFishRecord_59009332"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -723.0
+offset_top = 355.51000022888184
+offset_right = -59.0
+offset_bottom = 416.48999977111816
+mouse_filter = 2
+
+[node name="NotHaveText_63209655" type="Control" parent="./ShenShouItem_08269575"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.80998992919922
+offset_top = 98.3599853515625
+offset_right = 75.19001007080078
+offset_bottom = 128.3599853515625
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./ShenShouItem_08269575/NotHaveText_63209655"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "未激活"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="UIItem_37788132" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="BgTop1_71843430" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -111.99996948242188
+offset_right = 860.0
+offset_bottom = 3.0517578125e-05
+mouse_filter = 2
+
+[node name="Text_81450355" type="Control" parent="./pannel_node_66644900"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.00000762939453
+offset_top = 35.0
+offset_right = -106.00000762939453
+offset_bottom = 65.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./pannel_node_66644900/Text_81450355"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "游戏等级:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Avatar_28117600" type="Control" parent="./pannel_node_66644900"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -102.0
+offset_right = 142.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="btn_closeHead_14446524" type="Control" parent="./UIChoosePlayerHead_57918116"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 474.004638671875
+offset_top = -341.2470703125
+offset_right = 574.004638671875
+offset_bottom = -241.2470703125
+mouse_filter = 2
+
+[node name="cover_26721579" type="Control" parent="./UIItem_normal_emoji_89936479"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Have_19967207" type="Control" parent="./UIGodWarItem_81118581"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="NotHaveText_04065319" type="Control" parent="./UIShenShouItem_02733805"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.80998992919922
+offset_top = 98.3599853515625
+offset_right = 75.19001007080078
+offset_bottom = 128.3599853515625
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./UIShenShouItem_02733805/NotHaveText_04065319"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "未激活"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="UIZhuangban_33874725" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -476.0
+offset_right = 860.0
+offset_bottom = 476.0
+mouse_filter = 2
+
+[node name="Have_09621318" type="Control" parent="./ShenJiangItem_21696156"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0000011920929
+offset_top = 63.36000061035156
+offset_right = 196.44000124931335
+offset_bottom = 159.44000244140625
+mouse_filter = 2
+
+[node name="Text_Legacy_90519730" type="Control" parent="./showValueBg0_06822632"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.29499816894531
+offset_top = -28.104999542236328
+offset_right = -45.38499450683594
+offset_bottom = 28.104999542236328
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./showValueBg0_06822632/Text_Legacy_90519730"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "基础"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="focus_37309591" type="Control" parent="./UIItem_normal_emoji_89936479"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="btn_title_41624367" type="Control" parent="./DiaLogBgMin_72470825"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 200.0
+offset_top = -80.0
+offset_right = -200.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="UICommonTipBag_80460444" type="Control" parent="./UIChoosePlayerHead_57918116"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.2750244140625
+offset_top = -269.93500900268555
+offset_right = 596.2750244140625
+offset_bottom = 353.83501052856445
+mouse_filter = 2
+
+[node name="InputField_phone_89071506" type="Control" parent="./UIUnBindPhone_37535459"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = -175.61000442504883
+offset_right = 419.0
+offset_bottom = -84.9900016784668
+mouse_filter = 2
+
+[node name="BgBottom_31913277" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 112.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="BgBtn_06287316" type="Control" parent="./UICommonPopupW1192_21829909"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="text_tips1_38992614" type="Control" parent="./UIPersonlSetName_89872925"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -439.125
+offset_top = 43.63999938964844
+offset_right = 439.125
+offset_bottom = 208.36000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./UIPersonlSetName_89872925/text_tips1_38992614"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "注意事项:每天只能修改1次;长度必须在2-8个汉字或英文之间\n不得含有违规违法内容,否则封号处理。"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="propbg_27349054" type="Control" parent="./UIItem_normal_emoji_89936479"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_normal_emoji_89936479/propbg_27349054"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="img_bg_43510376" type="Control" parent="./pannel_node_66644900"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -109.0
+offset_right = 315.0
+offset_bottom = 109.0
+mouse_filter = 2
+
+[node name="Img_AwardIcon_82416380" type="Control" parent="./ShareAward_06658559"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -68.0
+offset_right = 60.0
+offset_bottom = 52.0
+mouse_filter = 2
+
+[node name="btn_yellow_00038140" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 15.99999713897705
+offset_top = -28.0
+offset_right = 407.99999713897705
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="jian_02100131" type="Control" parent="./UIItem_normal_emoji_89936479"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -74.0
+offset_top = -59.0
+offset_right = -8.0
+offset_bottom = 8.0
+mouse_filter = 2
+
+[node name="Image_2" type="TextureRect" parent="./UIItem_normal_emoji_89936479/jian_02100131"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex14")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Text_Legacy_13375802" type="Control" parent="./btn_ok_02179474"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.0
+offset_top = -33.400001525878906
+offset_right = 165.0
+offset_bottom = 33.400001525878906
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_ok_02179474/Text_Legacy_13375802"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "确认修改"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Layout_55538702" type="Control" parent="./btn_share_41399245"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = -50.0
+offset_right = 0.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="propbg_39961930" type="Control" parent="./UIItem_c_27818459"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_27818459/propbg_39961930"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="showValueBg2_50919356" type="Control" parent="./Background_10242379"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 179.95498657226562
+offset_top = -336.7949981689453
+offset_right = 548.6449890136719
+offset_bottom = -254.38499450683594
+mouse_filter = 2
+
+[node name="ImageTop2_37306141" type="Control" parent="./UICommonTipBag_41702194"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.62005615234375
+offset_top = -445.12493896484375
+offset_right = 596.2747192382812
+offset_bottom = -334.87493896484375
+mouse_filter = 2
+
+[node name="txt_name_40281665" type="Control" parent="./pannel_node_66644900"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.0
+offset_top = -51.0
+offset_right = 83.0
+offset_bottom = -21.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./pannel_node_66644900/txt_name_40281665"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WL_12345678"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="NotHave_82368665" type="Control" parent="./ShenShouItem_08269575"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.3699975013733
+offset_top = -169.72500669956207
+offset_right = 212.7499976158142
+offset_bottom = 166.4450067281723
+mouse_filter = 2
+
+[node name="Text_29401193" type="Control" parent="./pannel_node_66644900"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.00000762939453
+offset_top = -3.0
+offset_right = -106.00000762939453
+offset_bottom = 27.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./pannel_node_66644900/Text_29401193"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "最高炮倍:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_63255022" type="Control" parent="./InputField_Name_04619843"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.520009994506836
+offset_top = 7.000007629394531
+offset_right = -9.999990463256836
+offset_bottom = -5.999992370605469
+mouse_filter = 2
+
+[node name="Image_2_51350447" type="Control" parent="./ShenShouItem_08269575"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0300064086914
+offset_top = -182.1850128173828
+offset_right = 232.45000457763672
+offset_bottom = 183.46498107910156
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./ShenShouItem_08269575/Image_2_51350447"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ValueJc_92854906" type="Control" parent="./showValueBg0_06822632"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.9900016784668
+offset_top = -28.104999542236328
+offset_right = 128.5900001525879
+offset_bottom = 28.104999542236328
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./showValueBg0_06822632/ValueJc_92854906"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_92447462" type="Control" parent="./Layout_55538702"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 57.999996185302734
+offset_top = 35.0
+offset_right = 137.13513565063477
+offset_bottom = 65.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Layout_55538702/Text_Legacy_92447462"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "分享"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_title_69422340" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -80.0
+offset_right = 0.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="showValueBg1_70076256" type="Control" parent="./Background_10242379"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.9449920654297
+offset_top = -336.7949981689453
+offset_right = 112.10499572753906
+offset_bottom = -254.38499450683594
+mouse_filter = 2
+
+[node name="BgBtn_59320210" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="Image_1_15736686" type="Control" parent="./UIGodWarItem_81118581"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.13999819755554
+offset_top = -182.44999939203262
+offset_right = 232.69999814033508
+offset_bottom = 183.32999938726425
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIGodWarItem_81118581/Image_1_15736686"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="btn_close_92883824" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -120.0
+offset_top = -80.0
+offset_right = -24.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Name_64375285" type="Control" parent="./Have_70996582"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Have_70996582/Name_64375285"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "青龙"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ValueAll_16926774" type="Control" parent="./showValueBg3_47915918"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.35000076144934
+offset_top = -28.105005025836363
+offset_right = 58.55000076442957
+offset_bottom = 28.104994058636294
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./showValueBg3_47915918/ValueAll_16926774"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "鱼币总加成+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="info_03005104" type="Control" parent="./UIZhuangban_33874725"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = 112.0
+offset_right = -46.0
+offset_bottom = -16.0
+mouse_filter = 2
+
+[node name="info_96656665" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -244.61000061035156
+offset_top = 93.66999816894531
+offset_right = 244.61000061035156
+offset_bottom = 190.3300018310547
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./info_03005104/info_96656665"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "这里是道具的介绍，高端大气上档次，低调奢华有内涵！"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_26255640" type="Control" parent="./btn_title_45384623"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_title_45384623/Text_Legacy_26255640"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "选择头像"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_98992371" type="Control" parent="./Image_1_61255155"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.6300048828125
+offset_top = -252.82500457763672
+offset_right = 183.6300048828125
+offset_bottom = -163.7750015258789
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Image_1_61255155/Text_Legacy_98992371"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "选择一个霸气的头像，\n威慑全场！"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="propbg_focus_63136337" type="Control" parent="./UIItem_37788132"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="Txt_num_26685345" type="Control" parent="./ShareAward_06658559"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -8.0
+offset_right = 60.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./ShareAward_06658559/Txt_num_26685345"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "200"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="focus_07539091" type="Control" parent="./UIItem_battle_emoji_58614245"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+mouse_filter = 2
+
+[node name="img_jia_73764675" type="Control" parent="./UIItem_normal_emoji_89936479"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_normal_emoji_89936479/img_jia_73764675"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex18")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Star0_89202371" type="Control" parent="./Have_09621318"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 44.700035095214844
+offset_top = 55.09498596191406
+offset_right = 76.70003509521484
+offset_bottom = 85.09498596191406
+mouse_filter = 2
+
+[node name="Image_69240831" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -257.0
+offset_top = -355.0
+offset_right = 257.0
+offset_bottom = 361.0
+mouse_filter = 2
+
+[node name="Text_Legacy_94213248" type="Control" parent="./btn_goLook_32864776"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.60000002384186
+offset_top = -18.09999990463257
+offset_right = 81.39999997615814
+offset_bottom = 11.900000095367432
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_goLook_32864776/Text_Legacy_94213248"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看 >>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="tips_11323315" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -552.0
+offset_top = 381.3499984741211
+offset_right = 548.0
+offset_bottom = 464.6500015258789
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./UICommonPopupW1720_87331270/tips_11323315"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "记录最近10次捕获boss所得金币"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="txt_info_label_26143265" type="Control" parent="./Background_10242379"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -224.0
+offset_right = 170.0
+offset_bottom = -166.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Background_10242379/txt_info_label_26143265"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "鱼币特权总加成："
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="CircularAvatar_87801736" type="Control" parent="./UIChoosePlayerHead_57918116"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 472.239990234375
+offset_top = 245.78497314453125
+offset_right = 722.239990234375
+offset_bottom = 495.78497314453125
+mouse_filter = 2
+
+[node name="time_38105928" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -244.61000061035156
+offset_top = 191.0
+offset_right = 244.61000061035156
+offset_bottom = 241.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./info_03005104/time_38105928"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "获取时间："
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ValueSg_86699095" type="Control" parent="./showValueBg1_70076256"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -29.884998321533203
+offset_top = -28.104999542236328
+offset_right = 125.4849967956543
+offset_bottom = 28.104999542236328
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./showValueBg1_70076256/ValueSg_86699095"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_goLook_44527270" type="Control" parent="./UIShenShouItem_02733805"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.20000004768372
+offset_top = 65.4000015258789
+offset_right = 121.79999995231628
+offset_bottom = 153.4000015258789
+mouse_filter = 2
+
+[node name="BtnText_Yellow_02377356" type="Control" parent="./btn_yellow_94014373"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -0.0
+offset_right = -32.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_yellow_94014373/BtnText_Yellow_02377356"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "登录"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_1_29380537" type="Control" parent="./showValueBg0_06822632"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 162.6999969482422
+offset_top = -22.0
+offset_right = 200.6999969482422
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="FreeText_13590271" type="Control" parent="./Image_1_66068308"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -17.799999952316284
+offset_right = 80.0
+offset_bottom = 12.200000047683716
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Image_1_66068308/FreeText_13590271"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "首次免费"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Placeholder_78678956" type="Control" parent="./InputField_phone_89071506"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -10.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_phone_89071506/Placeholder_78678956"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "请输入绑定的手机号码"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_blue_67408005" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -407.99999713897705
+offset_top = -28.0
+offset_right = -15.99999713897705
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="BgTop2_12573789" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -111.99996948242188
+offset_right = 860.0
+offset_bottom = 3.0517578125e-05
+mouse_filter = 2
+
+[node name="GameObject_93210085" type="Control" parent="./UIChangePwd_45970362"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 22.419998168945312
+offset_top = -174.86000061035156
+offset_right = 122.41999816894531
+offset_bottom = -74.86000061035156
+mouse_filter = 2
+
+[node name="txt_title_42620050" type="Control" parent="./Image_1_16815079"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -25.600000381469727
+offset_right = 500.0
+offset_bottom = 4.399999618530273
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Image_1_16815079/txt_title_42620050"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "5200亿"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_05384293" type="Control" parent="./InputField_phone_89071506"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -9.999996185302734
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="btn_Click_95099822" type="Control" parent="./UIShenShouItem_02733805"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.9996371300076
+offset_top = -169.7265067100525
+offset_right = 208.0003628699924
+offset_bottom = 166.44350671768188
+mouse_filter = 2
+
+[node name="ImageTop2_79981148" type="Control" parent="./UICommonTipBag_80460444"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.62005615234375
+offset_top = -399.12493896484375
+offset_right = 596.2747192382812
+offset_bottom = -288.87493896484375
+mouse_filter = 2
+
+[node name="Scroll_View_60598976" type="Control" parent="./Background_10242379"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -561.1150000095367
+offset_top = -289.0350036621094
+offset_right = 565.1349999904633
+offset_bottom = 323.0350036621094
+mouse_filter = 2
+
+[node name="prop_17342128" type="Control" parent="./UIItem_c_27818459"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="propbg_97883075" type="Control" parent="./UIItem_battle_emoji_58614245"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_battle_emoji_58614245/propbg_97883075"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Staryellow_03755270" type="Control" parent="./Star0_89202371"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.000091552734375
+offset_top = -19.000022888183594
+offset_right = 18.999908447265625
+offset_bottom = 18.999977111816406
+mouse_filter = 2
+
+[node name="ScrollObj_09008592" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -813.2999877929688
+offset_top = -354.8349943161011
+offset_right = 813.2999877929688
+offset_bottom = 384.7149934768677
+mouse_filter = 2
+
+[node name="GunrateLevel_24813410" type="Control" parent="./Text_29401193"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -15.0
+offset_right = 168.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Text_29401193/GunrateLevel_24813410"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="img_jia_83032096" type="Control" parent="./UIItem_battle_emoji_58614245"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_battle_emoji_58614245/img_jia_83032096"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex18")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="time_02041282" type="Control" parent="./time_38105928"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.5530014038086
+offset_top = -24.999984741210938
+offset_right = 244.60700225830078
+offset_bottom = 25.000015258789062
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./time_38105928/time_02041282"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "2024.10.12  23:56"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Name_73926223" type="Control" parent="./Have_09621318"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Have_09621318/Name_73926223"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "青龙"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_unbind_51381058" type="Control" parent="./UIUnBindPhone_37535459"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = 191.60000610351562
+offset_right = 170.0
+offset_bottom = 291.6000061035156
+mouse_filter = 2
+
+[node name="Text_Legacy_35950431" type="Control" parent="./showValueBg1_70076256"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.66999816894531
+offset_top = -28.104999542236328
+offset_right = -32.72999572753906
+offset_bottom = 28.104999542236328
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./showValueBg1_70076256/Text_Legacy_35950431"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "首购"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="NotFree_02955346" type="Control" parent="./Image_1_66068308"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 20.0
+offset_top = 14.014999389648438
+offset_right = 284.0
+offset_bottom = 44.01499938964844
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Image_1_66068308/NotFree_02955346"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "需改名卡        X1"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="BtnText_Blue_43903061" type="Control" parent="./btn_blue_72900956"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -1.4999998807907104
+offset_right = -32.0
+offset_bottom = -1.5000001192092896
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_blue_72900956/BtnText_Blue_43903061"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "手机注册"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Have_94281877" type="Control" parent="./ShenShouItem_08269575"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0000011920929
+offset_top = 63.36000061035156
+offset_right = 196.44000124931335
+offset_bottom = 159.44000244140625
+mouse_filter = 2
+
+[node name="InputField_checkCode_40551771" type="Control" parent="./UIUnBindPhone_37535459"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = -0.9949989318847656
+offset_right = 419.0
+offset_bottom = 91.43500137329102
+mouse_filter = 2
+
+[node name="Image_2_47121013" type="Control" parent="./showValueBg1_70076256"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 163.0
+offset_top = -22.0
+offset_right = 201.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="lock_82947326" type="Control" parent="./UIItem_37788132"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="bq_26028140" type="Control" parent="./UIItem_battle_emoji_58614245"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="img_share_icon_57534677" type="Control" parent="./Layout_55538702"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="prop_20514131" type="Control" parent="./UIItem_37788132"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="DiaLogBgMid_02490096" type="Control" parent="./UIUnBindPhone_37535459"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -604.0
+offset_top = -396.5
+offset_right = 604.0
+offset_bottom = 396.5
+mouse_filter = 2
+
+[node name="Viewport_44262714" type="Control" parent="./Scroll_View_60598976"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = -17.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="KillRecord_77830382" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 99189.0
+offset_top = 133.28500366210938
+offset_right = 100809.0
+offset_bottom = 313.2850036621094
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UICommonPopupW1720_87331270/KillRecord_77830382"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Text_67814432" type="Control" parent="./ImageUserID_15052640"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -328.0
+offset_top = -42.30000019073486
+offset_right = -275.9700012207031
+offset_bottom = 17.699999809265137
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./ImageUserID_15052640/Text_67814432"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ID:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_95308085" type="Control" parent="./btn_goLook_66330335"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.69999980926514
+offset_top = -18.700000047683716
+offset_right = 88.30000019073486
+offset_bottom = 11.299999952316284
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_goLook_66330335/Text_Legacy_95308085"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看 >>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Name_30167348" type="Control" parent="./Have_94281877"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./Have_94281877/Name_30167348"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "青龙"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="InputField_NewPwd_27592832" type="Control" parent="./GameObject_93210085"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -281.0
+offset_top = 115.41999435424805
+offset_right = 381.0
+offset_bottom = 206.03999710083008
+mouse_filter = 2
+
+[node name="name_55508006" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.3887996673584
+offset_top = -58.61999797821045
+offset_right = 259.6112003326416
+offset_bottom = 67.21999835968018
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./info_03005104/name_55508006"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "道具名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="DiaLogBgMid_80738473" type="Control" parent="./UIChangePwd_45970362"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -604.0
+offset_top = -396.5
+offset_right = 604.0
+offset_bottom = 396.5
+mouse_filter = 2
+
+[node name="txt_level_96804383" type="Control" parent="./Text_81450355"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -17.5
+offset_right = 168.0
+offset_bottom = 17.5
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./Text_81450355/txt_level_96804383"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "26"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ImageTop1_22528807" type="Control" parent="./UICommonTipBag_41702194"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.2749938964844
+offset_top = -445.125
+offset_right = 3.035003662109375
+offset_bottom = -334.875
+mouse_filter = 2
+
+[node name="Staryellow_72040549" type="Control" parent="./Star0_10403718"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.000091552734375
+offset_top = -19.000022888183594
+offset_right = 18.999908447265625
+offset_bottom = 18.999977111816406
+mouse_filter = 2
+
+[node name="img_headFrame_tips_84032158" type="Control" parent="./Avatar_28117600"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -98.0
+offset_right = 98.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="Bgleft_58544152" type="Control" parent="./UICommonPopupW1720_87331270"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 336.0
+offset_bottom = -144.0
+mouse_filter = 2
+
+[node name="Content_53027036" type="Control" parent="./Viewport_44262714"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="btn_change_87002691" type="Control" parent="./UIChangePwd_45970362"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = 231.30999755859375
+offset_right = 170.0
+offset_bottom = 331.30999755859375
+mouse_filter = 2
+
+[node name="BtnText_Yellow_86743463" type="Control" parent="./btn_yellow_00038140"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = -3.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_yellow_00038140/BtnText_Yellow_86743463"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "登录"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_49278471" type="Control" parent="./InputField_phone_89071506"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -21.799999952316284
+offset_right = -340.0
+offset_bottom = 18.200000047683716
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_phone_89071506/Text_49278471"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "手机号码:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="BtnText_Blue_23684364" type="Control" parent="./btn_blue_67408005"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 4.76837158203125e-07
+offset_right = 0.0
+offset_bottom = -3.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_blue_67408005/BtnText_Blue_23684364"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "手机注册"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_countDown_57328782" type="Control" parent="./InputField_checkCode_40551771"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 89.0
+offset_top = -18.75
+offset_right = 320.0
+offset_bottom = 18.75
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_checkCode_40551771/Text_countDown_57328782"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "60秒后再次获取"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_2_97635585" type="Control" parent="./ShenJiangItem_21696156"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.86499786376953
+offset_top = -182.1850128173828
+offset_right = 181.28499603271484
+offset_bottom = 183.46498107910156
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./ShenJiangItem_21696156/Image_2_97635585"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="btn_changeId_24873428" type="Control" parent="./ImageUserID_15052640"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -447.5399856567383
+offset_top = -38.0
+offset_right = -375.29998779296875
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="btn_captcha_71691170" type="Control" parent="./InputField_checkCode_40551771"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 97.69999694824219
+offset_top = -54.0
+offset_right = 347.6999969482422
+offset_bottom = 46.0
+mouse_filter = 2
+
+[node name="Image_top_75778373" type="Control" parent="./DiaLogBgMid_80738473"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -604.430024413392
+offset_top = -396.92999267578125
+offset_right = 604.370024414733
+offset_bottom = -248.92999267578125
+mouse_filter = 2
+
+[node name="propbg_38195013" type="Control" parent="./UIItem_37788132"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_37788132/propbg_38195013"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Left_19867031" type="Control" parent="./UIZhuangban_33874725"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 156.99998474121094
+offset_right = 380.0
+offset_bottom = -59.99998474121094
+mouse_filter = 2
+
+[node name="Viewport_45873174" type="Control" parent="./Scroll_View_79820895"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = -17.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="btn_avatar_71143440" type="Control" parent="./CircularAvatar_87801736"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="UIVipIcon_45894513" type="Control" parent="./Avatar_28117600"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -324.0
+offset_top = -199.9499969482422
+offset_right = 188.0
+offset_bottom = 312.0500030517578
+mouse_filter = 2
+
+[node name="btn_header_06277315" type="Control" parent="./Left_19867031"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -64.0
+offset_right = 144.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Mask_00151221" type="Control" parent="./Avatar_28117600"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -66.0
+offset_right = 66.0
+offset_bottom = 66.0
+mouse_filter = 2
+
+[node name="Image_15887254" type="Control" parent="./lock_24414170"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_24414170/Image_15887254"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Image_close_00942608" type="Control" parent="./btn_closeHead_14446524"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="emojiView_52213505" type="Control" parent="./UIZhuangban_33874725"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 402.22499084472656
+offset_top = 154.0
+offset_right = -532.0049896240234
+offset_bottom = -46.0
+mouse_filter = 2
+
+[node name="lianjibuhuo_07225082" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = 23.200000762939453
+offset_right = -10.0
+offset_bottom = 85.20000076293945
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./KillRecord_77830382/lianjibuhuo_07225082"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Text_Legacy_38623996" type="Control" parent="./lianjibuhuo_07225082"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -28.0
+offset_right = 80.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./lianjibuhuo_07225082/Text_Legacy_38623996"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "连击捕获"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Star0_74015169" type="Control" parent="./Have_19967207"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -127.8995361328125
+offset_top = 168.70008850097656
+offset_right = -95.8995361328125
+offset_bottom = 198.70008850097656
+mouse_filter = 2
+
+[node name="gz_node_59429788" type="Control" parent="./Content_53027036"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -563.125
+offset_top = -62.005001068115234
+offset_right = 563.125
+offset_bottom = 62.005001068115234
+mouse_filter = 2
+
+[node name="ImageTop1_26418799" type="Control" parent="./UICommonTipBag_80460444"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -596.2749938964844
+offset_top = -399.125
+offset_right = 3.035003662109375
+offset_bottom = -288.875
+mouse_filter = 2
+
+[node name="Text_bind_32568278" type="Control" parent="./btn_unbind_51381058"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = -24.700000047683716
+offset_right = 87.0
+offset_bottom = 18.299999952316284
+mouse_filter = 2
+
+[node name="Star0_95067503" type="Control" parent="./Have_94281877"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 44.700035095214844
+offset_top = 55.09498596191406
+offset_right = 76.70003509521484
+offset_bottom = 85.09498596191406
+mouse_filter = 2
+
+[node name="GodWarName_17643064" type="Control" parent="./Have_19967207"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -199.99998664855957
+offset_top = 56.22500228881836
+offset_right = 200.00001335144043
+offset_bottom = 126.57500076293945
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Have_19967207/GodWarName_17643064"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "虎魄张飞"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="InputField_ConfirmPwd_03529781" type="Control" parent="./GameObject_93210085"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -281.0
+offset_top = 230.83999252319336
+offset_right = 381.0
+offset_bottom = 321.4599952697754
+mouse_filter = 2
+
+[node name="Text_bind_62912828" type="Control" parent="./btn_change_87002691"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -27.200000047683716
+offset_right = 92.0
+offset_bottom = 20.799999952316284
+mouse_filter = 2
+
+[node name="Image_84743479" type="Control" parent="./NotFree_02955346"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -119.04499816894531
+offset_top = -37.044986724945375
+offset_right = -44.95500183105469
+offset_bottom = 37.04500961294525
+mouse_filter = 2
+
+[node name="equiped_28407454" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = 245.39999389648438
+offset_right = 196.0
+offset_bottom = 365.3999938964844
+mouse_filter = 2
+
+[node name="Text_2_49922394" type="Control" parent="./InputField_checkCode_40551771"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -504.0
+offset_top = -22.90000009536743
+offset_right = -344.0
+offset_bottom = 17.09999990463257
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_checkCode_40551771/Text_2_49922394"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "验  证  码: "
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_1_47233177" type="Control" parent="./name_55508006"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.5
+offset_top = 69.69999694824219
+offset_right = 272.5
+offset_bottom = 81.69999694824219
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./name_55508006/Image_1_47233177"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex7")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="img_vip_46066580" type="Control" parent="./UIVipIcon_45894513"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0001220703125
+offset_top = -255.99993896484375
+offset_right = 255.9998779296875
+offset_bottom = 256.00006103515625
+mouse_filter = 2
+
+[node name="img_avatar_tips_12895269" type="Control" parent="./Mask_00151221"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -66.0
+offset_right = 66.0
+offset_bottom = 66.0
+mouse_filter = 2
+
+[node name="coins_51365303" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -610.5999755859375
+offset_top = -90.95000076293945
+offset_right = 558.5999755859375
+offset_bottom = 26.950000762939453
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./KillRecord_77830382/coins_51365303"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "009"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="fangScrollView_18039817" type="Control" parent="./UIZhuangban_33874725"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 396.0
+offset_top = 157.0
+offset_right = -556.0
+offset_bottom = -54.0
+mouse_filter = 2
+
+[node name="text_id_81600434" type="Control" parent="./ImageUserID_15052640"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = 58.5
+offset_top = -37.30001449584961
+offset_right = 58.5
+offset_bottom = 12.69998550415039
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./ImageUserID_15052640/text_id_81600434"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "900006171"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_2_08448102" type="Control" parent="./gz_node_59429788"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.9000015258789
+offset_top = -32.79999999701977
+offset_right = -91.9000015258789
+offset_bottom = 33.20000000298023
+mouse_filter = 2
+
+[node name="star_node_61212923" type="Control" parent="./Content_53027036"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -563.125
+offset_top = -62.005001068115234
+offset_right = 563.125
+offset_bottom = 62.005001068115234
+mouse_filter = 2
+
+[node name="Dressed_14405812" type="Control" parent="./UIItem_37788132"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_37788132/Dressed_14405812"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="VipLevel_52939025" type="Control" parent="./img_vip_46066580"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./img_vip_46066580/VipLevel_52939025"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="name_09367736" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -746.0
+offset_top = -73.6500015258789
+offset_right = -286.0
+offset_bottom = 9.650001525878906
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./KillRecord_77830382/name_09367736"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "魅丽牌姬"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="changScrollView_37706670" type="Control" parent="./UIZhuangban_33874725"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 396.0
+offset_top = 157.0
+offset_right = -556.0
+offset_bottom = -54.0
+mouse_filter = 2
+
+[node name="time_55805609" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 239.010009765625
+offset_top = 12.0
+offset_right = 773.010009765625
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./KillRecord_77830382/time_55805609"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "魅丽牌姬"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="dz_node_28762282" type="Control" parent="./Content_53027036"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -563.125
+offset_top = -62.005001068115234
+offset_right = 563.125
+offset_bottom = 62.005001068115234
+mouse_filter = 2
+
+[node name="txt_star_12866689" type="Control" parent="./star_node_61212923"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -24.5
+offset_right = 87.0
+offset_bottom = 25.5
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./star_node_61212923/txt_star_12866689"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_card_00250926" type="Control" parent="./Left_19867031"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -64.0
+offset_right = 144.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="huolibuhuo_65623748" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.0
+offset_top = 23.200000762939453
+offset_right = -192.0
+offset_bottom = 85.20000076293945
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./KillRecord_77830382/huolibuhuo_65623748"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex13")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Viewport_74721206" type="Control" parent="./changScrollView_37706670"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Btn_Go_90918133" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = 245.39999389648438
+offset_right = 196.0
+offset_bottom = 365.3999938964844
+mouse_filter = 2
+
+[node name="time_ex_37437057" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -276.2250061035156
+offset_top = 191.0
+offset_right = 276.2250061035156
+offset_bottom = 241.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./info_03005104/time_ex_37437057"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "使用期限：永久使用"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_92878095" type="Control" parent="./btn_title_41624367"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./btn_title_41624367/Text_Legacy_92878095"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "昵称设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_gz_47134017" type="Control" parent="./gz_node_59429788"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 269.70001220703125
+offset_top = -44.0
+offset_right = 517.7000122070312
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="btn_close_81524943" type="Control" parent="./DiaLogBgMid_80738473"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 507.29998779296875
+offset_top = -390.70001220703125
+offset_right = 607.2999877929688
+offset_bottom = -290.70001220703125
+mouse_filter = 2
+
+[node name="DiaLogBgMid_51968735" type="Control" parent="./UIZhuangban_33874725"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -476.0
+offset_right = 860.0
+offset_bottom = 476.0
+mouse_filter = 2
+
+[node name="btn_use_37937979" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = 245.39999389648438
+offset_right = 196.0
+offset_bottom = 365.3999938964844
+mouse_filter = 2
+
+[node name="tips_dz_38405713" type="Control" parent="./dz_node_28762282"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -483.8999938964844
+offset_top = -25.0
+offset_right = -323.8999938964844
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./dz_node_28762282/tips_dz_38405713"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "锻造加成"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="txt_dz_19750749" type="Control" parent="./dz_node_28762282"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -24.5
+offset_right = 87.0
+offset_bottom = 25.5
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./dz_node_28762282/txt_dz_19750749"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_dz_09960138" type="Control" parent="./dz_node_28762282"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 269.70001220703125
+offset_top = -44.0
+offset_right = 517.7000122070312
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="Text_Legacy_24732842" type="Control" parent="./showValueBg2_50919356"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.2949981689453
+offset_top = -27.102500915527344
+offset_right = 59.4949951171875
+offset_bottom = 29.102500915527344
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./showValueBg2_50919356/Text_Legacy_24732842"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "特权加成"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="image_09712603" type="Control" parent="./info_03005104"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -294.5050048828125
+offset_top = -383.0050048828125
+offset_right = 294.5050048828125
+offset_bottom = -48.55499267578125
+mouse_filter = 2
+
+[node name="Text_59231022" type="Control" parent="./InputField_NewPwd_27592832"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -9.999996185302734
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="ValueTq_69354429" type="Control" parent="./showValueBg2_50919356"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.68499755859375
+offset_top = -28.104999542236328
+offset_right = 161.68499755859375
+offset_bottom = 28.104999542236328
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./showValueBg2_50919356/ValueTq_69354429"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_emoji_10951802" type="Control" parent="./Left_19867031"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -64.0
+offset_right = 144.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Image_top_90362724" type="Control" parent="./DiaLogBgMid_02490096"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -604.430024413392
+offset_top = -396.92999267578125
+offset_right = 604.370024414733
+offset_bottom = -248.92999267578125
+mouse_filter = 2
+
+[node name="btn_close_58274716" type="Control" parent="./DiaLogBgMid_02490096"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 507.29998779296875
+offset_top = -390.70001220703125
+offset_right = 607.2999877929688
+offset_bottom = -290.70001220703125
+mouse_filter = 2
+
+[node name="TitleText_51834674" type="Control" parent="./btn_title_69422340"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -48.0
+offset_right = 860.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_title_69422340/TitleText_51834674"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "捕鱼记录"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="txt_addition_82927277" type="Control" parent="./txt_info_label_26143265"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = 393.0
+offset_top = -29.0
+offset_right = 1393.0
+offset_bottom = 29.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./txt_info_label_26143265/txt_addition_82927277"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_1_94006720" type="Control" parent="./gz_node_59429788"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.6399877071381
+offset_top = -59.18250119686127
+offset_right = 545.4599878787994
+offset_bottom = 62.00750124454498
+mouse_filter = 2
+
+[node name="Label_28875393" type="Control" parent="./InputField_NewPwd_27592832"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -21.799999952316284
+offset_right = -340.0
+offset_bottom = 18.200000047683716
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_NewPwd_27592832/Label_28875393"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "设置密码:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_frame_01268343" type="Control" parent="./Left_19867031"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -64.0
+offset_right = 144.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Placeholder_89137421" type="Control" parent="./InputField_checkCode_40551771"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -10.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_checkCode_40551771/Placeholder_89137421"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "请输入验证码"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Txt_Go_01210249" type="Control" parent="./Btn_Go_90918133"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = -40.0
+offset_right = 172.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Btn_Go_90918133/Txt_Go_01210249"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "前往获取"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="headertitle_18831110" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -48.0
+offset_right = 0.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./DiaLogBgMid_51968735/headertitle_18831110"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "头像"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="emoji_04770806" type="Control" parent="./image_09712603"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="txt_gz_56149486" type="Control" parent="./gz_node_59429788"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -24.5
+offset_right = 87.0
+offset_bottom = 25.5
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./gz_node_59429788/txt_gz_56149486"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_blow_05995726" type="Control" parent="./DiaLogBgMid_80738473"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -603.9999944120646
+offset_top = 296.6000061035156
+offset_right = 604.3000544160604
+offset_bottom = 396.6000061035156
+mouse_filter = 2
+
+[node name="img_avatarFrame_88500594" type="Control" parent="./CircularAvatar_87801736"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.4274982213974
+offset_top = -113.12499786913395
+offset_right = 110.66249811649323
+offset_bottom = 113.60499785840511
+mouse_filter = 2
+
+[node name="sj_node_32320292" type="Control" parent="./Content_53027036"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 134.01001358032227
+offset_right = 1126.25
+offset_bottom = 258.02001571655273
+mouse_filter = 2
+
+[node name="zctitle_63640048" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -48.000030517578125
+offset_right = 0.0
+offset_bottom = 47.999969482421875
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./DiaLogBgMid_51968735/zctitle_63640048"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "资产框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="txt_74767428" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 411.1000061035156
+offset_top = -73.6500015258789
+offset_right = 772.8999938964844
+offset_bottom = 9.650001525878906
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./KillRecord_77830382/txt_74767428"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "捕获时间"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_blow_21183218" type="Control" parent="./DiaLogBgMid_02490096"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -603.9999944120646
+offset_top = 296.6000061035156
+offset_right = 604.3000544160604
+offset_bottom = 396.6000061035156
+mouse_filter = 2
+
+[node name="equip_node_69306011" type="Control" parent="./Content_53027036"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 402.03003311157227
+offset_right = 1126.25
+offset_bottom = 526.0400352478027
+mouse_filter = 2
+
+[node name="btn_title_54305925" type="Control" parent="./DiaLogBgMid_02490096"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.40000009536743
+offset_top = -366.70001220703125
+offset_right = 110.59999990463257
+offset_bottom = -316.70001220703125
+mouse_filter = 2
+
+[node name="Text_Legacy_47672154" type="Control" parent="./btn_goLook_44527270"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.69999980926514
+offset_top = -18.700000047683716
+offset_right = 88.30000019073486
+offset_bottom = 11.299999952316284
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_goLook_44527270/Text_Legacy_47672154"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看 >>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Staryellow_93170709" type="Control" parent="./Star0_74015169"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.000091552734375
+offset_top = -19.000022888183594
+offset_right = 18.999908447265625
+offset_bottom = 18.999977111816406
+mouse_filter = 2
+
+[node name="btn_title_80737169" type="Control" parent="./DiaLogBgMid_80738473"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.40000009536743
+offset_top = -368.20001220703125
+offset_right = 123.59999990463257
+offset_bottom = -315.20001220703125
+mouse_filter = 2
+
+[node name="emojiImage_38858038" type="Control" parent="./emoji_04770806"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.36000061035156
+offset_top = -56.11000061035156
+offset_right = 155.36000061035156
+offset_bottom = 106.11000061035156
+mouse_filter = 2
+
+[node name="Background_89241372" type="Control" parent="./btn_frame_01268343"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./btn_frame_01268343/Background_89241372"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Placeholder_37008576" type="Control" parent="./InputField_ConfirmPwd_03529781"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -10.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_ConfirmPwd_03529781/Placeholder_37008576"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "确认密码"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="fang_92838663" type="Control" parent="./image_09712603"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="tips_star_87409034" type="Control" parent="./star_node_61212923"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -483.8999938964844
+offset_top = -25.0
+offset_right = -323.8999938964844
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./star_node_61212923/tips_star_87409034"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "星辰加成"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="tips_gz_35089116" type="Control" parent="./gz_node_59429788"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -483.8999938964844
+offset_top = -25.0
+offset_right = -323.8999938964844
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./gz_node_59429788/tips_gz_35089116"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "贵族加成"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Placeholder_64466327" type="Control" parent="./InputField_NewPwd_27592832"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -10.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_NewPwd_27592832/Placeholder_64466327"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "请输入新密码"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="InputField_Password_77125509" type="Control" parent="./GameObject_93210085"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -281.0
+offset_top = 0.0
+offset_right = 381.0
+offset_bottom = 90.62000274658203
+mouse_filter = 2
+
+[node name="btn_close_64393779" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -120.0
+offset_top = -34.0
+offset_right = -24.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="Image_2_14827270" type="Control" parent="./star_node_61212923"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.9000015258789
+offset_top = -32.79999999701977
+offset_right = -91.9000015258789
+offset_bottom = 33.20000000298023
+mouse_filter = 2
+
+[node name="Image_1_87148550" type="Control" parent="./dz_node_28762282"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.6399877071381
+offset_top = -59.18250119686127
+offset_right = 545.4599878787994
+offset_bottom = 62.00750124454498
+mouse_filter = 2
+
+[node name="btn_sj_49839401" type="Control" parent="./sj_node_32320292"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 269.70001220703125
+offset_top = -44.0
+offset_right = 517.7000122070312
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="btn_star_02379027" type="Control" parent="./star_node_61212923"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 269.70001220703125
+offset_top = -44.0
+offset_right = 517.7000122070312
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="Image_close_79729042" type="Control" parent="./btn_close_58274716"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Image_01366819" type="Control" parent="./btn_captcha_71691170"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.79999995231628
+offset_top = 18.600000381469727
+offset_right = 86.20000004768372
+offset_bottom = 22.600000381469727
+mouse_filter = 2
+
+[node name="chang_88655023" type="Control" parent="./image_09712603"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -82.0
+offset_right = 200.0
+offset_bottom = 82.0
+mouse_filter = 2
+
+[node name="Text_checkCode_67915289" type="Control" parent="./btn_captcha_71691170"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -28.0
+offset_right = 110.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_captcha_71691170/Text_checkCode_67915289"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "获取验证码"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_59196137" type="Control" parent="./InputField_checkCode_40551771"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -10.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Background_80168775" type="Control" parent="./btn_header_06277315"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./btn_header_06277315/Background_80168775"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Label_31623175" type="Control" parent="./InputField_Password_77125509"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -21.799999952316284
+offset_right = -340.0
+offset_bottom = 18.200000047683716
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_Password_77125509/Label_31623175"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "原密码:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_1_87991610" type="Control" parent="./dz_node_28762282"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -517.6000061035156
+offset_top = -10.799999997019768
+offset_right = -497.6000061035156
+offset_bottom = 11.200000002980232
+mouse_filter = 2
+
+[node name="Staryellow_81173221" type="Control" parent="./Star0_95067503"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.000091552734375
+offset_top = -19.000022888183594
+offset_right = 18.999908447265625
+offset_bottom = 18.999977111816406
+mouse_filter = 2
+
+[node name="tips_equip_24652781" type="Control" parent="./equip_node_69306011"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -483.8999938964844
+offset_top = -25.0
+offset_right = -323.8999938964844
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./equip_node_69306011/tips_equip_24652781"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "炮台翅膀加成"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="header_82252764" type="Control" parent="./fang_92838663"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -98.0
+offset_right = 98.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="Background_13561058" type="Control" parent="./btn_emoji_10951802"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./btn_emoji_10951802/Background_13561058"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="count_43556203" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -745.8941955566406
+offset_top = 8.349998474121094
+offset_right = -384.0942077636719
+offset_bottom = 91.6500015258789
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./KillRecord_77830382/count_43556203"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "x14200"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="bottombg_67136089" type="Control" parent="./KillRecord_77830382"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -800.0
+offset_top = 18.75
+offset_right = 800.0
+offset_bottom = 83.75
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./KillRecord_77830382/bottombg_67136089"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex14")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Label_24675915" type="Control" parent="./InputField_ConfirmPwd_03529781"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -21.799999952316284
+offset_right = -340.0
+offset_bottom = 18.200000047683716
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_ConfirmPwd_03529781/Label_24675915"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "确认密码:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_87309241" type="Control" parent="./InputField_Password_77125509"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -9.999996185302734
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_2_10029505" type="Control" parent="./sj_node_32320292"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.9000015258789
+offset_top = -32.79999999701977
+offset_right = -91.9000015258789
+offset_bottom = 33.20000000298023
+mouse_filter = 2
+
+[node name="rightContent_45887715" type="Control" parent="./Viewport_74721206"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -0.0
+offset_top = -728.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_71248867" type="Control" parent="./lock_82947326"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_82947326/Image_71248867"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Viewport_84227481" type="Control" parent="./emojiView_52213505"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_2_67110449" type="Control" parent="./dz_node_28762282"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.9000015258789
+offset_top = -32.79999999701977
+offset_right = -91.9000015258789
+offset_bottom = 33.20000000298023
+mouse_filter = 2
+
+[node name="Image_1_93951899" type="Control" parent="./star_node_61212923"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.6399877071381
+offset_top = -59.18250119686127
+offset_right = 545.4599878787994
+offset_bottom = 62.00750124454498
+mouse_filter = 2
+
+[node name="Image_63427937" type="Control" parent="./btn_changeId_24873428"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.40000009536743
+offset_top = -27.5
+offset_right = 20.59999990463257
+offset_bottom = 20.5
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./btn_changeId_24873428/Image_63427937"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="bg_59571730" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -840.0
+offset_top = -433.0
+offset_right = 840.0
+offset_bottom = 433.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./DiaLogBgMid_51968735/bg_59571730"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex10")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Text_Legacy_46186211" type="Control" parent="./btn_dz_09960138"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.99999237060547
+offset_top = -15.0
+offset_right = 80.00000762939453
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_dz_09960138/Text_Legacy_46186211"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="CoinRoot_29938045" type="Control" parent="./chang_88655023"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -82.0
+offset_right = 192.0
+offset_bottom = 82.0
+mouse_filter = 2
+
+[node name="Image_1_99390344" type="Control" parent="./star_node_61212923"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -517.6000061035156
+offset_top = -10.799999997019768
+offset_right = -497.6000061035156
+offset_bottom = 11.200000002980232
+mouse_filter = 2
+
+[node name="zs_node_83794005" type="Control" parent="./Content_53027036"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -563.125
+offset_top = -62.005001068115234
+offset_right = 563.125
+offset_bottom = 62.005001068115234
+mouse_filter = 2
+
+[node name="Image_close_76144970" type="Control" parent="./btn_close_81524943"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -26.0
+offset_right = 26.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Image_1_08772399" type="Control" parent="./gz_node_59429788"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -517.6000061035156
+offset_top = -10.799999997019768
+offset_right = -497.6000061035156
+offset_bottom = 11.200000002980232
+mouse_filter = 2
+
+[node name="Checkmark_13450978" type="Control" parent="./Background_13561058"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./Background_13561058/Checkmark_13450978"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex18")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="GameObject_16356710" type="Control" parent="./equiped_28407454"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = -40.0
+offset_right = 172.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./equiped_28407454/GameObject_16356710"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "装备中"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="UIItem_c_4_52799012" type="Control" parent="./rightContent_45887715"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 32.0
+offset_top = 376.0
+offset_right = 376.0
+offset_bottom = 544.0
+mouse_filter = 2
+
+[node name="emojititle_09559045" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -48.000030517578125
+offset_right = 0.0
+offset_bottom = 47.999969482421875
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./DiaLogBgMid_51968735/emojititle_09559045"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "资产框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_zc_15884439" type="Control" parent="./Left_19867031"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -64.0
+offset_right = 144.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Background_18476756" type="Control" parent="./btn_zc_15884439"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./btn_zc_15884439/Background_18476756"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Placeholder_04719623" type="Control" parent="./InputField_Password_77125509"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -10.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./InputField_Password_77125509/Placeholder_04719623"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "请输入原密码"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_45442996" type="Control" parent="./btn_gz_47134017"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.99999237060547
+offset_top = -15.0
+offset_right = 80.00000762939453
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_gz_47134017/Text_Legacy_45442996"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="left_zc_53916613" type="Control" parent="./chang_88655023"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -82.0
+offset_right = 200.0
+offset_bottom = 82.0
+mouse_filter = 2
+
+[node name="frametitle_97951559" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -48.000030517578125
+offset_right = 0.0
+offset_bottom = 47.999969482421875
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./DiaLogBgMid_51968735/frametitle_97951559"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "头像框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="UIItem_c_31778495" type="Control" parent="./rightContent_45887715"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 32.0
+offset_top = 8.0
+offset_right = 376.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="propbg_51580406" type="Control" parent="./UIItem_c_31778495"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_31778495/propbg_51580406"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="propbg_focus_59643226" type="Control" parent="./UIItem_c_4_52799012"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="Text_54337956" type="Control" parent="./InputField_ConfirmPwd_03529781"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -0.0
+offset_right = -9.999996185302734
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="lock_07758091" type="Control" parent="./UIItem_c_4_52799012"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1_09901774" type="Control" parent="./sj_node_32320292"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.6399877071381
+offset_top = -59.18250119686127
+offset_right = 545.4599878787994
+offset_bottom = 62.00750124454498
+mouse_filter = 2
+
+[node name="UIOtherInfoTips_43732256" type="Control" parent="./image_09712603"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Image_1_64248269" type="Control" parent="./equip_node_69306011"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.6399877071381
+offset_top = -59.18250119686127
+offset_right = 545.4599878787994
+offset_bottom = 62.00750124454498
+mouse_filter = 2
+
+[node name="Viewport_47213808" type="Control" parent="./fangScrollView_18039817"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Dressed_59236153" type="Control" parent="./UIItem_c_31778495"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_31778495/Dressed_59236153"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Image_1_86858133" type="Control" parent="./sj_node_32320292"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -517.6000061035156
+offset_top = -10.799999997019768
+offset_right = -497.6000061035156
+offset_bottom = 11.200000002980232
+mouse_filter = 2
+
+[node name="Text_Legacy_04722134" type="Control" parent="./huolibuhuo_65623748"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -28.0
+offset_right = 80.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./huolibuhuo_65623748/Text_Legacy_04722134"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "火力捕获"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Background_02336091" type="Control" parent="./btn_card_00250926"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./btn_card_00250926/Background_02336091"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="GameObject_62900580" type="Control" parent="./btn_use_37937979"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 23.999996185302734
+offset_top = -0.0
+offset_right = -23.999996185302734
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_use_37937979/GameObject_62900580"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "装备"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="UICommonPopupW1720_54592220" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -476.0
+offset_right = 860.0
+offset_bottom = 476.0
+mouse_filter = 2
+
+[node name="Image_2_85607139" type="Control" parent="./equip_node_69306011"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.9000015258789
+offset_top = -32.79999999701977
+offset_right = -91.9000015258789
+offset_bottom = 33.20000000298023
+mouse_filter = 2
+
+[node name="Content_33073187" type="Control" parent="./Viewport_84227481"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -752.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="cardtitle_71449100" type="Control" parent="./DiaLogBgMid_51968735"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -48.000030517578125
+offset_right = 0.0
+offset_bottom = 47.999969482421875
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./DiaLogBgMid_51968735/cardtitle_71449100"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "名片框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="txt_sj_66134509" type="Control" parent="./sj_node_32320292"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -24.5
+offset_right = 87.0
+offset_bottom = 25.5
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./sj_node_32320292/txt_sj_66134509"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Checkmark_82377567" type="Control" parent="./Background_89241372"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./Background_89241372/Checkmark_82377567"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex18")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="btn_title_60811154" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -80.0
+offset_right = 0.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="text_notarget_71796877" type="Control" parent="./Checkmark_13450978"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Checkmark_13450978/text_notarget_71796877"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "定制表情"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="prop_33103542" type="Control" parent="./UIItem_c_31778495"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="Checkmark_46520184" type="Control" parent="./Background_80168775"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./Background_80168775/Checkmark_46520184"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex18")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="UIItem_c_5_45196706" type="Control" parent="./rightContent_45887715"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 392.0
+offset_top = 376.0
+offset_right = 736.0
+offset_bottom = 544.0
+mouse_filter = 2
+
+[node name="prop_37624443" type="Control" parent="./UIItem_c_5_45196706"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="propbg_focus_58012846" type="Control" parent="./UIItem_c_5_45196706"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="propbg_71731592" type="Control" parent="./UIItem_c_4_52799012"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_4_52799012/propbg_71731592"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="UIItem_c_1_52971186" type="Control" parent="./rightContent_45887715"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 392.0
+offset_top = 8.0
+offset_right = 736.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="text_notarget_76163289" type="Control" parent="./Checkmark_82377567"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Checkmark_82377567/text_notarget_76163289"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "头像框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Bgleft_63294346" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 336.0
+offset_bottom = -144.0
+mouse_filter = 2
+
+[node name="CoinLabel_62691299" type="Control" parent="./CoinRoot_29938045"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -32.0
+offset_right = 0.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./CoinRoot_29938045/CoinLabel_62691299"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12,957,813亿"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_1_78138761" type="Control" parent="./equip_node_69306011"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -517.6000061035156
+offset_top = -10.799999997019768
+offset_right = -497.6000061035156
+offset_bottom = 11.200000002980232
+mouse_filter = 2
+
+[node name="UIItem_c_2_17403770" type="Control" parent="./rightContent_45887715"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 32.0
+offset_top = 192.0
+offset_right = 376.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="total_emoji_54985664" type="Control" parent="./Content_33073187"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -373.0
+offset_top = 94.6199951171875
+offset_right = 363.0
+offset_bottom = 435.0
+mouse_filter = 2
+
+[node name="Coin_78970610" type="Control" parent="./CoinRoot_29938045"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -32.0
+offset_right = 0.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="txt_equip_99248880" type="Control" parent="./equip_node_69306011"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -24.5
+offset_right = 87.0
+offset_bottom = 25.5
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./equip_node_69306011/txt_equip_99248880"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="txt_zs_30398299" type="Control" parent="./zs_node_83794005"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -24.5
+offset_right = 87.0
+offset_bottom = 25.5
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./zs_node_83794005/txt_zs_30398299"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "+0%"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Dressed_65862914" type="Control" parent="./UIItem_c_1_52971186"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_1_52971186/Dressed_65862914"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="text_target_40286541" type="Control" parent="./Checkmark_82377567"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Checkmark_82377567/text_target_40286541"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "头像框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Checkmark_46704973" type="Control" parent="./Background_02336091"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./Background_02336091/Checkmark_46704973"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex18")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="tips_sj_15550012" type="Control" parent="./sj_node_32320292"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -483.8999938964844
+offset_top = -25.0
+offset_right = -323.8999938964844
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./sj_node_32320292/tips_sj_15550012"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "神将加成"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Image_1_56966420" type="Control" parent="./zs_node_83794005"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.6399877071381
+offset_top = -59.18250119686127
+offset_right = 545.4599878787994
+offset_bottom = 62.00750124454498
+mouse_filter = 2
+
+[node name="frame_60095846" type="Control" parent="./fang_92838663"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -98.0
+offset_right = 98.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="btn_equip_17324036" type="Control" parent="./equip_node_69306011"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 269.70001220703125
+offset_top = -44.0
+offset_right = 517.7000122070312
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="UIItem_c_6_71961336" type="Control" parent="./rightContent_45887715"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 32.0
+offset_top = 560.0
+offset_right = 376.0
+offset_bottom = 728.0
+mouse_filter = 2
+
+[node name="Avatar_2024_07730515" type="Control" parent="./chang_88655023"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -56.0
+offset_right = -68.0
+offset_bottom = 56.0
+mouse_filter = 2
+
+[node name="TitleText_83291015" type="Control" parent="./btn_title_60811154"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -860.0
+offset_top = -48.0
+offset_right = 860.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_title_60811154/TitleText_83291015"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "登录"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_66398837" type="Control" parent="./btn_sj_49839401"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.99999237060547
+offset_top = -15.0
+offset_right = 80.00000762939453
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_sj_49839401/Text_Legacy_66398837"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="lock_88490038" type="Control" parent="./UIItem_c_6_71961336"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="lock_96217711" type="Control" parent="./UIItem_c_5_45196706"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_Legacy_57767859" type="Control" parent="./btn_star_02379027"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.99999237060547
+offset_top = -15.0
+offset_right = 80.00000762939453
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_star_02379027/Text_Legacy_57767859"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="btn_zs_67595075" type="Control" parent="./zs_node_83794005"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 269.70001220703125
+offset_top = -44.0
+offset_right = 517.7000122070312
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="pannel_node_44586812" type="Control" parent="./UIOtherInfoTips_43732256"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -89.0
+offset_right = 270.0
+offset_bottom = 89.0
+mouse_filter = 2
+
+[node name="UIItem_c_3_50030704" type="Control" parent="./rightContent_45887715"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 392.0
+offset_top = 192.0
+offset_right = 736.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="img_avatar_28899454" type="Control" parent="./Avatar_2024_07730515"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+mouse_filter = 2
+
+[node name="btn_close_60110984" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -120.0
+offset_top = -80.0
+offset_right = -24.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Image_2_55396735" type="Control" parent="./zs_node_83794005"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.9000015258789
+offset_top = -32.79999999701977
+offset_right = -91.9000015258789
+offset_bottom = 33.20000000298023
+mouse_filter = 2
+
+[node name="Image_1_70927736" type="Control" parent="./zs_node_83794005"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -517.6000061035156
+offset_top = -10.799999997019768
+offset_right = -497.6000061035156
+offset_bottom = 11.200000002980232
+mouse_filter = 2
+
+[node name="Dressed_24417740" type="Control" parent="./UIItem_c_4_52799012"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_4_52799012/Dressed_24417740"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="text_notarget_82875409" type="Control" parent="./Checkmark_46520184"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Checkmark_46520184/text_notarget_82875409"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "头像"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="emoji_scrollView_35235294" type="Control" parent="./total_emoji_54985664"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 68.00000190734863
+offset_right = 0.0
+offset_bottom = -34.44000053405762
+mouse_filter = 2
+
+[node name="prop_86432379" type="Control" parent="./UIItem_c_4_52799012"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="tips_zs_30418260" type="Control" parent="./zs_node_83794005"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -483.8999938964844
+offset_top = -25.0
+offset_right = -323.8999938964844
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./zs_node_83794005/tips_zs_30418260"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "战神加成"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="text_target_22245891" type="Control" parent="./Checkmark_46704973"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Checkmark_46704973/text_target_22245891"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "名片框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="lock_79427994" type="Control" parent="./UIItem_c_2_17403770"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="lock_51666542" type="Control" parent="./UIItem_c_31778495"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="BgBtn_32738700" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="BgBottom_23348502" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 112.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_92191095" type="Control" parent="./lock_07758091"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_07758091/Image_92191095"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="lock_95567941" type="Control" parent="./UIItem_c_1_52971186"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="text_target_09258184" type="Control" parent="./Checkmark_46520184"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Checkmark_46520184/text_target_09258184"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "头像"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="text_target_09123593" type="Control" parent="./Checkmark_13450978"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Checkmark_13450978/text_target_09123593"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "定制表情"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="BgTop1_70949187" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -111.99996948242188
+offset_right = 860.0
+offset_bottom = 3.0517578125e-05
+mouse_filter = 2
+
+[node name="Text_78869478" type="Control" parent="./pannel_node_44586812"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -3.0
+offset_right = -110.0
+offset_bottom = 27.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./pannel_node_44586812/Text_78869478"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "最高炮倍:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Checkmark_97956585" type="Control" parent="./Background_18476756"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -79.0
+offset_right = 189.0
+offset_bottom = 79.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./Background_18476756/Checkmark_97956585"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex18")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="btn_yellow_96740390" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 15.99999713897705
+offset_top = -28.0
+offset_right = 407.99999713897705
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="prop_87976107" type="Control" parent="./UIItem_c_6_71961336"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="prop_29361036" type="Control" parent="./UIItem_c_2_17403770"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="prop_27255560" type="Control" parent="./UIItem_c_3_50030704"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="Dressed_84427618" type="Control" parent="./UIItem_c_5_45196706"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_5_45196706/Dressed_84427618"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="propbg_focus_39189313" type="Control" parent="./UIItem_c_31778495"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="propbg_focus_54641371" type="Control" parent="./UIItem_c_1_52971186"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="Image_44191296" type="Control" parent="./lock_79427994"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_79427994/Image_44191296"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Dressed_14825780" type="Control" parent="./UIItem_c_6_71961336"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_6_71961336/Dressed_14825780"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="img_bg_07438311" type="Control" parent="./pannel_node_44586812"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -109.0
+offset_right = 315.0
+offset_bottom = 109.0
+mouse_filter = 2
+
+[node name="lock_93578346" type="Control" parent="./UIItem_c_3_50030704"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_10174541" type="Control" parent="./lock_88490038"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_88490038/Image_10174541"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Image_73757729" type="Control" parent="./lock_93578346"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_93578346/Image_73757729"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="title_61093956" type="Control" parent="./total_emoji_54985664"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -64.0
+offset_right = 716.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./total_emoji_54985664/title_61093956"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex14")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="propbg_76854633" type="Control" parent="./UIItem_c_1_52971186"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_1_52971186/propbg_76854633"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="btn_blue_54046109" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -407.99999713897705
+offset_top = -28.0
+offset_right = -15.99999713897705
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="img_headFrame_48223169" type="Control" parent="./Avatar_2024_07730515"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -98.0
+offset_right = 98.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="Image_23626004" type="Control" parent="./lock_96217711"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_96217711/Image_23626004"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="active_emoji_14511769" type="Control" parent="./Content_33073187"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -373.0
+offset_top = -424.2699890136719
+offset_right = 363.0
+offset_bottom = 10.0
+mouse_filter = 2
+
+[node name="Dressed_40104115" type="Control" parent="./UIItem_c_2_17403770"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_2_17403770/Dressed_40104115"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="BtnText_Blue_69384238" type="Control" parent="./btn_blue_54046109"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 4.76837158203125e-07
+offset_right = 0.0
+offset_bottom = -3.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_blue_54046109/BtnText_Blue_69384238"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "手机注册"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_36443637" type="Control" parent="./btn_zs_67595075"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.99999237060547
+offset_top = -15.0
+offset_right = 80.00000762939453
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_zs_67595075/Text_Legacy_36443637"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="BtnText_Yellow_14515103" type="Control" parent="./btn_yellow_96740390"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = -3.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_yellow_96740390/BtnText_Yellow_14515103"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "登录"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="propbg_focus_66182321" type="Control" parent="./UIItem_c_6_71961336"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="prop_59540452" type="Control" parent="./UIItem_c_1_52971186"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+mouse_filter = 2
+
+[node name="Image_77269492" type="Control" parent="./lock_95567941"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_95567941/Image_77269492"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="propbg_focus_06360492" type="Control" parent="./UIItem_c_2_17403770"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="BgTop2_20042794" type="Control" parent="./UICommonPopupW1720_54592220"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -111.99996948242188
+offset_right = 860.0
+offset_bottom = 3.0517578125e-05
+mouse_filter = 2
+
+[node name="text_notarget_22320623" type="Control" parent="./Checkmark_46704973"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./Checkmark_46704973/text_notarget_22320623"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "名片框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="propbg_89049312" type="Control" parent="./UIItem_c_5_45196706"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_5_45196706/propbg_89049312"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="battleEmojiScrollView_72568934" type="Control" parent="./active_emoji_14511769"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0531158447265625e-05
+offset_top = 68.00501251220703
+offset_right = 8.819986820220947
+offset_bottom = -11.044990539550781
+mouse_filter = 2
+
+[node name="Text_65593873" type="Control" parent="./pannel_node_44586812"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = 35.0
+offset_right = -110.0
+offset_bottom = 65.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./pannel_node_44586812/Text_65593873"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "游戏等级:"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="GunrateLevel_33569852" type="Control" parent="./Text_78869478"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = -15.0
+offset_right = 50.0
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Text_78869478/GunrateLevel_33569852"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="txt_name_53542755" type="Control" parent="./pannel_node_44586812"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.0
+offset_top = -51.0
+offset_right = 83.0
+offset_bottom = -21.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./pannel_node_44586812/txt_name_53542755"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "WL_12345678"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Text_Legacy_19146939" type="Control" parent="./btn_equip_17324036"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.99999237060547
+offset_top = -15.0
+offset_right = 80.00000762939453
+offset_bottom = 15.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./btn_equip_17324036/Text_Legacy_19146939"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "去查看>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="propbg_78087343" type="Control" parent="./UIItem_c_2_17403770"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_2_17403770/propbg_78087343"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="text_notarget_28477957" type="Control" parent="./Checkmark_97956585"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Checkmark_97956585/text_notarget_28477957"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "资产框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Dressed_31408323" type="Control" parent="./UIItem_c_3_50030704"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -9.0
+offset_right = 111.0
+offset_bottom = 53.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_3_50030704/Dressed_31408323"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="btn_info_89268495" type="Control" parent="./pannel_node_44586812"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -112.0
+offset_top = -15.0
+offset_right = 8.0
+offset_bottom = 33.0
+mouse_filter = 2
+
+[node name="txt_level_15064625" type="Control" parent="./Text_65593873"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = -17.5
+offset_right = 50.0
+offset_bottom = 17.5
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Text_65593873/txt_level_15064625"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "26"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="propbg_02750420" type="Control" parent="./UIItem_c_6_71961336"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_6_71961336/propbg_02750420"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Avatar_98279072" type="Control" parent="./pannel_node_44586812"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -102.0
+offset_right = 142.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="title_74390909" type="Control" parent="./active_emoji_14511769"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -64.0
+offset_right = 716.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./active_emoji_14511769/title_74390909"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex14")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="propbg_28844770" type="Control" parent="./UIItem_c_3_50030704"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./UIItem_c_3_50030704/propbg_28844770"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex16")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="propbg_focus_62866296" type="Control" parent="./UIItem_c_3_50030704"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="Viewport_66983031" type="Control" parent="./emoji_scrollView_35235294"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="text_notarget_50379674" type="Control" parent="./title_61093956"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -31.0
+offset_right = 594.0
+offset_bottom = 31.0
+mouse_filter = 2
+
+[node name="Text_3" type="Label" parent="./title_61093956/text_notarget_50379674"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "所有表情"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="img_headFrame_tips_24498418" type="Control" parent="./Avatar_98279072"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -98.0
+offset_right = 98.0
+offset_bottom = 98.0
+mouse_filter = 2
+
+[node name="UIVipIcon_61186945" type="Control" parent="./Avatar_98279072"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -324.0
+offset_top = -199.9499969482422
+offset_right = 188.0
+offset_bottom = 312.0500030517578
+mouse_filter = 2
+
+[node name="Image_51886104" type="Control" parent="./lock_51666542"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 23.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Image_1" type="TextureRect" parent="./lock_51666542/Image_51886104"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("tex17")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="text_target_97179533" type="Control" parent="./Checkmark_97956585"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -52.11000061035156
+offset_right = 150.0
+offset_bottom = 44.11000061035156
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./Checkmark_97956585/text_target_97179533"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "资产框"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Mask_17852357" type="Control" parent="./Avatar_98279072"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -66.0
+offset_right = 66.0
+offset_bottom = 66.0
+mouse_filter = 2
+
+[node name="Viewport_84362344" type="Control" parent="./battleEmojiScrollView_72568934"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 6.1034999816911295e-05
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Text_Legacy_33524413" type="Control" parent="./btn_info_89268495"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = -26.0
+offset_right = 55.0
+offset_bottom = 26.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./btn_info_89268495/Text_Legacy_33524413"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "详情>>"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="img_vip_31761342" type="Control" parent="./UIVipIcon_61186945"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0001220703125
+offset_top = -255.99993896484375
+offset_right = 255.9998779296875
+offset_bottom = 256.00006103515625
+mouse_filter = 2
+
+[node name="text_notarget_67605768" type="Control" parent="./title_74390909"]
+layout_mode = 0
+anchor_left = 0.0
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = -31.0
+offset_right = 594.0
+offset_bottom = 31.0
+mouse_filter = 2
+
+[node name="Text_2" type="Label" parent="./title_74390909/text_notarget_67605768"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "出战表情"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="VipLevel_83056898" type="Control" parent="./img_vip_31761342"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 0.0
+offset_right = 80.0
+offset_bottom = 30.0
+mouse_filter = 2
+
+[node name="Text_1" type="Label" parent="./img_vip_31761342/VipLevel_83056898"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="img_avatar_tips_46306942" type="Control" parent="./Mask_17852357"]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -66.0
+offset_right = 66.0
+offset_bottom = 66.0
+mouse_filter = 2
+
