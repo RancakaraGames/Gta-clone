@@ -33,5 +33,8 @@ jobs:
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
-      - name: Parse and run original fish arena
-        run: godot --headless --path . --quit-after 3 res://scenes/original_fish_arena.tscn
+      - name: Parse original battle UI prefabs
+        run: godot --headless --path . --quit-after 3 res://scenes/original_battle_ui_prefabs.tscn
+
+      - name: Parse original asset gallery
+        run: godot --headless --path . --quit-after 3 res://scenes/asset_gallery.tscn
