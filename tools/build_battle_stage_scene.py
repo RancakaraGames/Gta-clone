@@ -90,7 +90,7 @@ textures = {}
 for rows in ui_by_go.values():
     for row in rows:
         path = row.get("godot_sprite_file", "")
-        if path and (Path(path).exists()):
+        if path and path not in textures and Path(path).exists():
             textures[path] = "tex" + str(len(textures) + 1)
 
 lines = ['[gd_scene load_steps=' + str(1 + len(textures)) + ' format=3]', '']
