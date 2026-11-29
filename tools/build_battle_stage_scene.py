@@ -165,7 +165,7 @@ for node in ordered:
             try:
                 size = float(ui.get("font_size") or 0)
                 if size > 0:
-                    lines.append('theme_override_font_sizes/font_size = ' + str(max(8, min(64, round(size * 0.75))))
+                    lines.append('theme_override_font_sizes/font_size = ' + str(max(8, min(64, round(size * 0.75)))))
             except ValueError:
                 pass
             lines.append('horizontal_alignment = 1')
