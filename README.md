@@ -24,6 +24,7 @@ Open the folder containing `project.godot` in Godot 4.
 - Main touch prototype: run the project normally.
 - Original sprite browser: open `scenes/asset_gallery.tscn`.
 - Fish308 3D preview: open `scenes/fish_308_preview.tscn`.
+- Original fish arena preview: open `scenes/original_fish_arena.tscn`; it loads eight named fish sprites from the extracted catalog and supports touch aiming/firing.
 
 The exported OBJ preview contains static mesh geometry only; the original 114-bone rig and animation clips still need to be rebuilt/imported for proper swimming animation.
 
