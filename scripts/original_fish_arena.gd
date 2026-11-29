@@ -122,21 +122,6 @@ func _catch_fish(index: int, hit_position: Vector2) -> void:
     )
     fish.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
-func _find_fish_hit(point: Vector2) -> int:
-    for i in range(fish_nodes.size()):
-        var fish := fish_nodes[i]
-        if fish.texture == null:
-            continue
-        var radius := maxf(22.0, float(fish.texture.get_height()) * fish.scale.y * 0.34)
-        if fish.position.distance_to(point) <= radius:
-            return i
-    return -1
-
-func _respawn_fish(index: int) -> void:
-    var fish := fish_nodes[index]
-    fish.position = Vector2(randf_range(90.0, maxf(110.0, arena_size.x - 90.0)), randf_range(135.0, maxf(180.0, arena_size.y - 190.0)))
-    fish_velocity[index] = Vector2((1.0 if randf() > 0.5 else -1.0) * randf_range(42.0, 82.0), randf_range(-5.0, 5.0))
-
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch and event.pressed:
         _fire_at(event.position)
