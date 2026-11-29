@@ -1,39 +1,38 @@
 # Fishing Frenzy — Godot 4 reconstruction
 
-This branch rebuilds the supplied Fishing Frenzy: Sea World game from the original Unity game-data archive. The compiled Unity/IL2CPP source code is not directly convertible to GDScript, so gameplay and scenes must be reconstructed.
+This branch is a reconstruction of the supplied **Fishing Frenzy: Sea World** Unity game data. The original APK is compiled Unity/IL2CPP, so its gameplay code cannot be directly converted into GDScript. Original assets and UI hierarchies are being extracted and rebuilt in Godot.
 
 ## Current progress
 
-- Godot 4 foundation and a touch/mouse gameplay prototype.
-- Original archive downloaded from Release `Vroyal` and checksum-verified.
+- Original archive from Release `Vroyal` is downloaded and checksum-verified by GitHub Actions.
 - 75 Unity bundles scanned; 13,677 Unity objects inventoried with zero extraction errors.
 - Imported into `assets/original/`:
   - 604 Sprite images and 533 Texture2D images converted to WebP.
   - 32 static Mesh OBJ exports.
   - 10 SkinnedMeshRenderer OBJ geometry exports, including the original `Fish_100000308` model.
   - 3 extracted WAV audio samples.
-  - Unity object, transform hierarchy, component, UI, and sprite-to-file inventories.
-- Added `scenes/asset_gallery.tscn` to browse the original sprite library on Android.
-- Added `scenes/fish_308_preview.tscn` to inspect the extracted Fish308 mesh with its original base-color texture.
-- Added `scenes/original_fish_arena.tscn`, a touch-playable arena using eight named fish sprites from the extracted Unity catalog, with reconstructed projectile hits, fish catches, score, coin rewards, and hit effects.
+  - Unity object, transform hierarchy, component, UI, sprite, and renderer inventories.
+- Added `scenes/asset_gallery.tscn` to browse original sprite assets on Android.
+- Added `scenes/fish_308_preview.tscn` to inspect the extracted Fish308 mesh and base-color texture.
+- Added `scenes/original_battle_ui_prefabs.tscn`, generated from original Unity UI hierarchy and component data in the battle-related asset bundle. It contains extracted UI prefab fragments (including fish-catch records, emoji UI, and related panels); it is **not yet the complete playable BattleStage**.
+- The old `scenes/original_fish_arena.tscn` remains only as a clearly separate gameplay prototype. It is not the original game.
 
 ## Open on Android
 
-Open the folder containing `project.godot` in Godot 4.
+Open this folder (the one containing `project.godot`) in Godot 4.
 
-- Main touch prototype: run the project normally.
-- Original sprite browser: open `scenes/asset_gallery.tscn`.
-- Fish308 3D preview: open `scenes/fish_308_preview.tscn`.
-- Original fish arena preview: open `scenes/original_fish_arena.tscn`; it loads eight named fish sprites from the extracted catalog and supports touch aiming/firing, hit detection, 100-coin shot costs, and fish rewards.
-
-The exported OBJ preview contains static mesh geometry only; the original 114-bone rig and animation clips still need to be rebuilt/imported for proper swimming animation.
+- The project opens the original sprite asset gallery by default.
+- Original battle-related UI prefab reconstruction: `scenes/original_battle_ui_prefabs.tscn`.
+- Fish308 3D asset preview: `scenes/fish_308_preview.tscn`.
+- Optional gameplay prototype (not original gameplay): `scenes/original_fish_arena.tscn`.
 
 ## Remaining reconstruction work
 
-1. Restore fish rigging, materials, and animation from the original Unity hierarchy.
-2. Rebuild the original fishing room, background, HUD, cannon, projectile, fish paths, hit effects, and menus.
-3. Rebuild fish HP/individual reward balance, bot players, and offline match flow in GDScript; the arena preview currently has simple one-hit fish and provisional rewards.
-4. Validate touch controls and performance on Android before adding multiplayer.
+1. Identify and rebuild the original lobby/HallStage hierarchy and visuals.
+2. Reconstruct the complete BattleStage background, HUD, cannon, projectiles, fish spawning/paths, hit effects, and menus.
+3. Restore fish rigging, materials, and animation; the exported OBJ geometry is static and does not preserve the original 114-bone animation rig.
+4. Recover gameplay behavior from the available metadata and rebuild it in GDScript, including fish HP/rewards, bots, room flow, and offline play.
+5. Validate touch controls and performance on Android before considering multiplayer.
 
 ## Asset visibility
 
