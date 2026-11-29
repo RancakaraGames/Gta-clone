@@ -6,6 +6,7 @@ on:
       - fishing-frenzy-unity
     paths:
       - "tools/prepare_unity_project.py"
+      - "tools/analyze_original_game.py"
       - "Assets/Editor/**"
       - ".github/workflows/build-fishing-frenzy-unity.yml"
   workflow_dispatch:
@@ -46,11 +47,22 @@ jobs:
       - name: Prepare Unity import folders
         run: python tools/prepare_unity_project.py
 
+      - name: Analyze original scenes and runtime evidence
+        run: python tools/analyze_original_game.py
+
       - name: Package Unity project
         shell: bash
         run: |
           set -euo pipefail
           zip -qr FishingFrenzy-Unity-Project.zip Assets ProjectSettings Packages README.md -x "*/.DS_Store"
+
+      - name: Upload original-data discovery report
+        uses: actions/upload-artifact@v4
+        with:
+          name: FishingFrenzy-ReverseEngineering-Report
+          path: work/reconstruction_discovery_report.md
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Upload import-ready Unity project
         uses: actions/upload-artifact@v4
