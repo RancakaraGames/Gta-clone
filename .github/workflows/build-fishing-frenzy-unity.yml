@@ -1,0 +1,55 @@
+name: Build Fishing Frenzy Unity project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-unity-project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Unity reconstruction branch
+        uses: actions/checkout@v4
+
+      - name: Download original game data archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl --fail --location --retry 3 \
+            "https://github.com/RancakaraGames/Gta-clone/releases/download/Vroyal/com.weile.bygame.zip" \
+            --output work/source.zip
+          echo "e9a88483d5a45b46492a5f819cbff54213f8b0863c705d01c9c07cc382744c3a  work/source.zip" | sha256sum --check
+          unzip -q work/source.zip -d work/extracted
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Unity extraction dependency
+        run: python -m pip install UnityPy Pillow
+
+      - name: Extract original Unity data
+        run: python tools/extract_unity_assets.py
+
+      - name: Prepare Unity import folders
+        run: python tools/prepare_unity_project.py
+
+      - name: Package Unity project
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip -qr FishingFrenzy-Unity-Project.zip Assets ProjectSettings Packages README.md -x "*/.DS_Store"
+
+      - name: Upload import-ready Unity project
+        uses: actions/upload-artifact@v4
+        with:
+          name: FishingFrenzy-Unity-Project
+          path: FishingFrenzy-Unity-Project.zip
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 1
