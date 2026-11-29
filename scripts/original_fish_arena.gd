@@ -58,7 +58,7 @@ func _read_catalog() -> Dictionary:
         if row.size() < 4:
             continue
         if FISH_IDS.has(row[2]):
-            result[row[2]] = "res://" + row[3].trim_prefix("assets/")
+            result[row[2]] = "res://" + row[3]
     file.close()
     return result
 
