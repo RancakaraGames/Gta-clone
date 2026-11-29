@@ -114,3 +114,5 @@ if summary_path:
 print(f"Discovery report generated: {OUT}")
 print(f"Ranked bundle candidates: {len(ranked)}")
 print(f"Manifests analyzed: {len(manifest_files)}")
+
+print("\\n".join(lines[:140]))
