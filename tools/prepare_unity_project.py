@@ -44,6 +44,24 @@ for filename in metadata:
         shutil.copy2(source, meta_dir / filename)
         print(f"Copied metadata: {filename}")
 
+# Preserve the original runtime log and PlayerAssets manifests for scene discovery.
+source_root = Path("work/extracted/com.weile.bygame/files")
+source_log = source_root / "ClientLog" / "fishing.txt"
+if source_log.exists():
+    shutil.copy2(source_log, meta_dir / "fishing_runtime_log.txt")
+    print("Copied original runtime log: fishing_runtime_log.txt")
+
+bundle_dir = source_root / "Bundles"
+if bundle_dir.exists():
+    for filename in ("versions.json",):
+        source = bundle_dir / filename
+        if source.exists():
+            shutil.copy2(source, meta_dir / filename)
+            print(f"Copied bundle manifest: {filename}")
+    for source in bundle_dir.glob("build_*.json"):
+        shutil.copy2(source, meta_dir / source.name)
+        print(f"Copied PlayerAssets build manifest: {source.name}")
+
 (ASSETS / "README.md").write_text(
     "# Extracted original Unity assets\n\n"
     "Generated from the supplied Fishing Frenzy Unity data archive. "
