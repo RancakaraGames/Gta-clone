@@ -55,12 +55,12 @@ public static class OriginalHierarchyRebuilder
                 if (!names.TryGetValue(pair.Key + "|" + row.gameObjectId, out objectName))
                     objectName = row.type + "_" + row.transformId;
 
-                GameObject go = new GameObject(objectName);
+                GameObject go = row.type == "RectTransform"
+                    ? new GameObject(objectName, typeof(RectTransform))
+                    : new GameObject(objectName);
                 if (row.type == "RectTransform")
                 {
-                    // Replace default Transform with RectTransform before scene hierarchy is assembled.
-                    UnityEngine.Object.DestroyImmediate(go.transform);
-                    var rect = go.AddComponent<RectTransform>();
+                    var rect = (RectTransform)go.transform;
                     rect.localPosition = row.localPosition;
                     rect.localScale = row.localScale;
                     rect.anchoredPosition = row.anchoredPosition;
