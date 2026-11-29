@@ -20,7 +20,7 @@ for source_kind, dest_kind in KINDS:
         rows.append((source_kind, str(src), str(target), src.stat().st_size, target.stat().st_size))
     print(f"{source_kind}: converted {len(files)} images")
 
-for source_kind, dest_kind in [("Mesh", "models"), ("SkinnedMeshRenderer", "models/skinned"), ("AudioClip", "audio")]:
+for source_kind, dest_kind in [("Mesh", "models"), ("SkinnedMeshRenderer", "models/skinned"), ("AudioClip", "audio"), ("ReferencedSprite", "sprites")]:
     source_dir = ROOT / source_kind
     target_dir = DEST / dest_kind
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -75,7 +75,7 @@ if object_inventory_path.exists() and script_inventory_path.exists() and ui_inve
     mapped = []
     for row in ui_rows:
         component_class = script_classes.get((row["bundle"], row["script_path_id"]), "")
-        sprite_file = sprite_files.get(row["sprite_path_id"], "")
+        sprite_file = ("assets/original/sprites/" + Path(row["sprite_export_file"]).name.replace(".png", ".webp")) if row.get("sprite_export_file") else sprite_files.get(row["sprite_path_id"], "")
         text_content = row["text_content"]
         if component_class in {"Image", "RawImage", "Text", "LanguageText", "LanguageImage", "Button", "TextGradient", "Gradient2"} or sprite_file or text_content:
             mapped.append((
@@ -193,10 +193,11 @@ if renderer_inventory_path.exists() and object_inventory_path.exists():
             row["bundle"], row["gameobject_path_id"], row["object_name"],
             row["path_id"], row["sprite_path_id"],
             sprite_files.get((row["bundle"], row["sprite_path_id"]), ""),
+            ("assets/original/sprites/" + Path(row["sprite_export_file"]).name.replace(".png", ".webp")) if row.get("sprite_export_file") else "",
             row["sorting_order"], row["flip_x"], row["flip_y"], row["color"]
         ])
     with (DEST / "unity_sprite_renderer_map.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["bundle", "gameobject_path_id", "renderer_name", "renderer_path_id", "sprite_path_id", "godot_sprite_file", "sorting_order", "flip_x", "flip_y", "color"])
+        writer.writerow(["bundle", "gameobject_path_id", "renderer_name", "renderer_path_id", "sprite_path_id", "godot_sprite_file", "referenced_sprite_file", "sorting_order", "flip_x", "flip_y", "color"])
         writer.writerows(mapped)
     print(f"Mapped {len(mapped)} original SpriteRenderer components")
