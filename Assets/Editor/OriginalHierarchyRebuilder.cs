@@ -41,6 +41,7 @@ public static class OriginalHierarchyRebuilder
         int built = 0;
         foreach (var pair in rowsByBundle)
         {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var rows = pair.Value;
             var objects = new Dictionary<string, GameObject>();
             var transformIds = new Dictionary<string, TransformRow>();
@@ -86,14 +87,6 @@ public static class OriginalHierarchyRebuilder
                 GameObject parent;
                 if (!string.IsNullOrEmpty(row.parentId) && objects.TryGetValue(row.parentId, out parent))
                     child.transform.SetParent(parent.transform, false);
-            }
-
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            foreach (var row in rows)
-            {
-                GameObject go;
-                if (objects.TryGetValue(row.transformId, out go) && go.transform.parent == null)
-                    SceneManager.MoveGameObjectToScene(go, scene);
             }
 
             string file = SafeFileName(Path.GetFileNameWithoutExtension(pair.Key)) + ".unity";
