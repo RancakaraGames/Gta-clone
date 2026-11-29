@@ -36,6 +36,7 @@ for metadata_name in [
     "unity_hierarchy_inventory.csv",
     "unity_component_links.csv",
     "unity_ui_component_inventory.csv",
+    "unity_renderer_inventory.csv",
 ]:
     source = ROOT / metadata_name
     if source.exists():
@@ -97,7 +98,7 @@ if object_inventory_path.exists() and script_inventory_path.exists() and ui_inve
         writer.writerows(mapped)
     print(f"Created UI asset mapping with {len(mapped)} component rows")
 
-for filename in ["unity_object_inventory.csv", "unity_script_inventory.csv", "unity_hierarchy_inventory.csv", "unity_component_links.csv", "unity_skinned_mesh_inventory.csv", "unity_ui_component_inventory.csv", "type_summary.txt", "extraction_errors.csv"]:
+for filename in ["unity_object_inventory.csv", "unity_script_inventory.csv", "unity_hierarchy_inventory.csv", "unity_component_links.csv", "unity_skinned_mesh_inventory.csv", "unity_ui_component_inventory.csv", "unity_renderer_inventory.csv", "type_summary.txt", "extraction_errors.csv"]:
     source_file = ROOT / filename
     if source_file.exists():
         shutil.copy2(source_file, DEST / filename)
@@ -170,3 +171,32 @@ total_output = sum(row[4] for row in rows)
 print(f"Total exported files: {len(rows)}")
 print(f"Source bytes: {total_source / 1024 / 1024:.1f} MiB")
 print(f"Godot-ready bytes: {total_output / 1024 / 1024:.1f} MiB")
+
+
+# Map original SpriteRenderer components (including cannon/battlefield props) to Godot sprite files.
+renderer_inventory_path = ROOT / "unity_renderer_inventory.csv"
+if renderer_inventory_path.exists() and object_inventory_path.exists():
+    with renderer_inventory_path.open(encoding="utf-8", newline="") as f:
+        renderer_rows = list(csv.DictReader(f))
+    with object_inventory_path.open(encoding="utf-8", newline="") as f:
+        object_rows = list(csv.DictReader(f))
+    sprite_files = {
+        (row["bundle"], row["path_id"]): "assets/original/sprites/" + Path(row["exported_file"]).name.replace(".png", ".webp")
+        for row in object_rows
+        if row["type"] == "Sprite" and row["exported_file"]
+    }
+    mapped = []
+    for row in renderer_rows:
+        if row["renderer_type"] != "SpriteRenderer":
+            continue
+        mapped.append([
+            row["bundle"], row["gameobject_path_id"], row["object_name"],
+            row["path_id"], row["sprite_path_id"],
+            sprite_files.get((row["bundle"], row["sprite_path_id"]), ""),
+            row["sorting_order"], row["flip_x"], row["flip_y"], row["color"]
+        ])
+    with (DEST / "unity_sprite_renderer_map.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["bundle", "gameobject_path_id", "renderer_name", "renderer_path_id", "sprite_path_id", "godot_sprite_file", "sorting_order", "flip_x", "flip_y", "color"])
+        writer.writerows(mapped)
+    print(f"Mapped {len(mapped)} original SpriteRenderer components")
