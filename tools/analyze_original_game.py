@@ -52,15 +52,21 @@ log = ROOT / "fishing_runtime_log.txt"
 if log.exists():
     log_lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
     selected = []
+    # Keep explicit stage transitions and asset-loading evidence. Avoid broad
+    # business-module namespace matches, which mostly capture install noise.
+    strong_patterns = (
+        "hallstage", "battlestage", "loginstage", "launcherstage",
+        "assetbundle", "loadasset", "load bundle", "bundle url",
+        "roomconnectmodule", "enterroom", "enter room",
+        "场景切换", "进入场景", "加载场景", "加载资源", "资源包",
+    )
     for i, line in enumerate(log_lines):
         low = line.lower()
-        if any(w in low for w in ("hallstage", "battlestage", "loginstage", "launcherstage",
-                                  "assetbundle", "loadasset", "load bundle", "bundle url",
-                                  "roomconnectmodule", "fishing.xbussiness")):
+        if any(term in low for term in strong_patterns):
             selected.append((i + 1, line.strip()[:400]))
     lines += ["", "## Runtime log leads", "",
-              f"Preserved log lines: {len(log_lines)}. Matching lines shown: {min(len(selected), 160)}.", ""]
-    for number, line in selected[:160]:
+              f"Preserved log lines: {len(log_lines)}. Explicit stage/asset matches: {len(selected)}. Showing up to 200.", ""]
+    for number, line in selected[:200]:
         lines.append(f"- Line {number}: `{line.replace(chr(96), chr(39))}`")
 else:
     lines += ["", "## Runtime log leads", "", "No preserved fishing_runtime_log.txt was found.", ""]
