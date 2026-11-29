@@ -1,4 +1,5 @@
 # Rebuilds Godot-ready assets and the original battle UI prefab scene from Unity inventories.
+# Trigger full extraction and rebuild with unique Godot resource IDs.
 from pathlib import Path
 from PIL import Image
 import csv
