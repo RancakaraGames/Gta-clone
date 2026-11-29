@@ -52,6 +52,7 @@ hierarchy_rows = []
 component_rows = []
 skinned_rows = []
 ui_rows = []
+renderer_rows = []
 counts = {}
 
 bundle_files = sorted(p for p in SOURCE.rglob("*") if p.is_file())
@@ -126,6 +127,22 @@ for bundle in bundle_files:
 
             rows.append((bundle.name, typ, obj.path_id, str(display_name), exported))
             counts[typ] = counts.get(typ, 0) + 1
+
+            if typ in ("SpriteRenderer", "MeshRenderer", "MeshFilter", "Animator"):
+                renderer_rows.append((
+                    bundle.name, typ, obj.path_id, str(display_name),
+                    pointer_id(getattr(data, "m_GameObject", None)),
+                    pointer_id(getattr(data, "m_Sprite", None)),
+                    pointer_id(getattr(data, "m_Mesh", None)),
+                    ";".join(str(pointer_id(x)) for x in (getattr(data, "m_Materials", []) or [])),
+                    pointer_id(getattr(data, "m_Controller", None)),
+                    pointer_id(getattr(data, "m_Avatar", None)),
+                    str(field(data, "m_Enabled", "enabled")),
+                    str(field(data, "m_SortingOrder")),
+                    str(field(data, "m_FlipX")),
+                    str(field(data, "m_FlipY")),
+                    vector_text(getattr(data, "m_Color", None)),
+                ))
 
             if typ == "SkinnedMeshRenderer":
                 mesh_ref = getattr(data, "m_Mesh", None)
@@ -214,6 +231,11 @@ with (OUT / "unity_component_links.csv").open("w", newline="", encoding="utf-8")
     w.writerow(["bundle", "gameobject_path_id", "gameobject_name", "component_path_ids"])
     w.writerows(component_rows)
 
+with (OUT / "unity_renderer_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "renderer_type", "path_id", "object_name", "gameobject_path_id", "sprite_path_id", "mesh_path_id", "material_path_ids", "controller_path_id", "avatar_path_id", "enabled", "sorting_order", "flip_x", "flip_y", "color"])
+    w.writerows(renderer_rows)
+
 with (OUT / "unity_skinned_mesh_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["bundle", "renderer_path_id", "renderer_name", "gameobject_path_id", "mesh_path_id", "root_bone_path_id", "bone_count", "material_count", "exported_file"])
@@ -247,6 +269,7 @@ print(f"Hierarchy records: {len(hierarchy_rows)}")
 print(f"GameObject component records: {len(component_rows)}")
 print(f"Skinned mesh records: {len(skinned_rows)}")
 print(f"UI component records: {len(ui_rows)}")
+print(f"Renderer records: {len(renderer_rows)}")
 print(f"Export errors: {len(errors)}")
 for typ, count in sorted(counts.items()):
     print(f"{typ}: {count}")
