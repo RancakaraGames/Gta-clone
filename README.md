@@ -15,6 +15,7 @@ This branch rebuilds the supplied Fishing Frenzy: Sea World game from the origin
   - Unity object, transform hierarchy, component, UI, and sprite-to-file inventories.
 - Added `scenes/asset_gallery.tscn` to browse the original sprite library on Android.
 - Added `scenes/fish_308_preview.tscn` to inspect the extracted Fish308 mesh with its original base-color texture.
+- Added `scenes/original_fish_arena.tscn`, a touch-playable arena preview that loads eight named fish sprites directly from the extracted Unity sprite catalog.
 
 ## Open on Android
 
