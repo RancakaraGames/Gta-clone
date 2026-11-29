@@ -59,7 +59,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/original scenes/original_battle_stage.tscn
+          git add assets/original scenes/original_battle_ui_prefabs.tscn
           if git diff --cached --quiet; then
             echo "No asset changes to commit"
           else
@@ -75,7 +75,7 @@ jobs:
           path: |
             work/unity_export/
             assets/original/
-            scenes/original_battle_stage.tscn
+            scenes/original_battle_ui_prefabs.tscn
           if-no-files-found: error
           retention-days: 7
           compression-level: 1
