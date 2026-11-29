@@ -15,7 +15,7 @@ This branch rebuilds the supplied Fishing Frenzy: Sea World game from the origin
   - Unity object, transform hierarchy, component, UI, and sprite-to-file inventories.
 - Added `scenes/asset_gallery.tscn` to browse the original sprite library on Android.
 - Added `scenes/fish_308_preview.tscn` to inspect the extracted Fish308 mesh with its original base-color texture.
-- Added `scenes/original_fish_arena.tscn`, a touch-playable arena preview that loads eight named fish sprites directly from the extracted Unity sprite catalog.
+- Added `scenes/original_fish_arena.tscn`, a touch-playable arena using eight named fish sprites from the extracted Unity catalog, with reconstructed projectile hits, fish catches, score, coin rewards, and hit effects.
 
 ## Open on Android
 
@@ -24,7 +24,7 @@ Open the folder containing `project.godot` in Godot 4.
 - Main touch prototype: run the project normally.
 - Original sprite browser: open `scenes/asset_gallery.tscn`.
 - Fish308 3D preview: open `scenes/fish_308_preview.tscn`.
-- Original fish arena preview: open `scenes/original_fish_arena.tscn`; it loads eight named fish sprites from the extracted catalog and supports touch aiming/firing.
+- Original fish arena preview: open `scenes/original_fish_arena.tscn`; it loads eight named fish sprites from the extracted catalog and supports touch aiming/firing, hit detection, 100-coin shot costs, and fish rewards.
 
 The exported OBJ preview contains static mesh geometry only; the original 114-bone rig and animation clips still need to be rebuilt/imported for proper swimming animation.
 
