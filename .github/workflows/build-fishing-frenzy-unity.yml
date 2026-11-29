@@ -1,6 +1,12 @@
 name: Build Fishing Frenzy Unity project
 
 on:
+  push:
+    branches:
+      - fishing-frenzy-unity
+    paths:
+      - "tools/prepare_unity_project.py"
+      - ".github/workflows/build-fishing-frenzy-unity.yml"
   workflow_dispatch:
 
 permissions:
