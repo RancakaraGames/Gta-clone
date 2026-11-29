@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import csv
 import json
 import re
@@ -105,9 +106,9 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("\n".join(lines), encoding="utf-8")
 Path("work").mkdir(exist_ok=True)
 Path("work/reconstruction_discovery_report.md").write_text("\n".join(lines), encoding="utf-8")
-summary = Path("work/GITHUB_STEP_SUMMARY")
-if summary.exists():
-    with summary.open("a", encoding="utf-8") as f:
+summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+if summary_path:
+    with Path(summary_path).open("a", encoding="utf-8") as f:
         f.write("\n## Original game discovery report\n\n")
         f.write("\n".join(lines[:80]))
 print(f"Discovery report generated: {OUT}")
