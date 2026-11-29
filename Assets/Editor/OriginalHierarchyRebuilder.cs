@@ -17,7 +17,7 @@ public static class OriginalHierarchyRebuilder
 
     private sealed class RendererRow
     {
-        public string bundle, type, gameObjectId, spriteFile;
+        public string bundle, type, gameObjectId, spriteFile, meshPathId;
         public int sortingOrder;
         public bool enabled, flipX, flipY;
         public Color color;
@@ -29,9 +29,10 @@ public static class OriginalHierarchyRebuilder
         if (!File.Exists(path)) return result;
         foreach (var f in ReadCsv(path))
         {
-            if (f.Count < 16 || f[0] == "bundle" || f[1] != "SpriteRenderer") continue;
+            if (f.Count < 16 || f[0] == "bundle") continue;
+            if (f[1] != "SpriteRenderer" && f[1] != "MeshFilter" && f[1] != "MeshRenderer") continue;
             var row = new RendererRow {
-                bundle = f[0], type = f[1], gameObjectId = f[4],
+                bundle = f[0], type = f[1], gameObjectId = f[4], meshPathId = f[6],
                 enabled = f[10] != "0" && !string.Equals(f[10], "false", StringComparison.OrdinalIgnoreCase),
                 sortingOrder = ParseInt(f[11]), flipX = f[12] == "1" || f[12].ToLowerInvariant() == "true",
                 flipY = f[13] == "1" || f[13].ToLowerInvariant() == "true",
@@ -103,6 +104,65 @@ public static class OriginalHierarchyRebuilder
         }
     }
 
+    private static Dictionary<string, string> ReadMeshFiles(string path)
+    {
+        var result = new Dictionary<string, string>();
+        if (!File.Exists(path)) return result;
+        foreach (var f in ReadCsv(path))
+        {
+            if (f.Count < 5 || f[0] == "bundle" || f[1] != "Mesh") continue;
+            result[f[0] + "|" + f[2]] = f[4];
+        }
+        return result;
+    }
+
+    private static Mesh LoadOriginalMesh(string exportedFile)
+    {
+        if (string.IsNullOrEmpty(exportedFile)) return null;
+        string fileName = Path.GetFileName(exportedFile);
+        string[] guids = AssetDatabase.FindAssets(Path.GetFileNameWithoutExtension(fileName) + " t:Model",
+            new[] { "Assets/OriginalExtracted/Models/Meshes" });
+        foreach (string guid in guids)
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+            if (!string.Equals(Path.GetFileName(assetPath), fileName, StringComparison.OrdinalIgnoreCase)) continue;
+            foreach (UnityEngine.Object asset in AssetDatabase.LoadAllAssetsAtPath(assetPath))
+            {
+                Mesh mesh = asset as Mesh;
+                if (mesh != null) return mesh;
+            }
+        }
+        return null;
+    }
+
+    private static void RestoreMeshComponents(string bundle, Dictionary<string, GameObject> objectsByGameObjectId,
+        Dictionary<string, List<RendererRow>> rendererRows, Dictionary<string, string> meshFiles)
+    {
+        List<RendererRow> rows;
+        if (!rendererRows.TryGetValue(bundle, out rows)) return;
+        foreach (var row in rows)
+        {
+            GameObject go;
+            if (!objectsByGameObjectId.TryGetValue(row.gameObjectId, out go)) continue;
+            if (row.type == "MeshFilter")
+            {
+                string exportedFile;
+                if (!meshFiles.TryGetValue(bundle + "|" + row.meshPathId, out exportedFile)) continue;
+                Mesh mesh = LoadOriginalMesh(exportedFile);
+                if (mesh == null) continue;
+                var filter = go.GetComponent<MeshFilter>();
+                if (filter == null) filter = go.AddComponent<MeshFilter>();
+                filter.sharedMesh = mesh;
+            }
+            else if (row.type == "MeshRenderer")
+            {
+                var renderer = go.GetComponent<MeshRenderer>();
+                if (renderer == null) renderer = go.AddComponent<MeshRenderer>();
+                renderer.enabled = row.enabled;
+                renderer.sortingOrder = row.sortingOrder;
+            }
+        }
+    }
     private sealed class TransformRow
     {
         public string bundle, type, transformId, gameObjectId, parentId;
@@ -128,6 +188,7 @@ public static class OriginalHierarchyRebuilder
         var names = ReadNames(componentPath);
         var rowsByBundle = ReadHierarchy(hierarchyPath);
         var spriteRenderers = ReadSpriteRenderers(rendererPath);
+        var meshFiles = ReadMeshFiles(data + "/unity_object_inventory.csv");
         Directory.CreateDirectory(output);
         int built = 0;
         foreach (var pair in rowsByBundle)
@@ -183,6 +244,7 @@ public static class OriginalHierarchyRebuilder
             }
 
             RestoreSpriteRenderers(pair.Key, objectsByGameObjectId, spriteRenderers);
+            RestoreMeshComponents(pair.Key, objectsByGameObjectId, spriteRenderers, meshFiles);
 
             string file = SafeFileName(Path.GetFileNameWithoutExtension(pair.Key)) + ".unity";
             string assetPath = output + "/" + file;
