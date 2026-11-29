@@ -1,3 +1,4 @@
+# Rebuilds Godot-ready assets from the extracted original Unity bundle inventory.
 from pathlib import Path
 from PIL import Image
 import csv
