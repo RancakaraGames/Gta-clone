@@ -71,3 +71,5 @@ if bundle_dir.exists():
     "controllers, or compiled IL2CPP gameplay code.\n",
     encoding="utf-8",
 )
+
+# Rebuild trigger: keep original-data analysis outputs in sync with each extraction.
