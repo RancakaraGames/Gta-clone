@@ -54,6 +54,27 @@ skinned_rows = []
 ui_rows = []
 renderer_rows = []
 counts = {}
+referenced_sprite_cache = {}
+
+def export_sprite_reference(pointer, bundle_stem):
+    if not pointer or not pointer_id(pointer):
+        return ""
+    key = (bundle_stem, str(pointer_id(pointer)))
+    if key in referenced_sprite_cache:
+        return referenced_sprite_cache[key]
+    try:
+        sprite_data = pointer.read()
+        image = getattr(sprite_data, "image", None)
+        if image is None:
+            return ""
+        target_dir = OUT / "ReferencedSprite"
+        target_dir.mkdir(parents=True, exist_ok=True)
+        target = target_dir / f"{bundle_stem}_{pointer_id(pointer)}_referenced.png"
+        image.save(target)
+        referenced_sprite_cache[key] = str(target)
+        return str(target)
+    except Exception:
+        return ""
 
 bundle_files = sorted(p for p in SOURCE.rglob("*") if p.is_file())
 for bundle in bundle_files:
@@ -129,6 +150,8 @@ for bundle in bundle_files:
             counts[typ] = counts.get(typ, 0) + 1
 
             if typ in ("SpriteRenderer", "MeshRenderer", "MeshFilter", "Animator"):
+                sprite_ref = getattr(data, "m_Sprite", None)
+                sprite_export = export_sprite_reference(sprite_ref, bundle.stem) if typ == "SpriteRenderer" else ""
                 renderer_rows.append((
                     bundle.name, typ, obj.path_id, str(display_name),
                     pointer_id(getattr(data, "m_GameObject", None)),
@@ -142,6 +165,7 @@ for bundle in bundle_files:
                     str(field(data, "m_FlipX")),
                     str(field(data, "m_FlipY")),
                     vector_text(getattr(data, "m_Color", None)),
+                    sprite_export,
                 ))
 
             if typ == "SkinnedMeshRenderer":
@@ -173,10 +197,13 @@ for bundle in bundle_files:
                     "", "", "",
                     f"script_path_id={pointer_id(script_ref)}; gameobject_path_id={pointer_id(game_object_ref)}",
                 ))
+                sprite_ref = getattr(data, "m_Sprite", None)
+                sprite_export = export_sprite_reference(sprite_ref, bundle.stem)
                 ui_rows.append((
                     bundle.name, obj.path_id, str(display_name),
                     pointer_id(script_ref), pointer_id(game_object_ref),
-                    pointer_id(getattr(data, "m_Sprite", None)),
+                    pointer_id(sprite_ref),
+                    sprite_export,
                     pointer_id(getattr(data, "m_Font", None)),
                     pointer_id(getattr(data, "m_Material", None)),
                     pointer_id(getattr(data, "m_TargetGraphic", None)),
@@ -233,7 +260,7 @@ with (OUT / "unity_component_links.csv").open("w", newline="", encoding="utf-8")
 
 with (OUT / "unity_renderer_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["bundle", "renderer_type", "path_id", "object_name", "gameobject_path_id", "sprite_path_id", "mesh_path_id", "material_path_ids", "controller_path_id", "avatar_path_id", "enabled", "sorting_order", "flip_x", "flip_y", "color"])
+    w.writerow(["bundle", "renderer_type", "path_id", "object_name", "gameobject_path_id", "sprite_path_id", "mesh_path_id", "material_path_ids", "controller_path_id", "avatar_path_id", "enabled", "sorting_order", "flip_x", "flip_y", "color", "sprite_export_file"])
     w.writerows(renderer_rows)
 
 with (OUT / "unity_skinned_mesh_inventory.csv").open("w", newline="", encoding="utf-8") as f:
@@ -243,7 +270,7 @@ with (OUT / "unity_skinned_mesh_inventory.csv").open("w", newline="", encoding="
 
 with (OUT / "unity_ui_component_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["bundle", "component_path_id", "object_name", "script_path_id", "gameobject_path_id", "sprite_path_id", "font_path_id", "material_path_id", "target_graphic_path_id", "text_content", "font_size", "color", "image_type", "raycast_target", "interactable", "enabled"])
+    w.writerow(["bundle", "component_path_id", "object_name", "script_path_id", "gameobject_path_id", "sprite_path_id", "sprite_export_file", "font_path_id", "material_path_id", "target_graphic_path_id", "text_content", "font_size", "color", "image_type", "raycast_target", "interactable", "enabled"])
     w.writerows(ui_rows)
 
 with (OUT / "extraction_errors.csv").open("w", newline="", encoding="utf-8") as f:
