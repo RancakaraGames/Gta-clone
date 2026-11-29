@@ -6,6 +6,7 @@ on:
       - fishing-frenzy-unity
     paths:
       - "tools/prepare_unity_project.py"
+      - "Assets/Editor/**"
       - ".github/workflows/build-fishing-frenzy-unity.yml"
   workflow_dispatch:
 
