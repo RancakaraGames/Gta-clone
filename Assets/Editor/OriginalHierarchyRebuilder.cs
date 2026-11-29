@@ -14,6 +14,95 @@ using UnityEngine.UI;
 /// </summary>
 public static class OriginalHierarchyRebuilder
 {
+
+    private sealed class RendererRow
+    {
+        public string bundle, type, gameObjectId, spriteFile;
+        public int sortingOrder;
+        public bool enabled, flipX, flipY;
+        public Color color;
+    }
+
+    private static Dictionary<string, List<RendererRow>> ReadSpriteRenderers(string path)
+    {
+        var result = new Dictionary<string, List<RendererRow>>();
+        if (!File.Exists(path)) return result;
+        foreach (var f in ReadCsv(path))
+        {
+            if (f.Count < 16 || f[0] == "bundle" || f[1] != "SpriteRenderer") continue;
+            var row = new RendererRow {
+                bundle = f[0], type = f[1], gameObjectId = f[4],
+                enabled = f[10] != "0" && !string.Equals(f[10], "false", StringComparison.OrdinalIgnoreCase),
+                sortingOrder = ParseInt(f[11]), flipX = f[12] == "1" || f[12].ToLowerInvariant() == "true",
+                flipY = f[13] == "1" || f[13].ToLowerInvariant() == "true",
+                color = ParseColor(f[14]), spriteFile = f[15]
+            };
+            List<RendererRow> list;
+            if (!result.TryGetValue(row.bundle, out list))
+                result[row.bundle] = list = new List<RendererRow>();
+            list.Add(row);
+        }
+        return result;
+    }
+
+    private static int ParseInt(string value)
+    {
+        int parsed;
+        return int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out parsed) ? parsed : 0;
+    }
+
+    private static Color ParseColor(string value)
+    {
+        var p = value.Split(',');
+        if (p.Length < 4) return Color.white;
+        return new Color(ParseFloat(p[0]), ParseFloat(p[1]), ParseFloat(p[2]), ParseFloat(p[3]));
+    }
+
+    private static Sprite LoadOriginalSprite(string exportedFile)
+    {
+        if (string.IsNullOrEmpty(exportedFile)) return null;
+        string fileName = Path.GetFileName(exportedFile);
+        string[] guids = AssetDatabase.FindAssets(Path.GetFileNameWithoutExtension(fileName) + " t:Texture2D",
+            new[] { "Assets/OriginalExtracted/Art/ReferencedSprites" });
+        foreach (string guid in guids)
+        {
+            string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+            if (!string.Equals(Path.GetFileName(assetPath), fileName, StringComparison.OrdinalIgnoreCase))
+                continue;
+            var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (importer != null && importer.textureType != TextureImporterType.Sprite)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        }
+        return null;
+    }
+
+    private static void RestoreSpriteRenderers(string bundle, Dictionary<string, GameObject> objectsByGameObjectId,
+        Dictionary<string, List<RendererRow>> rendererRows)
+    {
+        List<RendererRow> rows;
+        if (!rendererRows.TryGetValue(bundle, out rows)) return;
+        foreach (var row in rows)
+        {
+            GameObject go;
+            if (!objectsByGameObjectId.TryGetValue(row.gameObjectId, out go)) continue;
+            Sprite sprite = LoadOriginalSprite(row.spriteFile);
+            if (sprite == null) continue;
+            var renderer = go.GetComponent<SpriteRenderer>();
+            if (renderer == null) renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.enabled = row.enabled;
+            renderer.sortingOrder = row.sortingOrder;
+            renderer.flipX = row.flipX;
+            renderer.flipY = row.flipY;
+            renderer.color = row.color;
+        }
+    }
+
     private sealed class TransformRow
     {
         public string bundle, type, transformId, gameObjectId, parentId;
@@ -28,6 +117,7 @@ public static class OriginalHierarchyRebuilder
         const string output = "Assets/Reconstructed/SerializedHierarchies";
         string hierarchyPath = data + "/unity_hierarchy_inventory.csv";
         string componentPath = data + "/unity_component_links.csv";
+        string rendererPath = data + "/unity_renderer_inventory.csv";
         if (!File.Exists(hierarchyPath) || !File.Exists(componentPath))
         {
             EditorUtility.DisplayDialog("Original hierarchy data missing",
@@ -37,6 +127,7 @@ public static class OriginalHierarchyRebuilder
 
         var names = ReadNames(componentPath);
         var rowsByBundle = ReadHierarchy(hierarchyPath);
+        var spriteRenderers = ReadSpriteRenderers(rendererPath);
         Directory.CreateDirectory(output);
         int built = 0;
         foreach (var pair in rowsByBundle)
@@ -45,6 +136,7 @@ public static class OriginalHierarchyRebuilder
             var rows = pair.Value;
             var objects = new Dictionary<string, GameObject>();
             var transformIds = new Dictionary<string, TransformRow>();
+            var objectsByGameObjectId = new Dictionary<string, GameObject>();
             foreach (var row in rows)
             {
                 if (string.IsNullOrEmpty(row.transformId) || string.IsNullOrEmpty(row.gameObjectId))
@@ -77,6 +169,7 @@ public static class OriginalHierarchyRebuilder
                 }
                 objects[row.transformId] = go;
                 transformIds[row.transformId] = row;
+                objectsByGameObjectId[row.gameObjectId] = go;
             }
 
             foreach (var row in rows)
@@ -88,6 +181,8 @@ public static class OriginalHierarchyRebuilder
                 if (!string.IsNullOrEmpty(row.parentId) && objects.TryGetValue(row.parentId, out parent))
                     child.transform.SetParent(parent.transform, false);
             }
+
+            RestoreSpriteRenderers(pair.Key, objectsByGameObjectId, spriteRenderers);
 
             string file = SafeFileName(Path.GetFileNameWithoutExtension(pair.Key)) + ".unity";
             string assetPath = output + "/" + file;
