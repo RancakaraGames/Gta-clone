@@ -32,7 +32,7 @@ The exported OBJ preview contains static mesh geometry only; the original 114-bo
 
 1. Restore fish rigging, materials, and animation from the original Unity hierarchy.
 2. Rebuild the original fishing room, background, HUD, cannon, projectile, fish paths, hit effects, and menus.
-3. Reimplement coin spending, fish HP/rewards, bot players, and offline match flow in GDScript.
+3. Rebuild fish HP/individual reward balance, bot players, and offline match flow in GDScript; the arena preview currently has simple one-hit fish and provisional rewards.
 4. Validate touch controls and performance on Android before adding multiplayer.
 
 ## Asset visibility
