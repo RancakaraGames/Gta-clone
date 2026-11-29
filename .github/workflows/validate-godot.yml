@@ -1,4 +1,5 @@
 name: Validate Fishing Frenzy Godot project
+# Includes the generated original battle UI prefab scene and original asset gallery.
 
 on:
   push:
