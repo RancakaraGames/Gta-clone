@@ -29,3 +29,8 @@ The extraction pipeline now records Unity Mesh skinning data when UnityPy expose
 - Vertex count and non-zero influence counts for auditing
 
 These records are diagnostic source data, not a completed rig. The Unity editor reconstruction must still validate the mesh, bone ordering, bind poses, materials, and animation assets before any fish can be called playable.
+
+
+### Mesh schema diagnostics
+
+The extraction now captures the public UnityPy Mesh attributes and serialized type-tree keys, including fields whose names contain skin, bone, bind, vertex, weight, or index. This helps determine whether the original archive stores rigging data under a different schema. The diagnostic CSV does not itself restore a rig.

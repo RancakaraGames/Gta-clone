@@ -53,6 +53,7 @@ component_rows = []
 skinned_rows = []
 mesh_skinning_rows = []
 mesh_skin_weight_rows = []
+mesh_schema_rows = []
 ui_rows = []
 renderer_rows = []
 counts = {}
@@ -126,6 +127,26 @@ for bundle in bundle_files:
                     exported = str(target)
             elif typ == "Mesh":
                 try:
+                    # Capture the actual UnityPy object/type-tree schema even when
+                    # skinning fields are absent or exposed under different names.
+                    try:
+                        attr_names = sorted(x for x in dir(data) if not x.startswith("_"))
+                    except Exception:
+                        attr_names = []
+                    try:
+                        tree = obj.read_typetree()
+                        tree_keys = sorted(str(x) for x in tree.keys()) if isinstance(tree, dict) else []
+                    except Exception:
+                        tree_keys = []
+                    interesting = sorted(set(
+                        x for x in attr_names + tree_keys
+                        if any(token in x.lower() for token in ("skin", "bone", "bind", "vertex", "weight", "index"))
+                    ))
+                    mesh_schema_rows.append((
+                        bundle.name, obj.path_id, str(display_name),
+                        type(data).__name__, ";".join(attr_names),
+                        ";".join(tree_keys), ";".join(interesting)
+                    ))
                     bind_poses = getattr(data, "m_BindPose", []) or []
                     bone_hashes = getattr(data, "m_BoneNameHashes", []) or []
                     bones_aabb = getattr(data, "m_BonesAABB", []) or []
@@ -315,6 +336,11 @@ with (OUT / "unity_mesh_skin_weights.csv").open("w", newline="", encoding="utf-8
     w.writerow(["bundle", "mesh_path_id", "mesh_name", "vertex_index", "bone_index_0", "weight_0", "bone_index_1", "weight_1", "bone_index_2", "weight_2", "bone_index_3", "weight_3"])
     w.writerows(mesh_skin_weight_rows)
 
+with (OUT / "unity_mesh_schema_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "python_type", "available_attributes", "typetree_top_level_keys", "skinning_related_keys"])
+    w.writerows(mesh_schema_rows)
+
 with (OUT / "unity_ui_component_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["bundle", "component_path_id", "object_name", "script_path_id", "gameobject_path_id", "sprite_path_id", "sprite_export_file", "font_path_id", "material_path_id", "target_graphic_path_id", "text_content", "font_size", "color", "image_type", "raycast_target", "interactable", "enabled"])
@@ -344,6 +370,7 @@ print(f"Script records: {len(script_rows)}")
 print(f"Hierarchy records: {len(hierarchy_rows)}")
 print(f"GameObject component records: {len(component_rows)}")
 print(f"Skinned mesh records: {len(skinned_rows)}")
+print(f"Mesh schema records: {len(mesh_schema_rows)}")
 print(f"UI component records: {len(ui_rows)}")
 print(f"Renderer records: {len(renderer_rows)}")
 print(f"Export errors: {len(errors)}")
