@@ -165,9 +165,27 @@ for bundle in bundle_files:
                     if isinstance(tree, dict):
                         for key in ("m_BindPose", "m_BoneNameHashes", "m_BonesAABB",
                                     "m_RootBoneNameHash", "m_Skin", "m_VariableBoneCountWeights",
-                                    "m_VertexData", "m_VertexCount"):
+                                    "m_VertexData", "m_StreamData", "m_CompressedMesh"):
                             if key in tree:
-                                value_type, value_count, value_sample = summarize_mesh_value(tree[key])
+                                value = tree[key]
+                                value_type, value_count, value_sample = summarize_mesh_value(value)
+                                if key == "m_VertexData" and isinstance(value, dict):
+                                    channels = value.get("m_Channels", [])
+                                    stream = value.get("m_DataSize", "")
+                                    value_sample = (
+                                        f"vertex_count={value.get('m_VertexCount', '')}; "
+                                        f"data_size={stream}; channels={repr(channels)[:3000]}"
+                                    )
+                                elif key == "m_CompressedMesh" and isinstance(value, dict):
+                                    nested = []
+                                    for nested_key, nested_value in value.items():
+                                        nested_type, nested_count, nested_sample = summarize_mesh_value(nested_value)
+                                        nested.append(f"{nested_key}:{nested_type}:{nested_count}:{nested_sample[:180]}")
+                                    value_sample = " || ".join(nested)[:4000]
+                                elif key == "m_StreamData" and isinstance(value, dict):
+                                    value_sample = repr(value)[:1200]
+                                elif isinstance(value, list):
+                                    value_sample = repr(value[:2])[:1200]
                                 tree_value_summaries.append(
                                     f"{key}:{value_type}:{value_count}:{value_sample}"
                                 )
