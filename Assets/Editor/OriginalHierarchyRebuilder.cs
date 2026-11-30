@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// Rebuilds serialized Transform/RectTransform trees from extracted Unity bundle inventories.
@@ -381,8 +382,20 @@ public static class OriginalHierarchyRebuilder
             typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = canvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvasObject.GetComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        var scaler = canvasObject.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
         foreach (var root in uiRoots) root.transform.SetParent(canvasObject.transform, false);
+
+        // Recovered Buttons and Toggles need an EventSystem to receive pointer input
+        // when these inspection scenes are opened in Play Mode.
+        if (UnityEngine.Object.FindObjectOfType<EventSystem>() == null)
+        {
+            var eventSystemObject = new GameObject("EventSystem",
+                typeof(EventSystem), typeof(StandaloneInputModule));
+            eventSystemObject.transform.SetAsLastSibling();
+        }
     }
 
     private static RectTransform FindNamedRectChild(Transform parent, string childName)
