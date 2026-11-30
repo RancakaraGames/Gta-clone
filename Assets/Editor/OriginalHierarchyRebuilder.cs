@@ -280,7 +280,8 @@ public static class OriginalHierarchyRebuilder
         var names = ReadNames(componentPath);
         var rowsByBundle = ReadHierarchy(hierarchyPath);
         var spriteRenderers = ReadSpriteRenderers(rendererPath);
-        var meshFiles = ReadMeshFiles(data + "/unity_object_inventory.csv");\n        var uiComponents = ReadUiComponents(data + "/unity_ui_component_inventory.csv", data + "/unity_script_inventory.csv");
+        var meshFiles = ReadMeshFiles(data + "/unity_object_inventory.csv");
+        var uiComponents = ReadUiComponents(data + "/unity_ui_component_inventory.csv", data + "/unity_script_inventory.csv");
         Directory.CreateDirectory(output);
         int built = 0;
         foreach (var pair in rowsByBundle)
@@ -336,7 +337,8 @@ public static class OriginalHierarchyRebuilder
             }
 
             RestoreSpriteRenderers(pair.Key, objectsByGameObjectId, spriteRenderers);
-            RestoreMeshComponents(pair.Key, objectsByGameObjectId, spriteRenderers, meshFiles);\n            RestoreUiComponents(pair.Key, objectsByGameObjectId, uiComponents);
+            RestoreMeshComponents(pair.Key, objectsByGameObjectId, spriteRenderers, meshFiles);
+            RestoreUiComponents(pair.Key, objectsByGameObjectId, uiComponents);
 
             string file = SafeFileName(Path.GetFileNameWithoutExtension(pair.Key)) + ".unity";
             string assetPath = output + "/" + file;
