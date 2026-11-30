@@ -187,7 +187,7 @@ public static class OriginalHierarchyRebuilder
     }
     private sealed class UiRow
     {
-        public string bundle, className, gameObjectId, spriteFile, text, imageType;
+        public string bundle, className, componentId, gameObjectId, targetGraphicId, spriteFile, text, imageType;
         public int fontSize;
         public bool enabled, raycastTarget, interactable;
         public Color color;
@@ -215,9 +215,10 @@ public static class OriginalHierarchyRebuilder
             if (f.Count < 17 || f[0] == "bundle") continue;
             string className;
             if (!classes.TryGetValue(f[0] + "|" + f[3], out className)) continue;
-            if (className != "Image" && className != "Text") continue;
+            if (className != "Image" && className != "Text" && className != "Button") continue;
             var row = new UiRow {
-                bundle = f[0], className = className, gameObjectId = f[4], spriteFile = f[6],
+                bundle = f[0], className = className, componentId = f[1],
+                gameObjectId = f[4], targetGraphicId = f[9], spriteFile = f[6],
                 text = f[10], fontSize = ParseInt(f[11]), color = ParseColor(f[12]), imageType = f[13],
                 raycastTarget = f[14] != "0" && !string.Equals(f[14], "false", StringComparison.OrdinalIgnoreCase),
                 interactable = f[15] != "0" && !string.Equals(f[15], "false", StringComparison.OrdinalIgnoreCase),
@@ -236,11 +237,16 @@ public static class OriginalHierarchyRebuilder
         List<UiRow> rows;
         if (!uiRows.TryGetValue(bundle, out rows) || rows.Count == 0) return;
         var uiRoots = new HashSet<GameObject>();
+        var gameObjectByComponentId = new Dictionary<string, GameObject>();
+        var buttonRows = new List<UiRow>();
         foreach (var row in rows)
         {
             GameObject go;
             if (!objectsByGameObjectId.TryGetValue(row.gameObjectId, out go)) continue;
             if (!(go.transform is RectTransform)) continue;
+            if (!string.IsNullOrEmpty(row.componentId))
+                gameObjectByComponentId[row.componentId] = go;
+
             if (row.className == "Image")
             {
                 var image = go.GetComponent<Image>();
@@ -264,9 +270,31 @@ public static class OriginalHierarchyRebuilder
                 if (label.font == null)
                     label.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
             }
+            else if (row.className == "Button")
+            {
+                var button = go.GetComponent<Button>();
+                if (button == null) button = go.AddComponent<Button>();
+                button.enabled = row.enabled;
+                button.interactable = row.interactable;
+                buttonRows.Add(row);
+            }
+
             Transform root = go.transform;
             while (root.parent != null) root = root.parent;
             if (root is RectTransform) uiRoots.Add(root.gameObject);
+        }
+
+        // Resolve Button.targetGraphic only after every Image component has been restored.
+        foreach (var row in buttonRows)
+        {
+            GameObject buttonObject;
+            GameObject graphicObject;
+            if (!objectsByGameObjectId.TryGetValue(row.gameObjectId, out buttonObject)) continue;
+            if (string.IsNullOrEmpty(row.targetGraphicId) ||
+                !gameObjectByComponentId.TryGetValue(row.targetGraphicId, out graphicObject)) continue;
+            var button = buttonObject.GetComponent<Button>();
+            var graphic = graphicObject.GetComponent<Graphic>();
+            if (button != null && graphic != null) button.targetGraphic = graphic;
         }
         if (uiRoots.Count == 0) return;
         var canvasObject = new GameObject("__ReconstructedCanvas", typeof(RectTransform), typeof(Canvas),
