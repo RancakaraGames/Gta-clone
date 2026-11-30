@@ -142,10 +142,40 @@ for bundle in bundle_files:
                         x for x in attr_names + tree_keys
                         if any(token in x.lower() for token in ("skin", "bone", "bind", "vertex", "weight", "index"))
                     ))
+                    # Record values and shapes from the serialized type tree. UnityPy
+                    # exposes some Mesh members as lazy properties that can appear in
+                    # dir(data) but return empty values through getattr().
+                    def summarize_mesh_value(value):
+                        if value is None:
+                            return "None", 0, ""
+                        if isinstance(value, (str, bytes, bytearray)):
+                            return type(value).__name__, len(value), repr(value[:48])
+                        try:
+                            count = len(value)
+                        except Exception:
+                            count = 1
+                        if isinstance(value, dict):
+                            sample = repr(list(value.items())[:2])[:240]
+                        elif isinstance(value, (list, tuple)):
+                            sample = repr(value[:2])[:240]
+                        else:
+                            sample = repr(value)[:240]
+                        return type(value).__name__, count, sample
+                    tree_value_summaries = []
+                    if isinstance(tree, dict):
+                        for key in ("m_BindPose", "m_BoneNameHashes", "m_BonesAABB",
+                                    "m_RootBoneNameHash", "m_Skin", "m_VariableBoneCountWeights",
+                                    "m_VertexData", "m_VertexCount"):
+                            if key in tree:
+                                value_type, value_count, value_sample = summarize_mesh_value(tree[key])
+                                tree_value_summaries.append(
+                                    f"{key}:{value_type}:{value_count}:{value_sample}"
+                                )
                     mesh_schema_rows.append((
                         bundle.name, obj.path_id, str(display_name),
                         type(data).__name__, ";".join(attr_names),
-                        ";".join(tree_keys), ";".join(interesting)
+                        ";".join(tree_keys), ";".join(interesting),
+                        " || ".join(tree_value_summaries)
                     ))
                     bind_poses = getattr(data, "m_BindPose", []) or []
                     bone_hashes = getattr(data, "m_BoneNameHashes", []) or []
@@ -338,7 +368,7 @@ with (OUT / "unity_mesh_skin_weights.csv").open("w", newline="", encoding="utf-8
 
 with (OUT / "unity_mesh_schema_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["bundle", "mesh_path_id", "mesh_name", "python_type", "available_attributes", "typetree_top_level_keys", "skinning_related_keys"])
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "python_type", "available_attributes", "typetree_top_level_keys", "skinning_related_keys", "typetree_value_summaries"])
     w.writerows(mesh_schema_rows)
 
 with (OUT / "unity_ui_component_inventory.csv").open("w", newline="", encoding="utf-8") as f:
