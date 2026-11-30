@@ -6,7 +6,8 @@ This branch is the Unity 2022.3 reconstruction workspace for the supplied Fishin
 
 - The original com.weile.bygame.zip archive from release tag Vroyal is checksum-verified before extraction.
 - The previous extraction pass inventoried 75 Unity bundles and 13,677 Unity objects.
-- Extracted source material includes 604 Sprite images, 533 Texture2D images, static/skinned mesh exports, audio samples, and Unity hierarchy/component/UI inventories.
+- Extracted source material includes Sprite/Texture2D images, static/skinned mesh geometry exports, audio samples, and Unity hierarchy/component/UI inventories.
+- Skinned-renderer exports preserve bone Transform path IDs and record mesh bind-pose/bone-hash metadata when exposed by UnityPy; the report cross-checks those references against recovered hierarchies.
 - The Unity project skeleton uses the same Unity 2022.3.62f2 editor line identified from the APK.
 
 ## Build the Unity project archive

@@ -79,6 +79,44 @@ for bundle, counts in sorted(structure.items(), key=lambda item: (item[1]["ui_co
 if not structure:
     lines.append("| No hierarchy/component inventory found | 0 | 0 | 0 | 0 | 0 |")
 
+# Cross-check skinned-renderer bone references against recovered Transform hierarchies.
+skinned_path = ROOT / "unity_skinned_mesh_inventory.csv"
+mesh_skinning_path = ROOT / "unity_mesh_skinning_inventory.csv"
+bone_rows = []
+known_transforms = defaultdict(set)
+if hierarchy_path.exists():
+    with hierarchy_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            known_transforms[row.get("bundle", "")].add(row.get("transform_path_id", ""))
+mesh_skinning = {}
+if mesh_skinning_path.exists():
+    with mesh_skinning_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            mesh_skinning[(row.get("bundle", ""), row.get("mesh_path_id", ""))] = row
+if skinned_path.exists():
+    with skinned_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            bundle = row.get("bundle", "")
+            bone_ids = [x for x in row.get("bone_transform_path_ids", "").split(";") if x]
+            available = known_transforms.get(bundle, set())
+            resolved = sum(1 for bone_id in bone_ids if bone_id in available)
+            mesh_info = mesh_skinning.get((bundle, row.get("mesh_path_id", "")), {})
+            bone_rows.append((bundle, row.get("renderer_name", ""), row.get("mesh_path_id", ""),
+                              row.get("bone_count", ""), resolved, len(bone_ids),
+                              mesh_info.get("bind_pose_count", "unknown"),
+                              row.get("root_bone_path_id", "") in available))
+lines += ["", "## Skinned fish rig recovery evidence", "",
+          "This section checks whether serialized SkinnedMeshRenderer bone Transform references and mesh bind-pose metadata were preserved. A complete rig still requires correct mesh vertex weights, materials, and animation data.", "",
+          "| Bundle | Renderer | Mesh ID | Bone refs | Resolved in hierarchy | Bind poses | Root bone found |",
+          "|---|---|---:|---:|---:|---:|---|"]
+for row in bone_rows[:100]:
+    lines.append(f"| `{row[0]}` | {row[1]} | {row[2]} | {row[5]} | {row[4]} | {row[6]} | {'yes' if row[7] else 'no'} |")
+if not bone_rows:
+    lines.append("| No skinned renderer inventory found | | | 0 | 0 | unknown | no |")
+lines += ["", f"Skinned renderer records checked: {len(bone_rows)}.",
+          f"Mesh skinning metadata records: {len(mesh_skinning)}.",
+          "A matching bone Transform reference is evidence for reconstruction, not proof that the exported OBJ retains skin weights.", ""]
+
 # Search the original log for stage/module transitions and asset-loading hints.
 log = ROOT / "fishing_runtime_log.txt"
 if log.exists():

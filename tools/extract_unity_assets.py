@@ -51,6 +51,7 @@ script_rows = []
 hierarchy_rows = []
 component_rows = []
 skinned_rows = []
+mesh_skinning_rows = []
 ui_rows = []
 renderer_rows = []
 counts = {}
@@ -124,6 +125,20 @@ for bundle in bundle_files:
                     exported = str(target)
             elif typ == "Mesh":
                 try:
+                    bind_poses = getattr(data, "m_BindPose", []) or []
+                    bone_hashes = getattr(data, "m_BoneNameHashes", []) or []
+                    bones_aabb = getattr(data, "m_BonesAABB", []) or []
+                    variable_weights = getattr(data, "m_VariableBoneCountWeights", []) or []
+                    root_hash = getattr(data, "m_RootBoneNameHash", "")
+                    bind_pose_count = len(bind_poses)
+                    bone_hash_count = len(bone_hashes)
+                    aabb_count = len(bones_aabb)
+                    variable_weight_count = len(variable_weights)
+                    if bind_pose_count or bone_hash_count or root_hash or aabb_count or variable_weight_count:
+                        mesh_skinning_rows.append((
+                            bundle.name, obj.path_id, str(display_name), bind_pose_count,
+                            bone_hash_count, str(root_hash), aabb_count, variable_weight_count
+                        ))
                     mesh_text = data.export()
                     if isinstance(mesh_text, str) and mesh_text.strip():
                         target = base / f"{prefix}.obj"
@@ -177,7 +192,8 @@ for bundle in bundle_files:
                     bundle.name, obj.path_id, str(display_name),
                     pointer_id(getattr(data, "m_GameObject", None)),
                     pointer_id(mesh_ref), pointer_id(root_bone_ref),
-                    len(bones), len(materials), exported
+                    len(bones), len(materials), exported,
+                    ";".join(str(pointer_id(x)) for x in bones)
                 ))
 
             if typ == "MonoScript":
@@ -265,8 +281,13 @@ with (OUT / "unity_renderer_inventory.csv").open("w", newline="", encoding="utf-
 
 with (OUT / "unity_skinned_mesh_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["bundle", "renderer_path_id", "renderer_name", "gameobject_path_id", "mesh_path_id", "root_bone_path_id", "bone_count", "material_count", "exported_file"])
+    w.writerow(["bundle", "renderer_path_id", "renderer_name", "gameobject_path_id", "mesh_path_id", "root_bone_path_id", "bone_count", "material_count", "exported_file", "bone_transform_path_ids"])
     w.writerows(skinned_rows)
+
+with (OUT / "unity_mesh_skinning_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "bind_pose_count", "bone_name_hash_count", "root_bone_name_hash", "bones_aabb_count", "variable_bone_weight_count"])
+    w.writerows(mesh_skinning_rows)
 
 with (OUT / "unity_ui_component_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
@@ -285,6 +306,7 @@ with (OUT / "type_summary.txt").open("w", encoding="utf-8") as f:
     f.write(f"Hierarchy records: {len(hierarchy_rows)}\n")
     f.write(f"GameObject component records: {len(component_rows)}\n")
     f.write(f"Skinned mesh records: {len(skinned_rows)}\n")
+    f.write(f"Mesh skinning metadata records: {len(mesh_skinning_rows)}\n")
     f.write(f"Export errors: {len(errors)}\n\n")
     for typ, count in sorted(counts.items()):
         f.write(f"{typ}: {count}\n")

@@ -5,6 +5,7 @@ on:
     branches:
       - fishing-frenzy-unity
     paths:
+      - "tools/extract_unity_assets.py"
       - "tools/prepare_unity_project.py"
       - "tools/analyze_original_game.py"
       - "Assets/Editor/**"
