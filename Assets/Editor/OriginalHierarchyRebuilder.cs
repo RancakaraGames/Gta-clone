@@ -163,6 +163,95 @@ public static class OriginalHierarchyRebuilder
             }
         }
     }
+    private sealed class UiRow
+    {
+        public string bundle, className, gameObjectId, spriteFile, text, imageType;
+        public int fontSize;
+        public bool enabled, raycastTarget, interactable;
+        public Color color;
+    }
+
+    private static Dictionary<string, string> ReadScriptClasses(string path)
+    {
+        var result = new Dictionary<string, string>();
+        if (!File.Exists(path)) return result;
+        foreach (var f in ReadCsv(path))
+        {
+            if (f.Count < 7 || f[0] == "bundle" || string.IsNullOrEmpty(f[3])) continue;
+            result[f[0] + "|" + f[1]] = f[3];
+        }
+        return result;
+    }
+
+    private static Dictionary<string, List<UiRow>> ReadUiComponents(string uiPath, string scriptPath)
+    {
+        var result = new Dictionary<string, List<UiRow>>();
+        var classes = ReadScriptClasses(scriptPath);
+        if (!File.Exists(uiPath)) return result;
+        foreach (var f in ReadCsv(uiPath))
+        {
+            if (f.Count < 17 || f[0] == "bundle") continue;
+            string className;
+            if (!classes.TryGetValue(f[0] + "|" + f[3], out className)) continue;
+            if (className != "Image" && className != "Text") continue;
+            var row = new UiRow {
+                bundle = f[0], className = className, gameObjectId = f[4], spriteFile = f[6],
+                text = f[10], fontSize = ParseInt(f[11]), color = ParseColor(f[12]), imageType = f[13],
+                raycastTarget = f[14] != "0" && !string.Equals(f[14], "false", StringComparison.OrdinalIgnoreCase),
+                interactable = f[15] != "0" && !string.Equals(f[15], "false", StringComparison.OrdinalIgnoreCase),
+                enabled = f[16] != "0" && !string.Equals(f[16], "false", StringComparison.OrdinalIgnoreCase)
+            };
+            List<UiRow> list;
+            if (!result.TryGetValue(row.bundle, out list)) result[row.bundle] = list = new List<UiRow>();
+            list.Add(row);
+        }
+        return result;
+    }
+
+    private static void RestoreUiComponents(string bundle, Dictionary<string, GameObject> objectsByGameObjectId,
+        Dictionary<string, List<UiRow>> uiRows)
+    {
+        List<UiRow> rows;
+        if (!uiRows.TryGetValue(bundle, out rows) || rows.Count == 0) return;
+        var uiRoots = new HashSet<GameObject>();
+        foreach (var row in rows)
+        {
+            GameObject go;
+            if (!objectsByGameObjectId.TryGetValue(row.gameObjectId, out go)) continue;
+            if (!(go.transform is RectTransform)) continue;
+            if (row.className == "Image")
+            {
+                var image = go.GetComponent<Image>();
+                if (image == null) image = go.AddComponent<Image>();
+                image.sprite = LoadOriginalSprite(row.spriteFile);
+                image.enabled = row.enabled;
+                image.raycastTarget = row.raycastTarget;
+            }
+            else if (row.className == "Text")
+            {
+                var label = go.GetComponent<Text>();
+                if (label == null) label = go.AddComponent<Text>();
+                label.text = row.text ?? "";
+                if (row.fontSize > 0) label.fontSize = row.fontSize;
+                label.color = row.color;
+                label.enabled = row.enabled;
+                label.raycastTarget = row.raycastTarget;
+                if (label.font == null)
+                    label.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            }
+            Transform root = go.transform;
+            while (root.parent != null) root = root.parent;
+            if (root is RectTransform) uiRoots.Add(root.gameObject);
+        }
+        if (uiRoots.Count == 0) return;
+        var canvasObject = new GameObject("__ReconstructedCanvas", typeof(RectTransform), typeof(Canvas),
+            typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var canvas = canvasObject.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvasObject.GetComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        foreach (var root in uiRoots) root.transform.SetParent(canvasObject.transform, false);
+    }
+
     private sealed class TransformRow
     {
         public string bundle, type, transformId, gameObjectId, parentId;
@@ -188,7 +277,7 @@ public static class OriginalHierarchyRebuilder
         var names = ReadNames(componentPath);
         var rowsByBundle = ReadHierarchy(hierarchyPath);
         var spriteRenderers = ReadSpriteRenderers(rendererPath);
-        var meshFiles = ReadMeshFiles(data + "/unity_object_inventory.csv");
+        var meshFiles = ReadMeshFiles(data + "/unity_object_inventory.csv");\n        var uiComponents = ReadUiComponents(data + "/unity_ui_component_inventory.csv", data + "/unity_script_inventory.csv");
         Directory.CreateDirectory(output);
         int built = 0;
         foreach (var pair in rowsByBundle)
@@ -244,7 +333,7 @@ public static class OriginalHierarchyRebuilder
             }
 
             RestoreSpriteRenderers(pair.Key, objectsByGameObjectId, spriteRenderers);
-            RestoreMeshComponents(pair.Key, objectsByGameObjectId, spriteRenderers, meshFiles);
+            RestoreMeshComponents(pair.Key, objectsByGameObjectId, spriteRenderers, meshFiles);\n            RestoreUiComponents(pair.Key, objectsByGameObjectId, uiComponents);
 
             string file = SafeFileName(Path.GetFileNameWithoutExtension(pair.Key)) + ".unity";
             string assetPath = output + "/" + file;
@@ -256,7 +345,7 @@ public static class OriginalHierarchyRebuilder
         AssetDatabase.Refresh();
         EditorUtility.DisplayDialog("Hierarchy reconstruction complete",
             "Created " + built + " bundle hierarchy scenes under " + output +
-            ". These preserve serialized object names and transform/layout values where available, but not original scripts, prefab links, materials, animations, or gameplay.", "OK");
+            ". Restored available SpriteRenderer, mesh, UI Image and Text data. Original scripts, prefab links, materials, animations, and gameplay are still not recreated.", "OK");
     }
 
     private static Dictionary<string, string> ReadNames(string path)
