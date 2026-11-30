@@ -68,6 +68,7 @@ mesh_bind_pose_rows = []
 mesh_bone_hash_rows = []
 mesh_vertex_stream_rows = []
 mesh_schema_rows = []
+animation_rows = []
 ui_rows = []
 renderer_rows = []
 counts = {}
@@ -107,6 +108,30 @@ for bundle in bundle_files:
             data = obj.read()
             obj_name = getattr(data, "name", "") or f"{typ}_{obj.path_id}"
             display_name = field(data, "m_Name", "name") or obj_name
+
+            if typ == "AnimationClip":
+                try:
+                    animation_tree = obj.read_typetree()
+                except Exception:
+                    animation_tree = {}
+                if not isinstance(animation_tree, dict):
+                    animation_tree = {}
+                animation_keys = sorted(str(key) for key in animation_tree.keys())
+                animation_summaries = []
+                for key, value in animation_tree.items():
+                    key_lower = str(key).lower()
+                    if any(token in key_lower for token in ("curve", "event", "binding", "muscle", "clipsetting")):
+                        if isinstance(value, dict):
+                            detail = f"dict:{len(value)}:{repr(list(value.keys())[:12])[:300]}"
+                        elif isinstance(value, (list, tuple)):
+                            detail = f"{type(value).__name__}:{len(value)}:{repr(value[:1])[:300]}"
+                        else:
+                            detail = f"{type(value).__name__}:{repr(value)[:180]}"
+                        animation_summaries.append(f"{key}={detail}")
+                animation_rows.append((
+                    bundle.name, obj.path_id, str(display_name),
+                    ";".join(animation_keys), " || ".join(animation_summaries)
+                ))
             name = safe_name(obj_name, f"{typ}_{obj.path_id}")
             base = OUT / typ
             base.mkdir(parents=True, exist_ok=True)
@@ -487,6 +512,11 @@ with (OUT / "unity_mesh_vertex_stream_inventory.csv").open("w", newline="", enco
     w = csv.writer(f)
     w.writerow(["bundle", "mesh_path_id", "mesh_name", "stream_index", "stream_offset", "stream_stride", "vertex_data_bytes"])
     w.writerows(mesh_vertex_stream_rows)
+
+with (OUT / "unity_animation_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "animation_clip_path_id", "clip_name", "top_level_keys", "curve_event_binding_summaries"])
+    w.writerows(animation_rows)
 
 with (OUT / "unity_mesh_schema_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
