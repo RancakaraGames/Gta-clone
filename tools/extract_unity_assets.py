@@ -1,6 +1,7 @@
 from pathlib import Path
 import csv
 import re
+import struct
 import UnityPy
 
 SOURCE = Path("work/extracted/com.weile.bygame/files/Bundles")
@@ -65,6 +66,7 @@ mesh_skinning_rows = []
 mesh_skin_weight_rows = []
 mesh_bind_pose_rows = []
 mesh_bone_hash_rows = []
+mesh_vertex_stream_rows = []
 mesh_schema_rows = []
 ui_rows = []
 renderer_rows = []
@@ -183,10 +185,12 @@ for bundle in bundle_files:
                                 value_type, value_count, value_sample = summarize_mesh_value(value)
                                 if key == "m_VertexData" and isinstance(value, dict):
                                     channels = value.get("m_Channels", [])
-                                    stream = value.get("m_DataSize", "")
+                                    streams = value.get("m_Streams", [])
+                                    stream = value.get("m_DataSize", b"")
                                     value_sample = (
                                         f"vertex_count={value.get('m_VertexCount', '')}; "
-                                        f"data_size={stream}; channels={repr(channels)[:3000]}"
+                                        f"data_size_bytes={len(stream) if isinstance(stream, (bytes, bytearray)) else 0}; "
+                                        f"streams={repr(streams)[:3000]}; channels={repr(channels)[:3000]}"
                                     )
                                 elif key == "m_CompressedMesh" and isinstance(value, dict):
                                     nested = []
@@ -250,12 +254,69 @@ for bundle in bundle_files:
                                 padded_indices[2], padded_weights[2],
                                 padded_indices[3], padded_weights[3]
                             ))
+
+                    # Unity 2022 stores some skinned mesh weights in vertex streams
+                    # rather than the legacy m_Skin or m_CompressedMesh arrays.
+                    skin_weight_vertex_count = len(skin)
+                    if active_weight_count == 0:
+                        channels = member(vertex_data, "m_Channels", default=[]) or []
+                        streams = member(vertex_data, "m_Streams", default=[]) or []
+                        raw_vertex_bytes = member(vertex_data, "m_DataSize", default=b"") or b""
+                        if isinstance(raw_vertex_bytes, bytearray):
+                            raw_vertex_bytes = bytes(raw_vertex_bytes)
+                        stream_rows = []
+                        for stream_index, stream_info in enumerate(streams):
+                            stream_offset = int(member(stream_info, "offset", "m_Offset", default=0) or 0)
+                            stream_stride = int(member(stream_info, "stride", "m_Stride", default=0) or 0)
+                            stream_rows.append((stream_index, stream_offset, stream_stride))
+                            mesh_vertex_stream_rows.append((
+                                bundle.name, obj.path_id, str(display_name),
+                                stream_index, stream_offset, stream_stride,
+                                len(raw_vertex_bytes) if isinstance(raw_vertex_bytes, bytes) else 0
+                            ))
+                        weight_channel = channels[12] if len(channels) > 12 else None
+                        index_channel = channels[13] if len(channels) > 13 else None
+                        if (isinstance(raw_vertex_bytes, bytes) and vertex_count > 0 and
+                                isinstance(weight_channel, dict) and isinstance(index_channel, dict)):
+                            weight_stream = int(weight_channel.get("stream", -1))
+                            index_stream = int(index_channel.get("stream", -1))
+                            if weight_stream == index_stream and 0 <= weight_stream < len(stream_rows):
+                                _, stream_base, stride = stream_rows[weight_stream]
+                                weight_offset = int(weight_channel.get("offset", 0) or 0)
+                                index_offset = int(index_channel.get("offset", 0) or 0)
+                                weight_format = int(weight_channel.get("format", -1))
+                                index_format = int(index_channel.get("format", -1))
+                                weight_dim = int(weight_channel.get("dimension", 0) or 0)
+                                index_dim = int(index_channel.get("dimension", 0) or 0)
+                                if (stride > 0 and weight_format == 0 and index_format == 10 and
+                                        weight_dim >= 4 and index_dim >= 4):
+                                    decoded_vertices = 0
+                                    decoded_active = 0
+                                    for vertex_index in range(vertex_count):
+                                        base_offset = stream_base + vertex_index * stride
+                                        try:
+                                            weights = struct.unpack_from("<4f", raw_vertex_bytes, base_offset + weight_offset)
+                                            indices = struct.unpack_from("<4I", raw_vertex_bytes, base_offset + index_offset)
+                                        except (struct.error, ValueError):
+                                            break
+                                        if any(weight > 0.000001 for weight in weights):
+                                            mesh_skin_weight_rows.append((
+                                                bundle.name, obj.path_id, str(display_name), vertex_index,
+                                                indices[0], weights[0], indices[1], weights[1],
+                                                indices[2], weights[2], indices[3], weights[3]
+                                            ))
+                                            decoded_active += sum(1 for weight in weights if weight > 0.000001)
+                                        decoded_vertices += 1
+                                    if decoded_vertices:
+                                        active_weight_count = decoded_active
+                                        skin_weight_vertex_count = decoded_vertices
+
                     if (bind_pose_count or bone_hash_count or root_hash or aabb_count or
                             variable_weight_count or skin or vertex_count):
                         mesh_skinning_rows.append((
                             bundle.name, obj.path_id, str(display_name), bind_pose_count,
                             bone_hash_count, str(root_hash), aabb_count, variable_weight_count,
-                            vertex_count, len(skin), active_weight_count
+                            vertex_count, skin_weight_vertex_count, active_weight_count
                         ))
                     mesh_text = data.export()
                     if isinstance(mesh_text, str) and mesh_text.strip():
@@ -421,6 +482,11 @@ with (OUT / "unity_mesh_bone_hashes.csv").open("w", newline="", encoding="utf-8"
     w = csv.writer(f)
     w.writerow(["bundle", "mesh_path_id", "mesh_name", "bone_hash_index", "bone_name_hash"])
     w.writerows(mesh_bone_hash_rows)
+
+with (OUT / "unity_mesh_vertex_stream_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "stream_index", "stream_offset", "stream_stride", "vertex_data_bytes"])
+    w.writerows(mesh_vertex_stream_rows)
 
 with (OUT / "unity_mesh_schema_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
