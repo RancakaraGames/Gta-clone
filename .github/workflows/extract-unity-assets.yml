@@ -3,7 +3,7 @@ name: Extract Fishing Frenzy Unity assets
 on:
   push:
     branches:
-      - fishing-frenzy-godot
+      - fishing-frenzy-unity
     paths:
       - ".github/workflows/extract-unity-assets.yml"
       - "tools/extract_unity_assets.py"
@@ -48,7 +48,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fishing-frenzy-unity-export
-          path: work/unity_export/
+          path: |
+            work/unity_export/
+            Assets/OriginalExtracted/SourceData/unity_animation_detail.csv
           if-no-files-found: error
           retention-days: 7
           compression-level: 1

@@ -37,6 +37,7 @@ metadata = [
     "unity_mesh_bone_hashes.csv",
     "unity_mesh_vertex_stream_inventory.csv",
     "unity_animation_inventory.csv",
+    "unity_animation_detail.csv",
     "unity_mesh_schema_inventory.csv",
     "unity_ui_component_inventory.csv",
     "unity_renderer_inventory.csv",
