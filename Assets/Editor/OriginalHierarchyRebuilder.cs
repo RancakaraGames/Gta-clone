@@ -54,9 +54,31 @@ public static class OriginalHierarchyRebuilder
 
     private static Color ParseColor(string value)
     {
-        var p = value.Split(',');
-        if (p.Length < 4) return Color.white;
-        return new Color(ParseFloat(p[0]), ParseFloat(p[1]), ParseFloat(p[2]), ParseFloat(p[3]));
+        if (string.IsNullOrEmpty(value)) return Color.white;
+
+        // UnityPy exports colors as either "r,g,b,a" or
+        // "ColorRGBA(r=..., g=..., b=..., a=...)". Strip labels and wrapper
+        // before parsing so recovered UI graphics do not become transparent black.
+        int open = value.IndexOf('(');
+        int close = value.LastIndexOf(')');
+        if (open >= 0 && close > open)
+            value = value.Substring(open + 1, close - open - 1);
+
+        var parts = value.Split(',');
+        if (parts.Length < 4) return Color.white;
+
+        float[] channels = new float[4];
+        for (int i = 0; i < 4; i++)
+        {
+            string channel = parts[i].Trim();
+            int equals = channel.LastIndexOf('=');
+            if (equals >= 0) channel = channel.Substring(equals + 1).Trim();
+            float parsed;
+            if (!float.TryParse(channel, NumberStyles.Float, CultureInfo.InvariantCulture, out parsed))
+                return Color.white;
+            channels[i] = Mathf.Clamp01(parsed);
+        }
+        return new Color(channels[0], channels[1], channels[2], channels[3]);
     }
 
     private static Sprite LoadOriginalSprite(string exportedFile)
