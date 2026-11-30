@@ -47,6 +47,38 @@ for bundle, scores in ranked[:50]:
 if not ranked:
     lines.append("| No inventory rows found | | |")
 
+# Summarize serialized hierarchy and renderer/UI density per bundle.
+hierarchy_path = ROOT / "unity_hierarchy_inventory.csv"
+ui_path = ROOT / "unity_ui_component_inventory.csv"
+renderer_path = ROOT / "unity_renderer_inventory.csv"
+structure = defaultdict(Counter)
+root_names = defaultdict(list)
+if hierarchy_path.exists():
+    with hierarchy_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            bundle = row.get("bundle", "")
+            structure[bundle]["transforms"] += 1
+            if not row.get("parent_transform_path_id", ""):
+                if len(root_names[bundle]) < 8:
+                    root_names[bundle].append(row.get("transform_type", "") + ":" + row.get("gameobject_path_id", ""))
+if ui_path.exists():
+    with ui_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            structure[row.get("bundle", "")]["ui_components"] += 1
+if renderer_path.exists():
+    with renderer_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            kind = row.get("renderer_type", "")
+            if kind in ("SpriteRenderer", "MeshFilter", "MeshRenderer"):
+                structure[row.get("bundle", "")][kind] += 1
+lines += ["", "## Serialized hierarchy and visual-component density", "",
+          "Counts below indicate serialized structure available for reconstruction; they do not prove a bundle is a complete scene.", "",
+          "| Bundle | Transforms | UI components | SpriteRenderer | MeshFilter | MeshRenderer |", "|---|---:|---:|---:|---:|---:|"]
+for bundle, counts in sorted(structure.items(), key=lambda item: (item[1]["ui_components"] + item[1]["SpriteRenderer"] + item[1]["MeshRenderer"], item[1]["transforms"]), reverse=True)[:30]:
+    lines.append(f"| \`{bundle}\` | {counts['transforms']} | {counts['ui_components']} | {counts['SpriteRenderer']} | {counts['MeshFilter']} | {counts['MeshRenderer']} |")
+if not structure:
+    lines.append("| No hierarchy/component inventory found | 0 | 0 | 0 | 0 | 0 |")
+
 # Search the original log for stage/module transitions and asset-loading hints.
 log = ROOT / "fishing_runtime_log.txt"
 if log.exists():
