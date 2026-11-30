@@ -63,7 +63,7 @@ jobs:
           name: FishingFrenzy-ReverseEngineering-Report
           path: work/reconstruction_discovery_report.md
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
 
       - name: Upload import-ready Unity project
         uses: actions/upload-artifact@v4
@@ -71,5 +71,5 @@ jobs:
           name: FishingFrenzy-Unity-Project
           path: FishingFrenzy-Unity-Project.zip
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3
           compression-level: 1

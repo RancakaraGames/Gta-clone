@@ -19,6 +19,16 @@ def field(data, *names):
             return value
     return ""
 
+def member(value, *names, default=None):
+    """Read a UnityPy object member or a serialized type-tree dictionary member."""
+    for name in names:
+        if isinstance(value, dict) and name in value:
+            return value[name]
+        item = getattr(value, name, None)
+        if item is not None:
+            return item
+    return default
+
 def pointer_id(value):
     return getattr(value, "path_id", "") if value else ""
 
@@ -53,6 +63,8 @@ component_rows = []
 skinned_rows = []
 mesh_skinning_rows = []
 mesh_skin_weight_rows = []
+mesh_bind_pose_rows = []
+mesh_bone_hash_rows = []
 mesh_schema_rows = []
 ui_rows = []
 renderer_rows = []
@@ -195,22 +207,38 @@ for bundle in bundle_files:
                         ";".join(tree_keys), ";".join(interesting),
                         " || ".join(tree_value_summaries)
                     ))
-                    bind_poses = getattr(data, "m_BindPose", []) or []
-                    bone_hashes = getattr(data, "m_BoneNameHashes", []) or []
-                    bones_aabb = getattr(data, "m_BonesAABB", []) or []
-                    variable_weights = getattr(data, "m_VariableBoneCountWeights", []) or []
-                    root_hash = getattr(data, "m_RootBoneNameHash", "")
-                    skin = getattr(data, "m_Skin", []) or []
-                    vertex_data = getattr(data, "m_VertexData", None)
-                    vertex_count = int(getattr(data, "m_VertexCount", 0) or getattr(vertex_data, "m_VertexCount", 0) or 0)
+                    # Prefer serialized type-tree values: several Mesh skinning
+                    # properties are present in the file but UnityPy exposes empty lazy attributes.
+                    tree = tree if isinstance(tree, dict) else {}
+                    bind_poses = tree.get("m_BindPose", getattr(data, "m_BindPose", [])) or []
+                    bone_hashes = tree.get("m_BoneNameHashes", getattr(data, "m_BoneNameHashes", [])) or []
+                    bones_aabb = tree.get("m_BonesAABB", getattr(data, "m_BonesAABB", [])) or []
+                    variable_weights = tree.get("m_VariableBoneCountWeights", getattr(data, "m_VariableBoneCountWeights", [])) or []
+                    root_hash = tree.get("m_RootBoneNameHash", getattr(data, "m_RootBoneNameHash", ""))
+                    skin = tree.get("m_Skin", getattr(data, "m_Skin", [])) or []
+                    vertex_data = tree.get("m_VertexData", getattr(data, "m_VertexData", None))
+                    vertex_count = int(
+                        tree.get("m_VertexCount", 0) or
+                        member(vertex_data, "m_VertexCount", default=0) or 0
+                    )
+                    for bind_pose_index, bind_pose in enumerate(bind_poses):
+                        mesh_bind_pose_rows.append((
+                            bundle.name, obj.path_id, str(display_name),
+                            bind_pose_index, repr(bind_pose)
+                        ))
+                    for bone_hash_index, bone_hash in enumerate(bone_hashes):
+                        mesh_bone_hash_rows.append((
+                            bundle.name, obj.path_id, str(display_name),
+                            bone_hash_index, str(bone_hash)
+                        ))
                     bind_pose_count = len(bind_poses)
                     bone_hash_count = len(bone_hashes)
                     aabb_count = len(bones_aabb)
                     variable_weight_count = len(variable_weights)
                     active_weight_count = 0
                     for vertex_index, bone_weight in enumerate(skin):
-                        weights = list(getattr(bone_weight, "weight", []) or [])
-                        indices = list(getattr(bone_weight, "boneIndex", []) or [])
+                        weights = list(member(bone_weight, "weight", "m_Weight", "weights", default=[]) or [])
+                        indices = list(member(bone_weight, "boneIndex", "m_BoneIndex", "bone_indices", default=[]) or [])
                         active_weight_count += sum(1 for weight in weights if float(weight or 0) > 0)
                         padded_weights = (weights + [0.0] * 4)[:4]
                         padded_indices = (indices + [0] * 4)[:4]
@@ -383,6 +411,16 @@ with (OUT / "unity_mesh_skin_weights.csv").open("w", newline="", encoding="utf-8
     w = csv.writer(f)
     w.writerow(["bundle", "mesh_path_id", "mesh_name", "vertex_index", "bone_index_0", "weight_0", "bone_index_1", "weight_1", "bone_index_2", "weight_2", "bone_index_3", "weight_3"])
     w.writerows(mesh_skin_weight_rows)
+
+with (OUT / "unity_mesh_bind_poses.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "bind_pose_index", "matrix"])
+    w.writerows(mesh_bind_pose_rows)
+
+with (OUT / "unity_mesh_bone_hashes.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "bone_hash_index", "bone_name_hash"])
+    w.writerows(mesh_bone_hash_rows)
 
 with (OUT / "unity_mesh_schema_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
