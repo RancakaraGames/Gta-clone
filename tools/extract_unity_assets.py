@@ -69,6 +69,45 @@ mesh_bone_hash_rows = []
 mesh_vertex_stream_rows = []
 mesh_schema_rows = []
 animation_rows = []
+animation_detail_rows = []
+
+def inspect_animation_value(bundle_name, clip_path_id, clip_name, value, path="root", depth=0):
+    """Record nested AnimationClip typetree shapes without dumping huge payloads."""
+    if depth > 10:
+        return
+    if isinstance(value, dict):
+        keys = list(value.keys())
+        sample = "keys=" + repr([str(k) for k in keys[:24]])
+        animation_detail_rows.append((
+            bundle_name, clip_path_id, clip_name, path, "dict", len(keys), sample[:1800]
+        ))
+        for key, child in value.items():
+            inspect_animation_value(
+                bundle_name, clip_path_id, clip_name, child,
+                f"{path}.{key}", depth + 1
+            )
+    elif isinstance(value, (list, tuple)):
+        sample = repr(value[:8])[:1800]
+        animation_detail_rows.append((
+            bundle_name, clip_path_id, clip_name, path, type(value).__name__, len(value), sample
+        ))
+        # Traverse only a few representative entries; retain full list length above.
+        if value and isinstance(value[0], (dict, list, tuple)):
+            for index, child in enumerate(value[:3]):
+                inspect_animation_value(
+                    bundle_name, clip_path_id, clip_name, child,
+                    f"{path}[{index}]", depth + 1
+                )
+    elif isinstance(value, (bytes, bytearray)):
+        animation_detail_rows.append((
+            bundle_name, clip_path_id, clip_name, path, type(value).__name__,
+            len(value), "hex=" + bytes(value[:48]).hex()
+        ))
+    else:
+        animation_detail_rows.append((
+            bundle_name, clip_path_id, clip_name, path, type(value).__name__,
+            1, repr(value)[:1800]
+        ))
 ui_rows = []
 renderer_rows = []
 counts = {}
@@ -117,6 +156,9 @@ for bundle in bundle_files:
                 if not isinstance(animation_tree, dict):
                     animation_tree = {}
                 animation_keys = sorted(str(key) for key in animation_tree.keys())
+                inspect_animation_value(
+                    bundle.name, obj.path_id, str(display_name), animation_tree
+                )
                 animation_summaries = []
                 for key, value in animation_tree.items():
                     key_lower = str(key).lower()
@@ -547,6 +589,11 @@ with (OUT / "unity_animation_inventory.csv").open("w", newline="", encoding="utf
     w = csv.writer(f)
     w.writerow(["bundle", "animation_clip_path_id", "clip_name", "top_level_keys", "curve_event_binding_summaries"])
     w.writerows(animation_rows)
+
+with (OUT / "unity_animation_detail.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "animation_clip_path_id", "clip_name", "field_path", "value_type", "item_count", "sample"])
+    w.writerows(animation_detail_rows)
 
 with (OUT / "unity_mesh_schema_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
