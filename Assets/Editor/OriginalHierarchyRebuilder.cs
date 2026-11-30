@@ -224,6 +224,9 @@ public static class OriginalHierarchyRebuilder
                 var image = go.GetComponent<Image>();
                 if (image == null) image = go.AddComponent<Image>();
                 image.sprite = LoadOriginalSprite(row.spriteFile);
+                image.color = row.color;
+                int imageType = ParseInt(row.imageType);
+                if (imageType >= 0 && imageType <= 3) image.type = (Image.Type)imageType;
                 image.enabled = row.enabled;
                 image.raycastTarget = row.raycastTarget;
             }
