@@ -299,6 +299,34 @@ for bundle in bundle_files:
                                 stream_index, stream_offset, stream_stride,
                                 len(raw_vertex_bytes) if isinstance(raw_vertex_bytes, bytes) else 0
                             ))
+                        # Some Unity serialized Mesh versions omit m_Streams even though
+                        # m_DataSize contains all vertex streams. Rebuild stream offsets
+                        # from channel declarations (16-byte aligned stream starts).
+                        if not stream_rows and isinstance(raw_vertex_bytes, bytes) and channels:
+                            format_sizes = {0: 4, 1: 2, 2: 1, 3: 1, 4: 2, 5: 2,
+                                            6: 1, 7: 1, 8: 2, 9: 2, 10: 4, 11: 4}
+                            stream_layout = {}
+                            for channel in channels:
+                                if not isinstance(channel, dict):
+                                    continue
+                                stream_id = int(channel.get("stream", -1))
+                                fmt = int(channel.get("format", -1))
+                                dim = int(channel.get("dimension", 0) or 0)
+                                offset = int(channel.get("offset", 0) or 0)
+                                if stream_id < 0 or dim <= 0 or fmt not in format_sizes:
+                                    continue
+                                end = offset + dim * format_sizes[fmt]
+                                stream_layout[stream_id] = max(stream_layout.get(stream_id, 0), end)
+                            cursor = 0
+                            for stream_id in sorted(stream_layout):
+                                cursor = (cursor + 15) // 16 * 16
+                                stride = stream_layout[stream_id]
+                                stream_rows.append((stream_id, cursor, stride))
+                                mesh_vertex_stream_rows.append((
+                                    bundle.name, obj.path_id, str(display_name),
+                                    stream_id, cursor, stride, len(raw_vertex_bytes)
+                                ))
+                                cursor += vertex_count * stride
                         weight_channel = channels[12] if len(channels) > 12 else None
                         index_channel = channels[13] if len(channels) > 13 else None
                         if (isinstance(raw_vertex_bytes, bytes) and vertex_count > 0 and
