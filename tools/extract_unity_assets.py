@@ -376,8 +376,10 @@ for bundle in bundle_files:
                         target = base / f"{prefix}.obj"
                         target.write_text(mesh_text, encoding="utf-8")
                         exported = str(target)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    # Do not silently discard mesh failures: the previous handler hid
+                    # why fish vertex streams and skin weights were missing.
+                    errors.append((bundle.name, f"MESH:{obj.path_id}:{display_name}", repr(exc)))
             elif typ == "SkinnedMeshRenderer":
                 try:
                     mesh_ref = getattr(data, "m_Mesh", None)
