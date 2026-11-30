@@ -215,7 +215,12 @@ public static class OriginalHierarchyRebuilder
             if (f.Count < 17 || f[0] == "bundle") continue;
             string className;
             if (!classes.TryGetValue(f[0] + "|" + f[3], out className)) continue;
-            if (className != "Image" && className != "Text" && className != "Button") continue;
+            if (className != "Image" && className != "Text" && className != "Button" &&
+                className != "Toggle" && className != "ScrollRect" && className != "Mask" &&
+                className != "RectMask2D" && className != "Shadow" && className != "Outline" &&
+                className != "VerticalLayoutGroup" && className != "HorizontalLayoutGroup" &&
+                className != "GridLayoutGroup" && className != "ContentSizeFitter" &&
+                className != "LayoutElement" && className != "AspectRatioFitter") continue;
             var row = new UiRow {
                 bundle = f[0], className = className, componentId = f[1],
                 gameObjectId = f[4], targetGraphicId = f[9], spriteFile = f[6],
@@ -278,6 +283,81 @@ public static class OriginalHierarchyRebuilder
                 button.interactable = row.interactable;
                 buttonRows.Add(row);
             }
+            else if (row.className == "Toggle")
+            {
+                var toggle = go.GetComponent<Toggle>();
+                if (toggle == null) toggle = go.AddComponent<Toggle>();
+                toggle.enabled = row.enabled;
+                toggle.interactable = row.interactable;
+                toggle.graphic = FindFirstGraphicInChildren(go.transform, go.transform);
+            }
+            else if (row.className == "ScrollRect")
+            {
+                var scroll = go.GetComponent<ScrollRect>();
+                if (scroll == null) scroll = go.AddComponent<ScrollRect>();
+                scroll.enabled = row.enabled;
+                scroll.horizontal = true;
+                scroll.vertical = true;
+                scroll.viewport = FindNamedRectChild(go.transform, "Viewport");
+                scroll.content = FindNamedRectChild(go.transform, "Content");
+            }
+            else if (row.className == "Mask")
+            {
+                var mask = go.GetComponent<Mask>();
+                if (mask == null) mask = go.AddComponent<Mask>();
+                mask.enabled = row.enabled;
+                mask.showMaskGraphic = true;
+            }
+            else if (row.className == "RectMask2D")
+            {
+                var mask = go.GetComponent<RectMask2D>();
+                if (mask == null) mask = go.AddComponent<RectMask2D>();
+                mask.enabled = row.enabled;
+            }
+            else if (row.className == "Shadow" || row.className == "Outline")
+            {
+                Shadow effect = row.className == "Outline"
+                    ? (Shadow)(go.GetComponent<Outline>() ?? go.AddComponent<Outline>())
+                    : (Shadow)(go.GetComponent<Shadow>() ?? go.AddComponent<Shadow>());
+                effect.enabled = row.enabled;
+                effect.effectColor = row.color;
+            }
+            else if (row.className == "VerticalLayoutGroup")
+            {
+                var layout = go.GetComponent<VerticalLayoutGroup>();
+                if (layout == null) layout = go.AddComponent<VerticalLayoutGroup>();
+                layout.enabled = row.enabled;
+            }
+            else if (row.className == "HorizontalLayoutGroup")
+            {
+                var layout = go.GetComponent<HorizontalLayoutGroup>();
+                if (layout == null) layout = go.AddComponent<HorizontalLayoutGroup>();
+                layout.enabled = row.enabled;
+            }
+            else if (row.className == "GridLayoutGroup")
+            {
+                var layout = go.GetComponent<GridLayoutGroup>();
+                if (layout == null) layout = go.AddComponent<GridLayoutGroup>();
+                layout.enabled = row.enabled;
+            }
+            else if (row.className == "ContentSizeFitter")
+            {
+                var fitter = go.GetComponent<ContentSizeFitter>();
+                if (fitter == null) fitter = go.AddComponent<ContentSizeFitter>();
+                fitter.enabled = row.enabled;
+            }
+            else if (row.className == "LayoutElement")
+            {
+                var layout = go.GetComponent<LayoutElement>();
+                if (layout == null) layout = go.AddComponent<LayoutElement>();
+                layout.enabled = row.enabled;
+            }
+            else if (row.className == "AspectRatioFitter")
+            {
+                var fitter = go.GetComponent<AspectRatioFitter>();
+                if (fitter == null) fitter = go.AddComponent<AspectRatioFitter>();
+                fitter.enabled = row.enabled;
+            }
 
             Transform root = go.transform;
             while (root.parent != null) root = root.parent;
@@ -303,6 +383,30 @@ public static class OriginalHierarchyRebuilder
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvasObject.GetComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         foreach (var root in uiRoots) root.transform.SetParent(canvasObject.transform, false);
+    }
+
+    private static RectTransform FindNamedRectChild(Transform parent, string childName)
+    {
+        for (int i = 0; i < parent.childCount; i++)
+        {
+            Transform child = parent.GetChild(i);
+            if (string.Equals(child.name, childName, StringComparison.OrdinalIgnoreCase))
+                return child as RectTransform;
+        }
+        return null;
+    }
+
+    private static Graphic FindFirstGraphicInChildren(Transform root, Transform skipRoot)
+    {
+        for (int i = 0; i < root.childCount; i++)
+        {
+            Transform child = root.GetChild(i);
+            Graphic graphic = child.GetComponent<Graphic>();
+            if (graphic != null) return graphic;
+            graphic = FindFirstGraphicInChildren(child, skipRoot);
+            if (graphic != null) return graphic;
+        }
+        return null;
     }
 
     private sealed class TransformRow
