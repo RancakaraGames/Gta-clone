@@ -52,6 +52,7 @@ hierarchy_rows = []
 component_rows = []
 skinned_rows = []
 mesh_skinning_rows = []
+mesh_skin_weight_rows = []
 ui_rows = []
 renderer_rows = []
 counts = {}
@@ -130,14 +131,34 @@ for bundle in bundle_files:
                     bones_aabb = getattr(data, "m_BonesAABB", []) or []
                     variable_weights = getattr(data, "m_VariableBoneCountWeights", []) or []
                     root_hash = getattr(data, "m_RootBoneNameHash", "")
+                    skin = getattr(data, "m_Skin", []) or []
+                    vertex_data = getattr(data, "m_VertexData", None)
+                    vertex_count = int(getattr(data, "m_VertexCount", 0) or getattr(vertex_data, "m_VertexCount", 0) or 0)
                     bind_pose_count = len(bind_poses)
                     bone_hash_count = len(bone_hashes)
                     aabb_count = len(bones_aabb)
                     variable_weight_count = len(variable_weights)
-                    if bind_pose_count or bone_hash_count or root_hash or aabb_count or variable_weight_count:
+                    active_weight_count = 0
+                    for vertex_index, bone_weight in enumerate(skin):
+                        weights = list(getattr(bone_weight, "weight", []) or [])
+                        indices = list(getattr(bone_weight, "boneIndex", []) or [])
+                        active_weight_count += sum(1 for weight in weights if float(weight or 0) > 0)
+                        padded_weights = (weights + [0.0] * 4)[:4]
+                        padded_indices = (indices + [0] * 4)[:4]
+                        if any(float(weight or 0) > 0 for weight in padded_weights):
+                            mesh_skin_weight_rows.append((
+                                bundle.name, obj.path_id, str(display_name), vertex_index,
+                                padded_indices[0], padded_weights[0],
+                                padded_indices[1], padded_weights[1],
+                                padded_indices[2], padded_weights[2],
+                                padded_indices[3], padded_weights[3]
+                            ))
+                    if (bind_pose_count or bone_hash_count or root_hash or aabb_count or
+                            variable_weight_count or skin or vertex_count):
                         mesh_skinning_rows.append((
                             bundle.name, obj.path_id, str(display_name), bind_pose_count,
-                            bone_hash_count, str(root_hash), aabb_count, variable_weight_count
+                            bone_hash_count, str(root_hash), aabb_count, variable_weight_count,
+                            vertex_count, len(skin), active_weight_count
                         ))
                     mesh_text = data.export()
                     if isinstance(mesh_text, str) and mesh_text.strip():
@@ -286,8 +307,13 @@ with (OUT / "unity_skinned_mesh_inventory.csv").open("w", newline="", encoding="
 
 with (OUT / "unity_mesh_skinning_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["bundle", "mesh_path_id", "mesh_name", "bind_pose_count", "bone_name_hash_count", "root_bone_name_hash", "bones_aabb_count", "variable_bone_weight_count"])
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "bind_pose_count", "bone_name_hash_count", "root_bone_name_hash", "bones_aabb_count", "variable_bone_weight_count", "vertex_count", "skin_weight_vertex_count", "active_weight_count"])
     w.writerows(mesh_skinning_rows)
+
+with (OUT / "unity_mesh_skin_weights.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "mesh_path_id", "mesh_name", "vertex_index", "bone_index_0", "weight_0", "bone_index_1", "weight_1", "bone_index_2", "weight_2", "bone_index_3", "weight_3"])
+    w.writerows(mesh_skin_weight_rows)
 
 with (OUT / "unity_ui_component_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
@@ -307,6 +333,7 @@ with (OUT / "type_summary.txt").open("w", encoding="utf-8") as f:
     f.write(f"GameObject component records: {len(component_rows)}\n")
     f.write(f"Skinned mesh records: {len(skinned_rows)}\n")
     f.write(f"Mesh skinning metadata records: {len(mesh_skinning_rows)}\n")
+    f.write(f"Mesh skin-weight vertex records: {len(mesh_skin_weight_rows)}\n")
     f.write(f"Export errors: {len(errors)}\n\n")
     for typ, count in sorted(counts.items()):
         f.write(f"{typ}: {count}\n")

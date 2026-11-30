@@ -32,6 +32,7 @@ metadata = [
     "unity_component_links.csv",
     "unity_skinned_mesh_inventory.csv",
     "unity_mesh_skinning_inventory.csv",
+    "unity_mesh_skin_weights.csv",
     "unity_ui_component_inventory.csv",
     "unity_renderer_inventory.csv",
     "type_summary.txt",

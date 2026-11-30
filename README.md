@@ -19,3 +19,13 @@ Open Actions → Build Fishing Frenzy Unity project → Run workflow on branch f
 This is not yet the original playable Unity project. The supplied APK is compiled with IL2CPP and does not include the editable original C# source. Extracted meshes are geometry exports and do not automatically restore original rigging, materials, animation controllers, scene files, prefab references, or gameplay behavior. Those parts must be reconstructed and tested in Unity.
 
 The original Godot work is preserved separately on branch fishing-frenzy-godot; this branch is the Unity path.
+
+
+### Fish rig extraction update
+
+The extraction pipeline now records Unity Mesh skinning data when UnityPy exposes it:
+- Per-mesh bind-pose and bone metadata counts
+- Per-vertex four-influence bone indices and weights in `unity_mesh_skin_weights.csv`
+- Vertex count and non-zero influence counts for auditing
+
+These records are diagnostic source data, not a completed rig. The Unity editor reconstruction must still validate the mesh, bone ordering, bind poses, materials, and animation assets before any fish can be called playable.
