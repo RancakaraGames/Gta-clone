@@ -49,7 +49,7 @@ for renderer in hier["skinned_renderers"]:
         "renderer_path_id": renderer["renderer_path_id"],
         "mesh_path_id": mesh_id,
         "gameobject_id": inv["gameobject_path_id"],
-        "exported_file": Path(inv["exported_file"]).name,
+        "exported_file": name + ".obj",
         "root_bone_transform_id": renderer["root_bone_transform_id"],
         "bone_transform_ids": bones,
         "vertex_count": len(weights),
