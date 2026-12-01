@@ -1,3 +1,4 @@
+# Animation export includes the Fish308 Mecanim decoder.
 name: Extract Fishing Frenzy Unity assets
 
 on:
