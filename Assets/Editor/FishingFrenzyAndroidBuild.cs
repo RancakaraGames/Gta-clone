@@ -17,10 +17,21 @@ public static class FishingFrenzyAndroidBuild {
   if(!Directory.Exists(obj))throw new Exception("Missing Fish308 OBJ folder: "+obj);
   Debug.Log("Step 1/4: Rebuild Fish308 skinned prefabs.");
   Fish308SkinnedMeshImporter.Build(rig,skin,obj);
+  AssetDatabase.Refresh();
+  foreach(string prefabPath in new[]{"Assets/Fish308Rebuilt/Prefabs/Fish308_Original_A.prefab","Assets/Fish308Rebuilt/Prefabs/Fish308_Original_B.prefab"}) {
+   GameObject prefab=AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+   if(prefab==null)throw new Exception("Fish308 prefab import did not produce "+prefabPath);
+   if(prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length<4)throw new Exception("Fish308 prefab is missing renderer variants: "+prefabPath);
+  }
   Debug.Log("Step 2/4: Import source animation clips and assign controller.");
   Fish308AnimationImporter.Import(animation);
+  AssetDatabase.Refresh();
+  var controller=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animations/Fish308/Fish308_Original.controller");
+  if(controller==null)throw new Exception("Fish308 animation controller was not created.");
   Debug.Log("Step 3/4: Build the playable MVP scene.");
   FishingFrenzyMVPBuilder.Build();
+  AssetDatabase.Refresh();
+  if(AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/FishingFrenzy_MVP.unity")==null)throw new Exception("MVP scene was not created.");
   PlayerSettings.productName="Fishing Frenzy";
   PlayerSettings.companyName="RancakaraGames";
   PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android,"com.rancakaragames.fishingfrenzy");
