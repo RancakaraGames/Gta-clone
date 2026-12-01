@@ -53,6 +53,7 @@ public static class Fish308AnimationImporter {
    Debug.Log("Created "+assetPath+" with "+AnimationUtility.GetCurveBindings(clip).Length+" transform curves.");
   }
   AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
+  Fish308AnimatorControllerBuilder.BuildAndAssign();
   Debug.Log("Fish308 import finished. Clips: "+created+"; unresolved hierarchy tracks skipped: "+skippedPaths+
    "; non-Transform bindings skipped: "+skippedBindings+". Confirm matching Fish308 hierarchy before playback.");
  }
