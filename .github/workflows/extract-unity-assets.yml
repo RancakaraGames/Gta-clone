@@ -18,7 +18,6 @@ on:
       - "ProjectSettings/**"
       - "tools/decode_fish_mecanim.py"
       - "tools/group_fish_animation_tracks.py"
-      - "tools/package_fish308_rig.py"
   workflow_dispatch:
 
 permissions:
