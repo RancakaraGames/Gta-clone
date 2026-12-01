@@ -1,0 +1,23 @@
+name: Request Unity Personal License Activation File
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  activation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request manual activation file
+        id: activation
+        uses: game-ci/unity-request-activation-file@v2
+        with:
+          unityVersion: 2022.3.62f2
+      - name: Upload activation file
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-personal-activation-file
+          path: ${{ steps.activation.outputs.filePath }}
+          if-no-files-found: error
+          retention-days: 7
