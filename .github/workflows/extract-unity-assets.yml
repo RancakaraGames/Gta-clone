@@ -10,6 +10,7 @@ on:
       - "tools/extract_unity_assets.py"
       - "tools/package_fish308_rig.py"
       - "tools/package_fish308_skinning.py"
+      - "tools/validate_fish308_package.py"
       - "tools/unity_editor/Fish308SkinnedMeshImporter.cs"
       - "tools/prepare_unity_project.py"
       - "tools/decode_fish_mecanim.py"
@@ -57,6 +58,9 @@ jobs:
 
       - name: Package Fish308 original skin weights and bind poses
         run: python tools/package_fish308_skinning.py
+
+      - name: Validate Fish308 skinned mesh and rig data
+        run: python tools/validate_fish308_package.py
 
       - name: Decode Fish308 animation curves
         run: python tools/decode_fish_mecanim.py
