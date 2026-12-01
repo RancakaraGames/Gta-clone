@@ -1,4 +1,4 @@
-# Animation export includes the Fish308 Mecanim decoder.
+# Animation export includes the Fish308 Mecanim decoder and scalar track grouper.
 name: Extract Fishing Frenzy Unity assets
 
 on:
@@ -9,6 +9,7 @@ on:
       - ".github/workflows/extract-unity-assets.yml"
       - "tools/extract_unity_assets.py"
       - "tools/decode_fish_mecanim.py"
+      - "tools/group_fish_animation_tracks.py"
   workflow_dispatch:
 
 permissions:
@@ -49,6 +50,9 @@ jobs:
       - name: Decode Fish308 animation curves
         run: python tools/decode_fish_mecanim.py
 
+      - name: Group Fish308 scalar animation tracks
+        run: python tools/group_fish_animation_tracks.py
+
       - name: Upload focused animation, hierarchy and name data
         uses: actions/upload-artifact@v4
         with:
@@ -66,6 +70,7 @@ jobs:
             work/unity_export/unity_fish_animator_link_report.csv
             work/unity_export/unity_fish308_animation_curves.csv
             work/unity_export/unity_fish308_animation_decode_summary.csv
+            work/unity_export/unity_fish308_animation_tracks.json
             work/unity_export/unity_skinned_mesh_inventory.csv
             work/unity_export/unity_mesh_skinning_inventory.csv
             work/unity_export/unity_mesh_skin_weights.csv
