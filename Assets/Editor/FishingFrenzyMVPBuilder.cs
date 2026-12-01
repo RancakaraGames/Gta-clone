@@ -34,6 +34,7 @@ public static class FishingFrenzyMVPBuilder {
   var inputImage=inputGO.GetComponent<Image>();inputImage.color=new Color(1f,1f,1f,0.001f);inputImage.raycastTarget=true;inputGO.GetComponent<FishingAimInput>().cannon=cannon;
   Text score=CreateText(canvasGO.transform,"Score",new Vector2(35f,-30f),new Vector2(450f,70f),TextAnchor.MiddleLeft,40);
   Text coins=CreateText(canvasGO.transform,"Coins",new Vector2(-35f,-30f),new Vector2(500f,70f),TextAnchor.MiddleRight,36);
+  var coinsRect=coins.GetComponent<RectTransform>();coinsRect.anchorMin=new Vector2(1f,1f);coinsRect.anchorMax=new Vector2(1f,1f);coinsRect.pivot=new Vector2(1f,1f);coinsRect.anchoredPosition=new Vector2(-35f,-30f);
   var managerGO=new GameObject("Game Manager");var manager=managerGO.AddComponent<FishingGameManager>();manager.scoreText=score;manager.coinText=coins;
   var fireGO=new GameObject("Fire Button",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image),typeof(Button));fireGO.transform.SetParent(canvasGO.transform,false);
   var fireRect=fireGO.GetComponent<RectTransform>();fireRect.anchorMin=new Vector2(1f,0f);fireRect.anchorMax=new Vector2(1f,0f);fireRect.pivot=new Vector2(1f,0f);fireRect.anchoredPosition=new Vector2(-55f,55f);fireRect.sizeDelta=new Vector2(250f,190f);

@@ -22,6 +22,15 @@ meta=ASSETS/"SourceData"; meta.mkdir(parents=True,exist_ok=True)
 for filename in metadata:
     source=ROOT/filename
     if source.exists(): shutil.copy2(source,meta/filename); print("Copied metadata:",filename)
+# Preserve the four aligned OBJ exports consumed by the Fish308 skinned-mesh importer.
+fish_rig_source=ROOT/"Fish308Rig"
+fish_rig_target=ASSETS/"Models"/"Fish308Rig"
+fish_rig_target.mkdir(parents=True,exist_ok=True)
+if fish_rig_source.exists():
+    for item in fish_rig_source.iterdir():
+        if item.is_file() and item.suffix.lower() in {".obj",".csv",".txt"}:
+            shutil.copy2(item,fish_rig_target/item.name)
+            print("Copied Fish308 geometry:",fish_rig_target/item.name)
 source_root=Path("work/extracted/com.weile.bygame/files")
 log=source_root/"ClientLog"/"fishing.txt"
 if log.exists(): shutil.copy2(log,meta/"fishing_runtime_log.txt")

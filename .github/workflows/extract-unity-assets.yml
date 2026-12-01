@@ -13,6 +13,9 @@ on:
       - "tools/validate_fish308_package.py"
       - "tools/unity_editor/Fish308SkinnedMeshImporter.cs"
       - "tools/prepare_unity_project.py"
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
       - "tools/decode_fish_mecanim.py"
       - "tools/group_fish_animation_tracks.py"
       - "tools/package_fish308_rig.py"
@@ -68,6 +71,9 @@ jobs:
       - name: Group Fish308 scalar animation tracks
         run: python tools/group_fish_animation_tracks.py
 
+      - name: Prepare openable Unity project
+        run: python tools/prepare_unity_project.py
+
       - name: Upload focused animation, hierarchy and name data
         uses: actions/upload-artifact@v4
         with:
@@ -98,3 +104,15 @@ jobs:
           compression-level: 9
 
 # Fish308 rig, skinned mesh, flattened skinning JSON, and animation export validation.
+
+      - name: Upload prepared Unity project
+        uses: actions/upload-artifact@v4
+        with:
+          name: fishing-frenzy-unity-project
+          path: |
+            Assets/
+            Packages/manifest.json
+            ProjectSettings/ProjectVersion.txt
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
