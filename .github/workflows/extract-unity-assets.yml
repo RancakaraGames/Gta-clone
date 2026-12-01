@@ -86,3 +86,5 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 9
+
+# Fish308 rig hierarchy export validation is included in this workflow.
