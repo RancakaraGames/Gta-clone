@@ -599,6 +599,70 @@ with (OUT / "unity_animator_controller_inventory.csv").open("w", newline="", enc
     w.writerow(["bundle", "controller_path_id", "controller_name", "animation_clip_path_ids"])
     w.writerows(animator_controller_rows)
 
+# Correlate each Animator root with skinned renderers whose root bones sit below it.
+# This produces an evidence-based rig/controller map without guessing by object names.
+transform_lookup = {}
+for row in hierarchy_rows:
+    transform_lookup[(row[0], str(row[2]))] = {
+        "gameobject": str(row[3]),
+        "parent": str(row[4]),
+    }
+gameobject_names = {(row[0], str(row[1])): str(row[2]) for row in component_rows}
+controller_lookup = {
+    (row[0], str(row[1])): (str(row[2]), str(row[3]))
+    for row in animator_controller_rows
+}
+fish_animator_link_rows = []
+for animator in animator_rows:
+    bundle, animator_id, animator_go, controller_id, avatar_id = map(str, animator[:5])
+    animator_transforms = [
+        tid for (b, tid), info in transform_lookup.items()
+        if b == bundle and info["gameobject"] == animator_go
+    ]
+    controller_name, clip_ids = controller_lookup.get((bundle, controller_id), ("", ""))
+    for skin in skinned_rows:
+        if skin[0] != bundle:
+            continue
+        renderer_id, renderer_name = str(skin[1]), str(skin[2])
+        renderer_go, mesh_id = str(skin[3]), str(skin[4])
+        root_bone = str(skin[5])
+        bone_count = str(skin[6])
+        matched_animator_transform = ""
+        is_descendant = False
+        for animator_transform in animator_transforms:
+            current = root_bone
+            visited = set()
+            while current and current not in visited:
+                if current == animator_transform:
+                    matched_animator_transform = animator_transform
+                    is_descendant = True
+                    break
+                visited.add(current)
+                current = transform_lookup.get((bundle, current), {}).get("parent", "")
+            if is_descendant:
+                break
+        if is_descendant:
+            fish_animator_link_rows.append((
+                bundle, animator_id, gameobject_names.get((bundle, animator_go), ""),
+                animator_transforms[0] if animator_transforms else "",
+                controller_id, controller_name, clip_ids, avatar_id,
+                renderer_id, renderer_name, renderer_go,
+                gameobject_names.get((bundle, renderer_go), ""),
+                mesh_id, root_bone, bone_count, matched_animator_transform, "True",
+            ))
+
+with (OUT / "unity_fish_animator_link_report.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow([
+        "bundle", "animator_path_id", "animator_gameobject_name",
+        "animator_transform_path_id", "controller_path_id", "controller_name",
+        "animation_clip_path_ids", "avatar_path_id", "skinned_renderer_path_id",
+        "skinned_renderer_name", "renderer_gameobject_path_id",
+        "renderer_gameobject_name", "mesh_path_id", "root_bone_transform_path_id",
+        "bone_count", "matched_animator_transform_path_id", "root_bone_is_descendant",
+    ])
+    w.writerows(fish_animator_link_rows)
+
 with (OUT / "unity_renderer_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["bundle", "renderer_type", "path_id", "object_name", "gameobject_path_id", "sprite_path_id", "mesh_path_id", "material_path_ids", "controller_path_id", "avatar_path_id", "enabled", "sorting_order", "flip_x", "flip_y", "color", "sprite_export_file"])
