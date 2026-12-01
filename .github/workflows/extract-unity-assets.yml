@@ -6,7 +6,6 @@ on:
     branches:
       - fishing-frenzy-unity
     paths:
-      - ".github/workflows/extract-unity-assets.yml"
       - "tools/extract_unity_assets.py"
       - "tools/package_fish308_rig.py"
       - "tools/package_fish308_skinning.py"
