@@ -5,6 +5,7 @@ extends Node2D
 const CATALOG := "res://assets/original/fish_sprite_catalog.csv"
 const FISH_IDS := ["tj_308", "tj_516", "tj_562", "tj_646", "tj_563", "tj_445", "tj_305", "tj_522"]
 const FISH_REWARDS := [500, 300, 800, 600, 250, 450, 350, 700]
+const FISH_TARGET_HEIGHTS: Array[float] = [82.0, 66.0, 92.0, 74.0, 62.0, 86.0, 70.0, 78.0]
 
 var fish_nodes: Array[Sprite2D] = []
 var fish_velocity: Array[Vector2] = []
@@ -40,8 +41,8 @@ func _spawn_original_fish() -> void:
             continue
         sprite.texture = texture
         sprite.centered = true
-        var target_height := [82.0, 66.0, 92.0, 74.0, 62.0, 86.0, 70.0, 78.0][i]
-        var scale_factor: float = target_height / maxf(1.0, texture.get_height())
+        var target_height: float = FISH_TARGET_HEIGHTS[i]
+        var scale_factor: float = target_height / maxf(1.0, float(texture.get_height()))
         sprite.scale = Vector2.ONE * clampf(scale_factor, 0.08, 1.2)
         sprite.position = Vector2(
             randf_range(100.0, maxf(120.0, arena_size.x - 100.0)),
@@ -50,7 +51,7 @@ func _spawn_original_fish() -> void:
         sprite.z_index = 5
         add_child(sprite)
         fish_nodes.append(sprite)
-        fish_hit_radius.append(maxf(22.0, maxf(texture.get_width(), texture.get_height()) * scale_factor * 0.30))
+        fish_hit_radius.append(maxf(22.0, maxf(float(texture.get_width()), float(texture.get_height())) * scale_factor * 0.30))
         var direction := 1.0 if i % 2 == 0 else -1.0
         fish_velocity.append(Vector2(direction * randf_range(42.0, 78.0), randf_range(-4.0, 4.0)))
 
@@ -161,7 +162,6 @@ func _draw() -> void:
         draw_circle(bullet["pos"], 9.0, Color(1.0, 0.72, 0.18, 0.45))
         draw_circle(bullet["pos"], 5.0, Color(1.0, 0.91, 0.56))
 
-    # Top information bar and lower control deck.
     draw_rect(Rect2(0, 0, arena_size.x, 66), Color(0.015, 0.055, 0.12, 0.94))
     draw_string(ThemeDB.fallback_font, Vector2(20, 28), "FISHING FRENZY", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
     draw_string(ThemeDB.fallback_font, Vector2(20, 51), "TANGKAP: %d   SKOR: %d" % [caught_count, score], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.70, 0.88, 0.98))
