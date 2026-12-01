@@ -155,6 +155,26 @@ for bundle in bundle_files:
                     animation_tree = {}
                 if not isinstance(animation_tree, dict):
                     animation_tree = {}
+                # Keep complete serialized Mecanim payloads for decoding; CSV is only a compact inventory.
+                def animation_json_safe(value):
+                    if isinstance(value, dict):
+                        return {str(k): animation_json_safe(v) for k, v in value.items()}
+                    if isinstance(value, (list, tuple)):
+                        return [animation_json_safe(v) for v in value]
+                    if isinstance(value, (bytes, bytearray)):
+                        return {"__bytes_hex__": bytes(value).hex()}
+                    if value is None or isinstance(value, (str, int, float, bool)):
+                        return value
+                    try:
+                        return float(value)
+                    except (TypeError, ValueError):
+                        return str(value)
+                animation_dir = OUT / "AnimationClipData"
+                animation_dir.mkdir(parents=True, exist_ok=True)
+                animation_file = animation_dir / f"{bundle.stem}_{obj.path_id}_{safe_name(display_name, 'clip')}.json"
+                with animation_file.open("w", encoding="utf-8") as animation_handle:
+                    import json
+                    json.dump(animation_json_safe(animation_tree), animation_handle, separators=(",", ":"))
                 animation_keys = sorted(str(key) for key in animation_tree.keys())
                 inspect_animation_value(
                     bundle.name, obj.path_id, str(display_name), animation_tree
