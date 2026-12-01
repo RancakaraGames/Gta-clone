@@ -93,4 +93,4 @@ jobs:
           retention-days: 7
           compression-level: 9
 
-# Fish308 rig hierarchy export validation is included in this workflow.
+# Fish308 rig, skinned mesh, flattened skinning JSON, and animation export validation.
