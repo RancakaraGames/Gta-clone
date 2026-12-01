@@ -32,3 +32,16 @@ The MVP scene contains Fish308 target spawning, touch aiming, shooting, hit scor
 ## Android APK status
 
 An Android APK has **not** been built or tested yet. Building requires Unity Android Build Support and a valid Unity Editor license in the build environment. The Unity Editor importers and scene builder also still need an actual Unity Editor validation pass.
+
+## Android APK build
+
+The repository now has an optional GitHub Actions Android build job. It is intentionally disabled until a Unity license is configured, so extraction runs do not fail or waste build minutes.
+
+1. Run **Actions → Request Unity Personal License Activation File**.
+2. Download the `unity-personal-activation-file` artifact. It contains a `.alf` request file.
+3. Follow Unity/GameCI's current activation process to obtain a `.ulf` license file. Upload the `.alf` at [Unity manual license activation](https://license.unity3d.com/manual) if Personal activation is offered; Unity's current licensing flow may restrict manual Personal activation, so this step is not guaranteed.
+4. In GitHub repository **Settings → Secrets and variables → Actions**, add `UNITY_LICENSE` with the full contents of the `.ulf` file. Add `UNITY_EMAIL` and `UNITY_PASSWORD` only as GitHub secrets if the GameCI activation flow requests them. Never commit or send these credentials in chat.
+5. Add repository Actions variable `ENABLE_ANDROID_BUILD` with value `true`.
+6. Re-run the extraction workflow. It will prepare the Unity project and then build/upload `fishing-frenzy-android-apk` if the license works.
+
+The build script reconstructs the Fish308 prefabs and animation controller, generates the MVP scene, then asks Unity to build an ARM64 Android APK. The APK is not available until a real licensed Unity build succeeds.
