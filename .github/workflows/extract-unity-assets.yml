@@ -10,6 +10,7 @@ on:
       - "tools/extract_unity_assets.py"
       - "tools/decode_fish_mecanim.py"
       - "tools/group_fish_animation_tracks.py"
+      - "tools/package_fish308_rig.py"
   workflow_dispatch:
 
 permissions:
@@ -47,6 +48,9 @@ jobs:
       - name: Extract Unity objects
         run: python tools/extract_unity_assets.py
 
+      - name: Package Fish308 skinned mesh geometry
+        run: python tools/package_fish308_rig.py
+
       - name: Decode Fish308 animation curves
         run: python tools/decode_fish_mecanim.py
 
@@ -59,6 +63,7 @@ jobs:
           name: fishing-frenzy-animation-analysis
           path: |
             work/unity_export/AnimationClipData/
+            work/unity_export/Fish308Rig/
             work/unity_export/unity_object_inventory.csv
             work/unity_export/unity_animation_inventory.csv
             work/unity_export/unity_animation_detail.csv
