@@ -115,3 +115,40 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 6
+
+  build-android:
+    name: Build Android APK (requires Unity license)
+    needs: extract
+    if: ${{ vars.ENABLE_ANDROID_BUILD == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Download prepared Unity project
+        uses: actions/download-artifact@v4
+        with:
+          name: fishing-frenzy-unity-project
+          path: .
+
+      - name: Build APK with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.62f2
+          targetPlatform: Android
+          buildName: FishingFrenzy
+          buildsPath: build
+          buildMethod: FishingFrenzyAndroidBuild.Build
+          androidExportType: androidPackage
+          allowDirtyBuild: true
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: fishing-frenzy-android-apk
+          path: build/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
