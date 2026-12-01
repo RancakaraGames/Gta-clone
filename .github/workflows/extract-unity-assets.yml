@@ -1,4 +1,4 @@
-# Fish308 animation extraction, grouped channels, and importer data validation.
+# Fish308 animation, skinned mesh, and importer data extraction/validation.
 name: Extract Fishing Frenzy Unity assets
 
 on:
@@ -10,6 +10,8 @@ on:
       - "tools/extract_unity_assets.py"
       - "tools/package_fish308_rig.py"
       - "tools/package_fish308_skinning.py"
+      - "tools/unity_editor/Fish308SkinnedMeshImporter.cs"
+      - "tools/prepare_unity_project.py"
       - "tools/decode_fish_mecanim.py"
       - "tools/group_fish_animation_tracks.py"
       - "tools/package_fish308_rig.py"

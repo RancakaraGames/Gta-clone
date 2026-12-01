@@ -54,8 +54,8 @@ for renderer in hier["skinned_renderers"]:
         "bone_transform_ids": bones,
         "vertex_count": len(weights),
         "bone_count": len(bones),
-        "weights": weights,
-        "bindposes": bindposes,
+        "weights": [value for row in weights for value in row],
+        "bindposes": [value for matrix in bindposes for value in matrix],
     })
 payload = {
     "format": "fish308-skinning-data-v1",

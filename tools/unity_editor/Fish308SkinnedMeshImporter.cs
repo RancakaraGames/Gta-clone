@@ -9,7 +9,7 @@ using UnityEngine;
 [Serializable] public sealed class FFSkins { public string format; public FFRenderer[] renderers; }
 [Serializable] public sealed class FFRenderer {
  public string name, renderer_path_id, mesh_path_id, root_bone_transform_id, gameobject_id, exported_file;
- public string[] bone_transform_ids; public int vertex_count, bone_count; public float[][] weights, bindposes;
+ public string[] bone_transform_ids; public int vertex_count, bone_count; public float[] weights, bindposes;
 }
 [Serializable] public sealed class FFRig { public string format; public string[] animator_root_transform_ids; public FFTransform[] transforms; }
 [Serializable] public sealed class FFTransform {
@@ -39,13 +39,13 @@ public static class Fish308SkinnedMeshImporter {
    foreach(var r in skin.renderers){
     GameObject host;if(!goById.TryGetValue(r.gameobject_id,out host)){Debug.LogWarning("No GameObject for renderer "+r.name);continue;}
     string obj=Path.Combine(objFolder,r.exported_file??"");if(!File.Exists(obj)){Debug.LogWarning("Missing OBJ: "+obj);continue;}
-    if(r.weights==null||r.weights.Length!=r.vertex_count||r.bindposes==null||r.bindposes.Length!=r.bone_count||r.bone_transform_ids.Length!=r.bone_count)throw new Exception("Skin array length mismatch: "+r.name);
+    if(r.weights==null||r.weights.Length!=r.vertex_count*8||r.bindposes==null||r.bindposes.Length!=r.bone_count*16||r.bone_transform_ids.Length!=r.bone_count)throw new Exception("Skin array length mismatch: "+r.name);
     Mesh m=ReadObj(obj,r.name);if(m.vertexCount!=r.vertex_count){UnityEngine.Object.DestroyImmediate(m);throw new Exception("OBJ vertex order/count mismatch: "+r.name);}
     var bones=new Transform[r.bone_count];for(int i=0;i<bones.Length;i++)if(!tr.TryGetValue(r.bone_transform_ids[i],out bones[i]))throw new Exception("Missing bone "+r.bone_transform_ids[i]);
     Transform rootBone;if(!tr.TryGetValue(r.root_bone_transform_id,out rootBone))throw new Exception("Missing root bone "+r.root_bone_transform_id);
-    var bw=new BoneWeight[r.vertex_count];for(int i=0;i<bw.Length;i++){float[] w=r.weights[i];if(w==null||w.Length!=8)throw new Exception("Bad weight row "+i+" "+r.name);
-     bw[i]=new BoneWeight{boneIndex0=(int)w[0],weight0=w[1],boneIndex1=(int)w[2],weight1=w[3],boneIndex2=(int)w[4],weight2=w[5],boneIndex3=(int)w[6],weight3=w[7]};}
-    m.boneWeights=bw;var bp=new Matrix4x4[r.bindposes.Length];for(int i=0;i<bp.Length;i++){float[] a=r.bindposes[i];if(a==null||a.Length!=16)throw new Exception("Bad bindpose "+r.name);for(int y=0;y<4;y++)for(int x=0;x<4;x++)bp[i][y,x]=a[y*4+x];}m.bindposes=bp;m.RecalculateBounds();
+    var bw=new BoneWeight[r.vertex_count];for(int i=0;i<bw.Length;i++){int k=i*8;
+     bw[i]=new BoneWeight{boneIndex0=(int)r.weights[k],weight0=r.weights[k+1],boneIndex1=(int)r.weights[k+2],weight1=r.weights[k+3],boneIndex2=(int)r.weights[k+4],weight2=r.weights[k+5],boneIndex3=(int)r.weights[k+6],weight3=r.weights[k+7]};}
+    m.boneWeights=bw;var bp=new Matrix4x4[r.bindposes.Length];for(int i=0;i<bp.Length;i++){int k=i*16;for(int y=0;y<4;y++)for(int x=0;x<4;x++)bp[i][y,x]=r.bindposes[k+y*4+x];}m.bindposes=bp;m.RecalculateBounds();
     string asset=Base+"/Meshes/"+Clean(r.name)+"_"+r.mesh_path_id+".asset";var old=AssetDatabase.LoadAssetAtPath<Mesh>(asset);if(old!=null)AssetDatabase.DeleteAsset(asset);AssetDatabase.CreateAsset(m,asset);
     var smr=host.AddComponent<SkinnedMeshRenderer>();smr.sharedMesh=m;smr.bones=bones;smr.rootBone=rootBone;smr.updateWhenOffscreen=true;count++;
    }
