@@ -58,6 +58,7 @@ jobs:
             work/unity_export/unity_renderer_inventory.csv
             work/unity_export/unity_animator_inventory.csv
             work/unity_export/unity_animator_controller_inventory.csv
+            work/unity_export/unity_fish_animator_link_report.csv
             work/unity_export/unity_skinned_mesh_inventory.csv
             work/unity_export/unity_mesh_skinning_inventory.csv
             work/unity_export/unity_mesh_skin_weights.csv
