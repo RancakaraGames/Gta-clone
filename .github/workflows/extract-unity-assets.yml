@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/extract-unity-assets.yml"
       - "tools/extract_unity_assets.py"
+      - "tools/decode_fish_mecanim.py"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +45,9 @@ jobs:
       - name: Extract Unity objects
         run: python tools/extract_unity_assets.py
 
+      - name: Decode Fish308 animation curves
+        run: python tools/decode_fish_mecanim.py
+
       - name: Upload focused animation, hierarchy and name data
         uses: actions/upload-artifact@v4
         with:
@@ -59,6 +63,8 @@ jobs:
             work/unity_export/unity_animator_inventory.csv
             work/unity_export/unity_animator_controller_inventory.csv
             work/unity_export/unity_fish_animator_link_report.csv
+            work/unity_export/unity_fish308_animation_curves.csv
+            work/unity_export/unity_fish308_animation_decode_summary.csv
             work/unity_export/unity_skinned_mesh_inventory.csv
             work/unity_export/unity_mesh_skinning_inventory.csv
             work/unity_export/unity_mesh_skin_weights.csv
