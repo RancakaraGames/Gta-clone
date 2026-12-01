@@ -56,6 +56,8 @@ jobs:
             work/unity_export/unity_hierarchy_inventory.csv
             work/unity_export/unity_component_links.csv
             work/unity_export/unity_renderer_inventory.csv
+            work/unity_export/unity_animator_inventory.csv
+            work/unity_export/unity_animator_controller_inventory.csv
             work/unity_export/unity_skinned_mesh_inventory.csv
             work/unity_export/unity_mesh_skinning_inventory.csv
             work/unity_export/unity_mesh_skin_weights.csv

@@ -70,6 +70,8 @@ mesh_vertex_stream_rows = []
 mesh_schema_rows = []
 animation_rows = []
 animation_detail_rows = []
+animator_rows = []
+animator_controller_rows = []
 
 def inspect_animation_value(bundle_name, clip_path_id, clip_name, value, path="root", depth=0):
     """Record nested AnimationClip typetree shapes without dumping huge payloads."""
@@ -460,6 +462,23 @@ for bundle in bundle_files:
             rows.append((bundle.name, typ, obj.path_id, str(display_name), exported))
             counts[typ] = counts.get(typ, 0) + 1
 
+            if typ == "Animator":
+                animator_rows.append((
+                    bundle.name, obj.path_id,
+                    pointer_id(getattr(data, "m_GameObject", None)),
+                    pointer_id(getattr(data, "m_Controller", None)),
+                    pointer_id(getattr(data, "m_Avatar", None)),
+                    str(field(data, "m_HasTransformHierarchy")),
+                    str(field(data, "m_ApplyRootMotion")),
+                    str(field(data, "m_UpdateMode")),
+                    str(field(data, "m_CullingMode")),
+                ))
+            elif typ == "AnimatorController":
+                animator_controller_rows.append((
+                    bundle.name, obj.path_id, str(display_name),
+                    ";".join(str(pointer_id(x)) for x in (getattr(data, "m_AnimationClips", []) or [])),
+                ))
+
             if typ in ("SpriteRenderer", "MeshRenderer", "MeshFilter", "Animator"):
                 sprite_ref = getattr(data, "m_Sprite", None)
                 sprite_export = export_sprite_reference(sprite_ref, bundle.stem) if typ == "SpriteRenderer" else ""
@@ -569,6 +588,16 @@ with (OUT / "unity_component_links.csv").open("w", newline="", encoding="utf-8")
     w = csv.writer(f)
     w.writerow(["bundle", "gameobject_path_id", "gameobject_name", "component_path_ids"])
     w.writerows(component_rows)
+
+with (OUT / "unity_animator_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "animator_path_id", "gameobject_path_id", "controller_path_id", "avatar_path_id", "has_transform_hierarchy", "apply_root_motion", "update_mode", "culling_mode"])
+    w.writerows(animator_rows)
+
+with (OUT / "unity_animator_controller_inventory.csv").open("w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["bundle", "controller_path_id", "controller_name", "animation_clip_path_ids"])
+    w.writerows(animator_controller_rows)
 
 with (OUT / "unity_renderer_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
