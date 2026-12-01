@@ -1,83 +1,41 @@
 from pathlib import Path
 import shutil
 
-ROOT = Path("work/unity_export")
-ASSETS = Path("Assets/OriginalExtracted")
-
-MAPPINGS = [
-    ("Sprite", "Art/Sprites"),
-    ("Texture2D", "Art/Textures"),
-    ("Mesh", "Models/Meshes"),
-    ("SkinnedMeshRenderer", "Models/SkinnedMeshes"),
-    ("AudioClip", "Audio"),
-    ("ReferencedSprite", "Art/ReferencedSprites"),
-]
-
-for source_name, target_name in MAPPINGS:
-    source = ROOT / source_name
-    target = ASSETS / target_name
-    target.mkdir(parents=True, exist_ok=True)
-    count = 0
+ROOT=Path("work/unity_export")
+ASSETS=Path("Assets/OriginalExtracted")
+MAPPINGS=[("Sprite","Art/Sprites"),("Texture2D","Art/Textures"),("Mesh","Models/Meshes"),
+("SkinnedMeshRenderer","Models/SkinnedMeshes"),("AudioClip","Audio"),("ReferencedSprite","Art/ReferencedSprites")]
+for source_name,target_name in MAPPINGS:
+    source=ROOT/source_name; target=ASSETS/target_name; target.mkdir(parents=True,exist_ok=True); count=0
     if source.exists():
         for item in source.iterdir():
-            if item.is_file():
-                shutil.copy2(item, target / item.name)
-                count += 1
+            if item.is_file(): shutil.copy2(item,target/item.name); count+=1
     print(f"{source_name}: copied {count} files to {target}")
-
-metadata = [
-    "unity_object_inventory.csv",
-    "unity_script_inventory.csv",
-    "unity_hierarchy_inventory.csv",
-    "unity_component_links.csv",
-    "unity_skinned_mesh_inventory.csv",
-    "unity_mesh_skinning_inventory.csv",
-    "unity_mesh_skin_weights.csv",
-    "unity_mesh_bind_poses.csv",
-    "unity_mesh_bone_hashes.csv",
-    "unity_mesh_vertex_stream_inventory.csv",
-    "unity_animation_inventory.csv",
-    "unity_animation_detail.csv",
-    "unity_mesh_schema_inventory.csv",
-    "unity_ui_component_inventory.csv",
-    "unity_renderer_inventory.csv",
-    "type_summary.txt",
-    "extraction_errors.csv",
-]
-meta_dir = ASSETS / "SourceData"
-meta_dir.mkdir(parents=True, exist_ok=True)
+metadata=["unity_object_inventory.csv","unity_script_inventory.csv","unity_hierarchy_inventory.csv",
+"unity_component_links.csv","unity_skinned_mesh_inventory.csv","unity_mesh_skinning_inventory.csv",
+"unity_mesh_skin_weights.csv","unity_mesh_bind_poses.csv","unity_mesh_bone_hashes.csv",
+"unity_mesh_vertex_stream_inventory.csv","unity_animation_inventory.csv","unity_animation_detail.csv",
+"unity_mesh_schema_inventory.csv","unity_ui_component_inventory.csv","unity_renderer_inventory.csv",
+"unity_fish308_animation_curves.csv","unity_fish308_animation_decode_summary.csv",
+"unity_fish308_animation_tracks.json","type_summary.txt","extraction_errors.csv"]
+meta=ASSETS/"SourceData"; meta.mkdir(parents=True,exist_ok=True)
 for filename in metadata:
-    source = ROOT / filename
-    if source.exists():
-        shutil.copy2(source, meta_dir / filename)
-        print(f"Copied metadata: {filename}")
-
-# Preserve the original runtime log and PlayerAssets manifests for scene discovery.
-source_root = Path("work/extracted/com.weile.bygame/files")
-source_log = source_root / "ClientLog" / "fishing.txt"
-if source_log.exists():
-    shutil.copy2(source_log, meta_dir / "fishing_runtime_log.txt")
-    print("Copied original runtime log: fishing_runtime_log.txt")
-
-bundle_dir = source_root / "Bundles"
-if bundle_dir.exists():
-    for filename in ("versions.json",):
-        source = bundle_dir / filename
-        if source.exists():
-            shutil.copy2(source, meta_dir / filename)
-            print(f"Copied bundle manifest: {filename}")
-    for source in bundle_dir.glob("build_*.json"):
-        shutil.copy2(source, meta_dir / source.name)
-        print(f"Copied PlayerAssets build manifest: {source.name}")
-
-(ASSETS / "README.md").write_text(
-    "# Extracted original Unity assets\n\n"
-    "Generated from the supplied Fishing Frenzy Unity data archive. "
-    "PNG sprites/textures, OBJ mesh exports, WAV samples, and CSV inventories "
-    "are source material for reconstruction. These exports do not restore "
-    "the original Unity scenes, prefab links, complete rigging, animation "
-    "controllers, or compiled IL2CPP gameplay code.\n",
-    encoding="utf-8",
-)
-
-# Rebuild trigger: keep original-data analysis outputs in sync with each extraction.
+    source=ROOT/filename
+    if source.exists(): shutil.copy2(source,meta/filename); print("Copied metadata:",filename)
+source_root=Path("work/extracted/com.weile.bygame/files")
+log=source_root/"ClientLog"/"fishing.txt"
+if log.exists(): shutil.copy2(log,meta/"fishing_runtime_log.txt")
+bundles=source_root/"Bundles"
+if bundles.exists():
+    manifest=bundles/"versions.json"
+    if manifest.exists(): shutil.copy2(manifest,meta/manifest.name)
+    for source in bundles.glob("build_*.json"): shutil.copy2(source,meta/source.name)
+editor_source=Path("tools/unity_editor/Fish308AnimationImporter.cs")
+editor_target=Path("Assets/Editor/Fish308AnimationImporter.cs")
+if editor_source.exists():
+    editor_target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(editor_source,editor_target)
+    print("Installed Unity editor importer:",editor_target)
+(ASSETS/"README.md").write_text("# Extracted original Unity assets\n\n"
+"Generated from the supplied Fishing Frenzy Unity data archive. PNG sprites/textures, OBJ mesh exports, "
+"WAV samples, CSV inventories, and decoded Fish308 animation data are reconstruction source material. "
+"They do not restore the original scenes, prefab links, original animation controllers, or compiled IL2CPP gameplay code.\n",encoding="utf-8")
