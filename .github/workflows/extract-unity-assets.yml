@@ -44,15 +44,18 @@ jobs:
       - name: Extract Unity objects
         run: python tools/extract_unity_assets.py
 
-      - name: Upload focused animation and rig data
+      - name: Upload focused animation, hierarchy and name data
         uses: actions/upload-artifact@v4
         with:
           name: fishing-frenzy-animation-analysis
           path: |
             work/unity_export/AnimationClipData/
+            work/unity_export/unity_object_inventory.csv
             work/unity_export/unity_animation_inventory.csv
             work/unity_export/unity_animation_detail.csv
             work/unity_export/unity_hierarchy_inventory.csv
+            work/unity_export/unity_component_links.csv
+            work/unity_export/unity_renderer_inventory.csv
             work/unity_export/unity_skinned_mesh_inventory.csv
             work/unity_export/unity_mesh_skinning_inventory.csv
             work/unity_export/unity_mesh_skin_weights.csv
