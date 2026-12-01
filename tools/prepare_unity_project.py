@@ -30,11 +30,16 @@ if bundles.exists():
     manifest=bundles/"versions.json"
     if manifest.exists(): shutil.copy2(manifest,meta/manifest.name)
     for source in bundles.glob("build_*.json"): shutil.copy2(source,meta/source.name)
-editor_source=Path("tools/unity_editor/Fish308AnimationImporter.cs")
-editor_target=Path("Assets/Editor/Fish308AnimationImporter.cs")
-if editor_source.exists():
-    editor_target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(editor_source,editor_target)
-    print("Installed Unity editor importer:",editor_target)
+rig_source=ROOT/"Fish308Rig"/"rig_hierarchy.json"
+if rig_source.exists():
+    shutil.copy2(rig_source,meta/"fish308_rig_hierarchy.json")
+    print("Copied Fish308 rig hierarchy metadata:",meta/"fish308_rig_hierarchy.json")
+for editor_name in ["Fish308AnimationImporter.cs","Fish308RigHierarchyImporter.cs"]:
+    editor_source=Path("tools/unity_editor")/editor_name
+    editor_target=Path("Assets/Editor")/editor_name
+    if editor_source.exists():
+        editor_target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(editor_source,editor_target)
+        print("Installed Unity editor importer:",editor_target)
 (ASSETS/"README.md").write_text("# Extracted original Unity assets\n\n"
 "Generated from the supplied Fishing Frenzy Unity data archive. PNG sprites/textures, OBJ mesh exports, "
 "WAV samples, CSV inventories, and decoded Fish308 animation data are reconstruction source material. "
