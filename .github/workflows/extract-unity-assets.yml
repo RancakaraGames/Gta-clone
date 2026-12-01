@@ -44,13 +44,21 @@ jobs:
       - name: Extract Unity objects
         run: python tools/extract_unity_assets.py
 
-      - name: Upload extracted assets and inventory
+      - name: Upload focused animation and rig data
         uses: actions/upload-artifact@v4
         with:
-          name: fishing-frenzy-unity-export
+          name: fishing-frenzy-animation-analysis
           path: |
-            work/unity_export/
-            Assets/OriginalExtracted/SourceData/unity_animation_detail.csv
+            work/unity_export/AnimationClipData/
+            work/unity_export/unity_animation_inventory.csv
+            work/unity_export/unity_animation_detail.csv
+            work/unity_export/unity_hierarchy_inventory.csv
+            work/unity_export/unity_skinned_mesh_inventory.csv
+            work/unity_export/unity_mesh_skinning_inventory.csv
+            work/unity_export/unity_mesh_skin_weights.csv
+            work/unity_export/unity_mesh_bind_poses.csv
+            work/unity_export/unity_mesh_bone_hashes.csv
+            work/unity_export/type_summary.txt
           if-no-files-found: error
           retention-days: 7
-          compression-level: 1
+          compression-level: 9
