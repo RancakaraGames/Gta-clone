@@ -556,6 +556,7 @@ for bundle in bundle_files:
                     pointer_id(game_object_ref), pointer_id(parent_ref),
                     pointer_list(children),
                     vector_text(getattr(data, "m_LocalPosition", None)),
+                    vector_text(getattr(data, "m_LocalRotation", None)),
                     vector_text(getattr(data, "m_LocalScale", None)),
                     vector_text(getattr(data, "m_AnchoredPosition", None)),
                     vector_text(getattr(data, "m_SizeDelta", None)),
@@ -581,7 +582,7 @@ with (OUT / "unity_script_inventory.csv").open("w", newline="", encoding="utf-8"
 
 with (OUT / "unity_hierarchy_inventory.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["bundle", "transform_type", "transform_path_id", "gameobject_path_id", "parent_transform_path_id", "child_transform_path_ids", "local_position", "local_scale", "anchored_position", "size_delta", "anchor_min", "anchor_max", "pivot"])
+    w.writerow(["bundle", "transform_type", "transform_path_id", "gameobject_path_id", "parent_transform_path_id", "child_transform_path_ids", "local_position", "local_rotation", "local_scale", "anchored_position", "size_delta", "anchor_min", "anchor_max", "pivot"])
     w.writerows(hierarchy_rows)
 
 with (OUT / "unity_component_links.csv").open("w", newline="", encoding="utf-8") as f:

@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/extract-unity-assets.yml"
       - "tools/extract_unity_assets.py"
+      - "tools/package_fish308_rig.py"
       - "tools/decode_fish_mecanim.py"
       - "tools/group_fish_animation_tracks.py"
       - "tools/package_fish308_rig.py"
