@@ -30,10 +30,10 @@ if bundles.exists():
     manifest=bundles/"versions.json"
     if manifest.exists(): shutil.copy2(manifest,meta/manifest.name)
     for source in bundles.glob("build_*.json"): shutil.copy2(source,meta/source.name)
-rig_source=ROOT/"Fish308Rig"/"rig_hierarchy.json"
-if rig_source.exists():
-    shutil.copy2(rig_source,meta/"fish308_rig_hierarchy.json")
-    print("Copied Fish308 rig hierarchy metadata:",meta/"fish308_rig_hierarchy.json")
+for source, target_name in [(ROOT/"Fish308Rig"/"rig_hierarchy.json","fish308_rig_hierarchy.json"),(ROOT/"Fish308Rig"/"skinning_data.json","fish308_skinning_data.json")]:
+    if source.exists():
+        shutil.copy2(source,meta/target_name)
+        print("Copied Fish308 reconstruction metadata:",meta/target_name)
 for editor_name in ["Fish308AnimationImporter.cs","Fish308RigHierarchyImporter.cs"]:
     editor_source=Path("tools/unity_editor")/editor_name
     editor_target=Path("Assets/Editor")/editor_name
