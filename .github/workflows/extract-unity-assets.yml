@@ -9,6 +9,7 @@ on:
       - ".github/workflows/extract-unity-assets.yml"
       - "tools/extract_unity_assets.py"
       - "tools/package_fish308_rig.py"
+      - "tools/package_fish308_skinning.py"
       - "tools/decode_fish_mecanim.py"
       - "tools/group_fish_animation_tracks.py"
       - "tools/package_fish308_rig.py"
@@ -51,6 +52,9 @@ jobs:
 
       - name: Package Fish308 skinned mesh geometry
         run: python tools/package_fish308_rig.py
+
+      - name: Package Fish308 original skin weights and bind poses
+        run: python tools/package_fish308_skinning.py
 
       - name: Decode Fish308 animation curves
         run: python tools/decode_fish_mecanim.py
