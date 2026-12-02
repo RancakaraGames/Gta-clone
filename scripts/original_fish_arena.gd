@@ -12,6 +12,9 @@ const FISH_COLORS := [
 const FISH_SIZES := [42.0, 36.0, 50.0, 40.0, 34.0, 46.0, 38.0, 48.0]
 const FISH_HP := [2, 1, 3, 2, 1, 2, 1, 3]
 const ROUND_LENGTH := 60.0
+const CANNON_COSTS := [100, 250, 500]
+const CANNON_DAMAGE := [1, 2, 3]
+const CANNON_SPEEDS := [760.0, 850.0, 950.0]
 
 var arena_size := Vector2.ZERO
 var fish: Array[Dictionary] = []
@@ -29,6 +32,7 @@ var shots_fired := 0
 var round_number := 1
 var round_time_left := ROUND_LENGTH
 var cannon_angle := -PI / 2.0
+var cannon_level := 0
 var shot_cooldown := 0.0
 var cannon_base := Vector2.ZERO
 
@@ -76,7 +80,7 @@ func _process(delta: float) -> void:
         b["life"] = float(b["life"]) - delta
         var target := _find_hit_fish(Vector2(b["pos"]))
         if target >= 0:
-            _damage_fish(target, false, Vector2(b["pos"]))
+            _damage_fish(target, false, Vector2(b["pos"]), int(b.get("damage", 1)))
             bullets.remove_at(i)
         elif float(b["life"]) <= 0.0 or Vector2(b["pos"]).y < 55.0:
             bullets.remove_at(i)
@@ -132,9 +136,9 @@ func _find_hit_fish(point: Vector2) -> int:
             return i
     return -1
 
-func _damage_fish(index: int, by_bot: bool, hit_position: Vector2) -> void:
+func _damage_fish(index: int, by_bot: bool, hit_position: Vector2, damage_amount: int = 1) -> void:
     var f: Dictionary = fish[index]
-    f["hp"] = int(f["hp"]) - 1
+    f["hp"] = int(f["hp"]) - damage_amount
     fish[index] = f
     hit_effects.append({"pos": hit_position, "life": 0.35})
     if int(f["hp"]) <= 0:
@@ -165,19 +169,30 @@ func _bot_fire() -> void:
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch and event.pressed:
-        _fire_at(event.position)
+        if not _select_cannon_at(event.position):
+            _fire_at(event.position)
     elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-        _fire_at(event.position)
+        if not _select_cannon_at(event.position):
+            _fire_at(event.position)
     elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
         _aim(event.position)
 
+func _select_cannon_at(point: Vector2) -> bool:
+    if point.y < arena_size.y - 112.0 or point.x > 350.0:
+        return false
+    var selected := clampi(int(point.x / 112.0), 0, 2)
+    cannon_level = selected
+    queue_redraw()
+    return true
+
 func _fire_at(target: Vector2) -> void:
     _aim(target)
-    if shot_cooldown <= 0.0 and coins >= 100:
+    var shot_cost: int = CANNON_COSTS[cannon_level]
+    if shot_cooldown <= 0.0 and coins >= shot_cost:
         var direction := Vector2.RIGHT.rotated(cannon_angle)
-        bullets.append({"pos": cannon_base + direction * 58.0, "vel": direction * 760.0, "life": 1.7})
+        bullets.append({"pos": cannon_base + direction * 58.0, "vel": direction * CANNON_SPEEDS[cannon_level], "life": 1.7, "damage": CANNON_DAMAGE[cannon_level]})
         shot_cooldown = 0.18
-        coins -= 100
+        coins -= shot_cost
         shots_fired += 1
 
 func _aim(target: Vector2) -> void:
@@ -267,6 +282,13 @@ func _draw() -> void:
     draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 430, 25), round_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.76, 0.88, 1.0))
     draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 245, 50), "KOIN: %s" % _format_coins(coins), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(1.0, 0.84, 0.32))
     draw_rect(Rect2(0, arena_size.y - 122, arena_size.x, 122), Color(0.015, 0.045, 0.10, 0.90))
+    for level in range(3):
+        var button_rect := Rect2(16.0 + float(level) * 112.0, arena_size.y - 105.0, 102.0, 54.0)
+        var button_color := Color(0.42, 0.28, 0.10, 0.98) if level == cannon_level else Color(0.08, 0.16, 0.25, 0.98)
+        draw_rect(button_rect, button_color)
+        draw_rect(button_rect, Color(1.0, 0.82, 0.35, 0.9) if level == cannon_level else Color(0.35, 0.52, 0.66, 0.8), false, 2.0)
+        draw_string(ThemeDB.fallback_font, button_rect.position + Vector2(10, 21), "MERIAM %d" % (level + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+        draw_string(ThemeDB.fallback_font, button_rect.position + Vector2(10, 41), "%d KOIN" % CANNON_COSTS[level], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1.0, 0.86, 0.40))
     draw_circle(bot_base, 30.0, Color(0.22, 0.07, 0.10))
     draw_circle(bot_base, 21.0, Color(0.42, 0.15, 0.18))
     draw_set_transform(bot_base, bot_angle - PI / 2.0)
@@ -278,7 +300,7 @@ func _draw() -> void:
     draw_rect(Rect2(-13, -70, 26, 76), Color(0.75, 0.79, 0.84))
     draw_rect(Rect2(-6, -65, 7, 58), Color(1.0, 0.85, 0.42))
     draw_set_transform(Vector2.ZERO)
-    draw_string(ThemeDB.fallback_font, Vector2(18, arena_size.y - 18), "SENTUH AREA IKAN UNTUK MENEMBAK  •  BIAYA 100 KOIN  •  BOT AKTIF", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
+    draw_string(ThemeDB.fallback_font, Vector2(365, arena_size.y - 18), "PILIH MERIAM DI KIRI  •  SENTUH IKAN UNTUK MENEMBAK  •  BOT AKTIF", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
     draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 155, arena_size.y - 18), "TEMBAKAN: %d" % shots_fired, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
 
 func _format_coins(value: int) -> String:
