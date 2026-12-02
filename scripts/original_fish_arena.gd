@@ -120,7 +120,7 @@ func _start_next_round() -> void:
     var speed_scale := minf(1.0 + float(round_number - 1) * 0.08, 1.6)
     for i in range(fish.size()):
         var f: Dictionary = fish[i]
-        f["vel"] = Vector2(f["vel"]) .normalized() * 80.0 * speed_scale
+        f["vel"] = Vector2(f["vel"]).normalized() * 80.0 * speed_scale
         fish[i] = f
     bot_cooldown = minf(bot_cooldown, maxf(0.45, 1.1 - float(round_number - 1) * 0.05))
 
@@ -160,7 +160,8 @@ func _bot_fire() -> void:
     var direction := (target_pos - bot_base).normalized()
     bot_angle = direction.angle()
     bot_bullets.append({"pos": bot_base + direction * 48.0, "vel": direction * 440.0, "life": 2.0})
-    bot_cooldown = randf_range(0.85, 1.45)
+    var difficulty := float(round_number - 1) * 0.04
+    bot_cooldown = randf_range(maxf(0.45, 0.85 - difficulty), maxf(0.65, 1.45 - difficulty))
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch and event.pressed:
