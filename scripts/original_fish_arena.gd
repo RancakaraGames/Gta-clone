@@ -56,6 +56,8 @@ var cannon_unlocked: Array[bool] = [true, false, false]
 var shop_notice := ""
 var shop_notice_time := 0.0
 var shot_cooldown := 0.0
+var touch_firing := false
+var touch_target := Vector2.ZERO
 var cannon_base := Vector2.ZERO
 var boss_active := false
 
@@ -101,6 +103,8 @@ func _process(delta: float) -> void:
         queue_redraw()
         return
     shot_cooldown = maxf(0.0, shot_cooldown - delta)
+    if touch_firing and shot_cooldown <= 0.0:
+        _fire_at(touch_target)
     shop_notice_time = maxf(0.0, shop_notice_time - delta)
     round_time_left -= delta
     if round_time_left <= 0.0:
@@ -232,6 +236,8 @@ func _restart_match() -> void:
     shop_notice_time = 0.0
     cannon_angle = -PI / 2.0
     shot_cooldown = 0.0
+    touch_firing = false
+    touch_target = Vector2.ZERO
     bot_cooldown = 1.1
     bot_angle = PI / 2.0
     match_finished = false
@@ -341,9 +347,18 @@ func _input(event: InputEvent) -> void:
             elif _lobby_button_rect().has_point(event.position):
                 _return_to_lobby()
         return
-    if event is InputEventScreenTouch and event.pressed:
-        if not _select_cannon_at(event.position):
-            _fire_at(event.position)
+    if event is InputEventScreenTouch:
+        if event.pressed:
+            if not _select_cannon_at(event.position):
+                touch_firing = true
+                touch_target = event.position
+                _fire_at(touch_target)
+        else:
+            touch_firing = false
+    elif event is InputEventScreenDrag:
+        if touch_firing:
+            touch_target = event.position
+            _aim(touch_target)
     elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
         if not _select_cannon_at(event.position):
             _fire_at(event.position)
