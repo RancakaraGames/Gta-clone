@@ -2,7 +2,7 @@ extends Node2D
 
 # Asset-backed fishing arena using sprites extracted from the supplied Unity archive.
 # Fish movement and rewards are reconstructed gameplay, not restored Unity code.
-const CATALOG := "res://assets/original/fish_sprite_catalog.csv"
+const CATALOG := "res://assets/original/fish_sprite_catalog.txt"
 const FISH_IDS := ["tj_308", "tj_516", "tj_562", "tj_646", "tj_563", "tj_445", "tj_305", "tj_522"]
 const FISH_REWARDS := [500, 300, 800, 600, 250, 450, 350, 700]
 const FISH_TARGET_HEIGHTS: Array[float] = [82.0, 66.0, 92.0, 74.0, 62.0, 86.0, 70.0, 78.0]
