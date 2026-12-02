@@ -26,6 +26,8 @@ var bot_angle := PI / 2.0
 var bot_base := Vector2.ZERO
 var hit_effects: Array[Dictionary] = []
 var reward_effects: Array[Dictionary] = []
+var catch_particles: Array[Dictionary] = []
+var catch_rings: Array[Dictionary] = []
 var coins := 4000000
 var score := 0
 var shots_fired := 0
@@ -104,6 +106,19 @@ func _process(delta: float) -> void:
         hit_effects[i]["life"] = float(hit_effects[i]["life"]) - delta
         if float(hit_effects[i]["life"]) <= 0.0:
             hit_effects.remove_at(i)
+    for i in range(catch_particles.size() - 1, -1, -1):
+        var particle: Dictionary = catch_particles[i]
+        particle["pos"] = Vector2(particle["pos"]) + Vector2(particle["vel"]) * delta
+        particle["vel"] = Vector2(particle["vel"]) * 0.94
+        particle["life"] = float(particle["life"]) - delta
+        if float(particle["life"]) <= 0.0:
+            catch_particles.remove_at(i)
+        else:
+            catch_particles[i] = particle
+    for i in range(catch_rings.size() - 1, -1, -1):
+        catch_rings[i]["life"] = float(catch_rings[i]["life"]) - delta
+        if float(catch_rings[i]["life"]) <= 0.0:
+            catch_rings.remove_at(i)
     for i in range(reward_effects.size() - 1, -1, -1):
         var reward_effect: Dictionary = reward_effects[i]
         reward_effect["life"] = float(reward_effect["life"]) - delta
@@ -150,6 +165,12 @@ func _damage_fish(index: int, by_bot: bool, hit_position: Vector2, damage_amount
             coins += reward
             score += reward
             reward_effects.append({"pos": Vector2(f["pos"]), "life": 1.15, "amount": reward})
+        var catch_position: Vector2 = Vector2(f["pos"])
+        catch_rings.append({"pos": catch_position, "life": 0.48, "color": Color(1.0, 0.78, 0.22) if not by_bot else Color(1.0, 0.32, 0.25)})
+        for particle_index in range(12):
+            var particle_angle := TAU * float(particle_index) / 12.0 + randf_range(-0.18, 0.18)
+            var particle_speed := randf_range(65.0, 190.0)
+            catch_particles.append({"pos": catch_position, "vel": Vector2.RIGHT.rotated(particle_angle) * particle_speed, "life": randf_range(0.28, 0.62), "color": Color(1.0, 0.83, 0.30) if not by_bot else Color(1.0, 0.38, 0.30)})
         var direction := 1.0 if Vector2(f["vel"]).x > 0.0 else -1.0
         f["pos"] = Vector2(-90.0 if direction > 0.0 else arena_size.x + 90.0, randf_range(105.0, arena_size.y - 185.0))
         f["hp"] = FISH_HP[kind]
@@ -256,6 +277,12 @@ func _draw() -> void:
         draw_rect(bar_rect, Color(0.015, 0.035, 0.06, 0.85))
         draw_rect(Rect2(bar_rect.position, Vector2(bar_width * hp_ratio, bar_rect.size.y)), Color(0.30, 0.95, 0.58, 0.95))
 
+    for ring in catch_rings:
+        var ring_progress := 1.0 - float(ring["life"]) / 0.48
+        draw_arc(Vector2(ring["pos"]), 18.0 + ring_progress * 58.0, 0.0, TAU, 32, Color(ring["color"], 1.0 - ring_progress), 5.0)
+    for particle in catch_particles:
+        var particle_alpha := clampf(float(particle["life"]) / 0.62, 0.0, 1.0)
+        draw_circle(Vector2(particle["pos"]), 3.0 + particle_alpha * 2.5, Color(particle["color"], particle_alpha))
     for effect in hit_effects:
         var progress := clampf(1.0 - float(effect["life"]) / 0.35, 0.0, 1.0)
         draw_arc(Vector2(effect["pos"]), 12.0 + progress * 42.0, 0.0, TAU, 28, Color(1.0, 0.84, 0.30, 1.0 - progress), 4.0)
