@@ -23,7 +23,6 @@ var bot_base := Vector2.ZERO
 var hit_effects: Array[Dictionary] = []
 var coins := 4000000
 var score := 0
-var caught_count := 0
 var shots_fired := 0
 var cannon_angle := -PI / 2.0
 var shot_cooldown := 0.0
@@ -117,7 +116,6 @@ func _damage_fish(index: int, by_bot: bool, hit_position: Vector2) -> void:
         else:
             coins += reward
             score += reward
-            caught_count += 1
         var direction := 1.0 if Vector2(f["vel"]).x > 0.0 else -1.0
         f["pos"] = Vector2(-90.0 if direction > 0.0 else arena_size.x + 90.0, randf_range(105.0, arena_size.y - 185.0))
         f["hp"] = FISH_HP[kind]
@@ -213,7 +211,7 @@ func _draw() -> void:
         draw_rect(Rect2(bar_rect.position, Vector2(bar_width * hp_ratio, bar_rect.size.y)), Color(0.30, 0.95, 0.58, 0.95))
 
     for effect in hit_effects:
-        var progress := 1.0 - float(effect["life"]) / 0.45
+        var progress := clampf(1.0 - float(effect["life"]) / 0.35, 0.0, 1.0)
         draw_arc(Vector2(effect["pos"]), 12.0 + progress * 42.0, 0.0, TAU, 28, Color(1.0, 0.84, 0.30, 1.0 - progress), 4.0)
     for b in bullets:
         draw_circle(Vector2(b["pos"]), 9.0, Color(1.0, 0.72, 0.18, 0.45))
