@@ -29,6 +29,7 @@ const BOSS_FISH_SIZE_MULTIPLIER := 1.7
 const BOSS_FISH_COLOR := Color(0.68, 0.34, 1.0)
 
 var arena_size := Vector2.ZERO
+var in_lobby := true
 var fish: Array[Dictionary] = []
 var bullets: Array[Dictionary] = []
 var bot_bullets: Array[Dictionary] = []
@@ -93,6 +94,9 @@ func _save_progress() -> void:
         push_warning("Gagal menyimpan progres ROYALPLAY: %s" % error_string(error))
 
 func _process(delta: float) -> void:
+    if in_lobby:
+        queue_redraw()
+        return
     if match_finished:
         queue_redraw()
         return
@@ -319,6 +323,12 @@ func _bot_fire() -> void:
     bot_cooldown = randf_range(maxf(0.45, 0.85 - difficulty), maxf(0.65, 1.45 - difficulty))
 
 func _input(event: InputEvent) -> void:
+    if in_lobby:
+        if event is InputEventScreenTouch and event.pressed and _lobby_start_rect().has_point(event.position):
+            _start_game()
+        elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and _lobby_start_rect().has_point(event.position):
+            _start_game()
+        return
     if match_finished:
         if event is InputEventScreenTouch and event.pressed and _restart_button_rect().has_point(event.position):
             _restart_match()
@@ -333,6 +343,42 @@ func _input(event: InputEvent) -> void:
             _fire_at(event.position)
     elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
         _aim(event.position)
+
+func _lobby_start_rect() -> Rect2:
+    return Rect2(arena_size.x * 0.5 - 170.0, arena_size.y * 0.64, 340.0, 68.0)
+
+func _start_game() -> void:
+    in_lobby = false
+    round_number = 1
+    round_time_left = ROUND_LENGTH
+    bot_cooldown = 1.1
+    queue_redraw()
+
+func _draw_lobby() -> void:
+    draw_rect(Rect2(Vector2.ZERO, arena_size), Color(0.008, 0.025, 0.075))
+    draw_rect(Rect2(0.0, 0.0, arena_size.x, arena_size.y * 0.28), Color(0.025, 0.075, 0.16))
+    for i in range(18):
+        var px := fposmod(float(i * 113) + Time.get_ticks_msec() * 0.008, arena_size.x)
+        var py := fposmod(float(i * 71) + Time.get_ticks_msec() * 0.012, arena_size.y)
+        draw_circle(Vector2(px, py), 2.0 + float(i % 3), Color(0.30, 0.72, 0.92, 0.22))
+    var panel := Rect2(arena_size.x * 0.5 - 310.0, arena_size.y * 0.16, 620.0, arena_size.y * 0.68)
+    draw_rect(panel, Color(0.018, 0.065, 0.14, 0.96))
+    draw_rect(panel, Color(0.78, 0.59, 0.22, 0.95), false, 3.0)
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x * 0.5, panel.position.y + 65.0), "ROYALPLAY", HORIZONTAL_ALIGNMENT_CENTER, -1, 42, Color(1.0, 0.82, 0.35))
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x * 0.5, panel.position.y + 99.0), "ARCADE GAME", HORIZONTAL_ALIGNMENT_CENTER, -1, 16, Color(0.70, 0.83, 0.98))
+    draw_line(Vector2(panel.position.x + 70.0, panel.position.y + 122.0), Vector2(panel.end.x - 70.0, panel.position.y + 122.0), Color(0.70, 0.52, 0.22, 0.8), 2.0)
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x * 0.5, panel.position.y + 166.0), "PILIH PERMAINAN", HORIZONTAL_ALIGNMENT_CENTER, -1, 21, Color.WHITE)
+    var game_card := Rect2(arena_size.x * 0.5 - 220.0, panel.position.y + 190.0, 440.0, 82.0)
+    draw_rect(game_card, Color(0.07, 0.15, 0.27, 1.0))
+    draw_rect(game_card, Color(0.58, 0.43, 0.20, 0.95), false, 2.0)
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x * 0.5, game_card.position.y + 34.0), "TEMBAK IKAN", HORIZONTAL_ALIGNMENT_CENTER, -1, 25, Color(0.94, 0.83, 0.53))
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x * 0.5, game_card.position.y + 60.0), "MODE LATIHAN  •  LAWAN BOT", HORIZONTAL_ALIGNMENT_CENTER, -1, 14, Color(0.74, 0.87, 0.98))
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x * 0.5, panel.position.y + 307.0), "SALDO KOIN: %s" % _format_coins(coins), HORIZONTAL_ALIGNMENT_CENTER, -1, 22, Color(1.0, 0.83, 0.30))
+    var start_rect := _lobby_start_rect()
+    draw_rect(start_rect, Color(0.42, 0.28, 0.09))
+    draw_rect(start_rect, Color(1.0, 0.82, 0.34), false, 3.0)
+    draw_string(ThemeDB.fallback_font, start_rect.position + Vector2(start_rect.size.x * 0.5, 43.0), "MULAI BERMAIN", HORIZONTAL_ALIGNMENT_CENTER, -1, 23, Color.WHITE)
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x * 0.5, panel.end.y - 16.0), "3 RONDE  •  PROGRES TERSIMPAN OTOMATIS", HORIZONTAL_ALIGNMENT_CENTER, -1, 13, Color(0.65, 0.78, 0.91))
 
 func _restart_button_rect() -> Rect2:
     return Rect2(arena_size.x * 0.5 - 125.0, arena_size.y * 0.5 + 78.0, 250.0, 62.0)
@@ -407,6 +453,9 @@ func _draw_fish(p: Vector2, radius: float, color: Color, direction: float) -> vo
     draw_arc(p, radius + 2.0, 0.0, TAU, 28, Color(1, 1, 1, 0.78), 2.2)
 
 func _draw() -> void:
+    if in_lobby:
+        _draw_lobby()
+        return
     draw_rect(Rect2(Vector2.ZERO, arena_size), Color(0.008, 0.10, 0.20))
     for i in range(10):
         var y := 80.0 + float(i) * arena_size.y / 10.0
