@@ -477,6 +477,18 @@ func _draw_fish(p: Vector2, radius: float, color: Color, direction: float) -> vo
         belly.append(p + Vector2(cos(angle) * radius * 0.66, sin(angle) * radius * 0.43 + radius * 0.08))
     draw_colored_polygon(belly, color.lightened(0.28))
 
+    # Subtle scale pattern and gill details give the procedural fish more depth.
+    for scale_row in range(2):
+        for scale_col in range(3):
+            var scale_pos := p + Vector2(
+                -radius * 0.34 + float(scale_col) * radius * 0.24,
+                -radius * 0.10 + float(scale_row) * radius * 0.25
+            )
+            draw_arc(scale_pos, radius * 0.105, -0.35, PI * 0.85, 10, color.lightened(0.42), 1.5)
+    var gill_pos := p + Vector2(radius * 0.22 * direction, radius * 0.02)
+    draw_arc(gill_pos, radius * 0.30, -1.05, 1.05, 16, color.darkened(0.34), 2.0)
+    draw_line(p + Vector2(-radius * 0.38, radius * 0.43), p + Vector2(radius * 0.35, radius * 0.43), Color(1.0, 1.0, 1.0, 0.16), 1.5)
+
     var eye := p + Vector2(radius * 0.53 * direction, -radius * 0.13)
     draw_circle(eye, maxf(5.0, radius * 0.19), Color.WHITE)
     draw_circle(eye + Vector2(direction * 1.5, 0.0), maxf(2.8, radius * 0.105), Color(0.02, 0.06, 0.12))
