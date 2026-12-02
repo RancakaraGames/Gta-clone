@@ -67,7 +67,8 @@ func _ready() -> void:
     randomize()
     arena_size = get_viewport_rect().size
     _load_progress()
-    _setup_audio()
+    # Defer procedural audio generation so a device audio issue cannot block the first lobby frame.
+    call_deferred("_setup_audio")
     cannon_base = Vector2(arena_size.x * 0.5, arena_size.y - 82.0)
     bot_base = Vector2(arena_size.x * 0.5, 88.0)
     _spawn_fish()
