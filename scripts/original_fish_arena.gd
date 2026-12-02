@@ -70,7 +70,7 @@ func _process(delta: float) -> void:
         b["life"] = float(b["life"]) - delta
         var target := _find_hit_fish(Vector2(b["pos"]))
         if target >= 0:
-            _catch_fish(target, Vector2(b["pos"]))
+            _damage_fish(target, false, Vector2(b["pos"]))
             bullets.remove_at(i)
         elif float(b["life"]) <= 0.0 or Vector2(b["pos"]).y < 55.0:
             bullets.remove_at(i)
