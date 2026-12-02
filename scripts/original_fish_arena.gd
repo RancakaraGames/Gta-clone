@@ -21,6 +21,7 @@ var bot_cooldown := 1.1
 var bot_angle := PI / 2.0
 var bot_base := Vector2.ZERO
 var hit_effects: Array[Dictionary] = []
+var reward_effects: Array[Dictionary] = []
 var coins := 4000000
 var score := 0
 var shots_fired := 0
@@ -93,6 +94,14 @@ func _process(delta: float) -> void:
         hit_effects[i]["life"] = float(hit_effects[i]["life"]) - delta
         if float(hit_effects[i]["life"]) <= 0.0:
             hit_effects.remove_at(i)
+    for i in range(reward_effects.size() - 1, -1, -1):
+        var reward_effect: Dictionary = reward_effects[i]
+        reward_effect["life"] = float(reward_effect["life"]) - delta
+        reward_effect["pos"] = Vector2(reward_effect["pos"]) + Vector2(0.0, -34.0 * delta)
+        if float(reward_effect["life"]) <= 0.0:
+            reward_effects.remove_at(i)
+        else:
+            reward_effects[i] = reward_effect
     queue_redraw()
 
 func _find_hit_fish(point: Vector2) -> int:
@@ -116,6 +125,7 @@ func _damage_fish(index: int, by_bot: bool, hit_position: Vector2) -> void:
         else:
             coins += reward
             score += reward
+            reward_effects.append({"pos": Vector2(f["pos"]), "life": 1.15, "amount": reward})
         var direction := 1.0 if Vector2(f["vel"]).x > 0.0 else -1.0
         f["pos"] = Vector2(-90.0 if direction > 0.0 else arena_size.x + 90.0, randf_range(105.0, arena_size.y - 185.0))
         f["hp"] = FISH_HP[kind]
@@ -213,6 +223,14 @@ func _draw() -> void:
     for effect in hit_effects:
         var progress := clampf(1.0 - float(effect["life"]) / 0.35, 0.0, 1.0)
         draw_arc(Vector2(effect["pos"]), 12.0 + progress * 42.0, 0.0, TAU, 28, Color(1.0, 0.84, 0.30, 1.0 - progress), 4.0)
+    for reward_effect in reward_effects:
+        var reward_progress := clampf(float(reward_effect["life"]) / 1.15, 0.0, 1.0)
+        var reward_alpha := minf(1.0, reward_progress * 2.5)
+        var reward_text := "+%d KOIN" % int(reward_effect["amount"])
+        var reward_pos: Vector2 = reward_effect["pos"]
+        draw_string(ThemeDB.fallback_font, reward_pos + Vector2(1.5, 1.5), reward_text, HORIZONTAL_ALIGNMENT_CENTER, -1, 19, Color(0.02, 0.04, 0.08, reward_alpha * 0.8))
+        draw_string(ThemeDB.fallback_font, reward_pos, reward_text, HORIZONTAL_ALIGNMENT_CENTER, -1, 19, Color(1.0, 0.86, 0.30, reward_alpha))
+
     for b in bullets:
         draw_circle(Vector2(b["pos"]), 9.0, Color(1.0, 0.72, 0.18, 0.45))
         draw_circle(Vector2(b["pos"]), 5.0, Color(1.0, 0.91, 0.56))
