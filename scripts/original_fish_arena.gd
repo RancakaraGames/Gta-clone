@@ -60,15 +60,70 @@ var touch_firing := false
 var touch_target := Vector2.ZERO
 var cannon_base := Vector2.ZERO
 var boss_active := false
+var audio_players: Array[AudioStreamPlayer] = []
+var sound_bank: Dictionary = {}
 
 func _ready() -> void:
     randomize()
     arena_size = get_viewport_rect().size
     _load_progress()
+    _setup_audio()
     cannon_base = Vector2(arena_size.x * 0.5, arena_size.y - 82.0)
     bot_base = Vector2(arena_size.x * 0.5, 88.0)
     _spawn_fish()
     queue_redraw()
+
+
+func _setup_audio() -> void:
+    # Procedural PCM sounds avoid external audio assets and work offline on Android.
+    sound_bank["player_shot"] = _make_tone(520.0, 0.095, 0.42, 0.42)
+    sound_bank["bot_shot"] = _make_tone(245.0, 0.13, 0.30, 0.58)
+    sound_bank["hit"] = _make_tone(760.0, 0.075, 0.28, 0.34)
+    sound_bank["catch"] = _make_tone(920.0, 0.22, 0.40, 0.24)
+    sound_bank["rare"] = _make_tone(1180.0, 0.34, 0.48, 0.18)
+    sound_bank["boss"] = _make_tone(165.0, 0.52, 0.52, 0.72)
+    for i in range(8):
+        var player := AudioStreamPlayer.new()
+        player.name = "SFXPlayer%d" % i
+        player.volume_db = -3.0
+        add_child(player)
+        audio_players.append(player)
+
+func _make_tone(frequency: float, duration: float, volume: float, decay: float) -> AudioStreamWAV:
+    var sample_rate := 22050
+    var sample_count := int(sample_rate * duration)
+    var pcm := PackedByteArray()
+    pcm.resize(sample_count * 2)
+    for i in range(sample_count):
+        var t := float(i) / float(sample_rate)
+        var envelope := pow(maxf(0.0, 1.0 - float(i) / float(sample_count)), decay * 5.0)
+        var sweep := frequency * (1.0 - 0.28 * float(i) / float(sample_count))
+        var phase := TAU * sweep * t
+        var wave := sin(phase) * 0.72 + sin(phase * 2.01) * 0.20 + sin(phase * 3.97) * 0.08
+        var sample := clampf(wave * envelope * volume, -1.0, 1.0)
+        pcm.encode_s16(i * 2, int(sample * 32767.0))
+    var stream := AudioStreamWAV.new()
+    stream.format = AudioStreamWAV.FORMAT_16_BITS
+    stream.mix_rate = sample_rate
+    stream.stereo = false
+    stream.data = pcm
+    return stream
+
+func _play_sfx(sound_name: String, pitch: float = 1.0) -> void:
+    if not sound_bank.has(sound_name):
+        return
+    for player in audio_players:
+        if not player.playing:
+            player.stream = sound_bank[sound_name]
+            player.pitch_scale = pitch
+            player.play()
+            return
+    # Reuse the oldest slot if many effects happen on the same frame.
+    var fallback: AudioStreamPlayer = audio_players[0]
+    fallback.stop()
+    fallback.stream = sound_bank[sound_name]
+    fallback.pitch_scale = pitch
+    fallback.play()
 
 func _load_progress() -> void:
     var save := ConfigFile.new()
@@ -283,12 +338,14 @@ func _damage_fish(index: int, by_bot: bool, hit_position: Vector2, damage_amount
     f["hp"] = int(f["hp"]) - damage_amount
     fish[index] = f
     hit_effects.append({"pos": hit_position, "life": 0.35})
+    _play_sfx("hit", 0.82 if by_bot else randf_range(0.96, 1.08))
     if int(f["hp"]) <= 0:
         var kind: int = int(f["kind"])
         var is_boss := bool(f.get("boss", false))
         var is_rare := bool(f.get("rare", false))
         var reward_multiplier := BOSS_REWARD_MULTIPLIER if is_boss else (RARE_REWARD_MULTIPLIER if is_rare else 1)
         var reward: int = FISH_REWARDS[kind] * reward_multiplier
+        _play_sfx("boss" if is_boss else ("rare" if is_rare else "catch"), 1.0 if not by_bot else 0.88)
         if by_bot:
             bot_score += reward
         else:
@@ -325,6 +382,7 @@ func _bot_fire() -> void:
     var direction := (target_pos - bot_base).normalized()
     bot_angle = direction.angle()
     bot_bullets.append({"pos": bot_base + direction * 48.0, "vel": direction * 440.0, "life": 2.0})
+    _play_sfx("bot_shot", randf_range(0.92, 1.08))
     var difficulty := float(round_number - 1) * 0.04
     bot_cooldown = randf_range(maxf(0.45, 0.85 - difficulty), maxf(0.65, 1.45 - difficulty))
 
@@ -441,6 +499,7 @@ func _fire_at(target: Vector2) -> void:
         var direction := Vector2.RIGHT.rotated(cannon_angle)
         bullets.append({"pos": cannon_base + direction * 58.0, "vel": direction * CANNON_SPEEDS[cannon_level], "life": 1.7, "damage": CANNON_DAMAGE[cannon_level]})
         shot_cooldown = 0.18
+        _play_sfx("player_shot", 1.0 + float(cannon_level) * 0.12)
         coins -= shot_cost
         _save_progress()
         shots_fired += 1
