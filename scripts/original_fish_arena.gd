@@ -1,89 +1,69 @@
 extends Node2D
 
-# Fish textures are preloaded so Godot includes them in the exported Android PCK.
-# Gameplay is reconstructed around extracted art; it is not original Unity source.
-const FISH_TEXTURES = [
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-1736680934566101212_Sprite_-1736680934566101212.webp"),
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8667725452674184915_Sprite_-8667725452674184915.webp"),
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8666678600068554612_Sprite_-8666678600068554612.webp"),
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8636289581144187490_Sprite_-8636289581144187490.webp"),
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8395186491848573371_Sprite_-8395186491848573371.webp"),
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8355430458659559443_Sprite_-8355430458659559443.webp"),
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8346620173253534391_Sprite_-8346620173253534391.webp"),
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-7328072527003346252_Sprite_-7328072527003346252.webp")
+# Reconstructed fish arena. Fish are drawn directly by this node so they remain
+# visible even if extracted Unity sprite textures fail to import on Android.
+const FISH_REWARDS := [500, 300, 800, 600, 250, 450, 350, 700]
+const FISH_COLORS := [
+    Color(0.98, 0.48, 0.18), Color(0.20, 0.78, 0.92),
+    Color(0.96, 0.72, 0.18), Color(0.70, 0.48, 0.96),
+    Color(0.30, 0.86, 0.55), Color(0.96, 0.42, 0.58),
+    Color(0.35, 0.66, 1.0), Color(0.96, 0.62, 0.25)
 ]
-const FISH_REWARDS = [500, 300, 800, 600, 250, 450, 350, 700]
-const FISH_TARGET_HEIGHTS: Array[float] = [132.0, 112.0, 145.0, 120.0, 105.0, 128.0, 115.0, 138.0]
+const FISH_SIZES := [28.0, 23.0, 34.0, 26.0, 20.0, 30.0, 25.0, 32.0]
 
-var fish_nodes: Array[Sprite2D] = []
-var fish_velocity: Array[Vector2] = []
-var fish_hit_radius: Array[float] = []
 var arena_size := Vector2.ZERO
+var fish: Array[Dictionary] = []
+var bullets: Array[Dictionary] = []
+var hit_effects: Array[Dictionary] = []
 var coins := 4000000
 var score := 0
 var caught_count := 0
 var shots_fired := 0
 var cannon_angle := -PI / 2.0
 var shot_cooldown := 0.0
-var bullets: Array[Dictionary] = []
-var hit_effects: Array[Dictionary] = []
 var cannon_base := Vector2.ZERO
 
 func _ready() -> void:
     randomize()
     arena_size = get_viewport_rect().size
     cannon_base = Vector2(arena_size.x * 0.5, arena_size.y - 82.0)
-    _spawn_fish()
-    queue_redraw()
-
-func _spawn_fish() -> void:
-    for i in range(FISH_TEXTURES.size()):
-        var texture: Texture2D = FISH_TEXTURES[i]
-        if texture == null:
-            push_error("Tekstur ikan nomor %d gagal dimuat." % i)
-            continue
-        var sprite := Sprite2D.new()
-        sprite.texture = texture
-        sprite.centered = true
-        sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-        var target_height: float = FISH_TARGET_HEIGHTS[i]
-        var scale_factor := target_height / maxf(1.0, float(texture.get_height()))
-        sprite.scale = Vector2.ONE * clampf(scale_factor, 0.08, 1.5)
-        var lane := i % 4
-        sprite.position = Vector2(
-            randf_range(140.0, maxf(150.0, arena_size.x - 140.0)),
-            125.0 + float(lane) * maxf(82.0, (arena_size.y - 300.0) / 4.0)
-        )
-        sprite.z_index = 10
-        sprite.show()
-        add_child(sprite)
-        fish_nodes.append(sprite)
-        fish_hit_radius.append(maxf(35.0, maxf(float(texture.get_width()), float(texture.get_height())) * scale_factor * 0.34))
+    for i in range(12):
+        var lane := i % 5
         var direction := 1.0 if i % 2 == 0 else -1.0
-        fish_velocity.append(Vector2(direction * randf_range(55.0, 95.0), randf_range(-7.0, 7.0)))
+        fish.append({
+            "pos": Vector2(randf_range(90.0, arena_size.x - 90.0), 115.0 + lane * maxf(75.0, (arena_size.y - 260.0) / 5.0)),
+            "vel": Vector2(direction * randf_range(55.0, 105.0), randf_range(-9.0, 9.0)),
+            "kind": i % FISH_COLORS.size(),
+            "phase": randf_range(0.0, TAU)
+        })
+    queue_redraw()
 
 func _process(delta: float) -> void:
     shot_cooldown = maxf(0.0, shot_cooldown - delta)
-    for i in range(fish_nodes.size()):
-        var fish := fish_nodes[i]
-        fish.position += fish_velocity[i] * delta
-        if fish.position.x < 75.0 or fish.position.x > arena_size.x - 75.0:
-            fish_velocity[i].x *= -1.0
-            fish.flip_h = fish_velocity[i].x < 0.0
-        fish.position.y += sin(Time.get_ticks_msec() * 0.0018 + i * 1.7) * 7.0 * delta
+    for i in range(fish.size()):
+        var f: Dictionary = fish[i]
+        var p: Vector2 = f["pos"]
+        var v: Vector2 = f["vel"]
+        p += v * delta
+        if p.x < 65.0 or p.x > arena_size.x - 65.0:
+            v.x *= -1.0
+            f["vel"] = v
+        p.y += sin(Time.get_ticks_msec() * 0.0018 + float(f["phase"])) * 8.0 * delta
+        f["pos"] = p
+        fish[i] = f
 
-    for bullet_index in range(bullets.size() - 1, -1, -1):
-        var bullet: Dictionary = bullets[bullet_index]
-        bullet["pos"] = bullet["pos"] + bullet["velocity"] * delta
-        bullet["life"] = float(bullet["life"]) - delta
-        var hit_fish := _find_hit_fish(bullet["pos"])
-        if hit_fish >= 0:
-            _catch_fish(hit_fish, bullet["pos"])
-            bullets.remove_at(bullet_index)
-        elif float(bullet["life"]) <= 0.0 or bullet["pos"].y < 55.0:
-            bullets.remove_at(bullet_index)
+    for i in range(bullets.size() - 1, -1, -1):
+        var b: Dictionary = bullets[i]
+        b["pos"] = Vector2(b["pos"]) + Vector2(b["vel"]) * delta
+        b["life"] = float(b["life"]) - delta
+        var target := _find_hit_fish(Vector2(b["pos"]))
+        if target >= 0:
+            _catch_fish(target, Vector2(b["pos"]))
+            bullets.remove_at(i)
+        elif float(b["life"]) <= 0.0 or Vector2(b["pos"]).y < 55.0:
+            bullets.remove_at(i)
         else:
-            bullets[bullet_index] = bullet
+            bullets[i] = b
 
     for i in range(hit_effects.size() - 1, -1, -1):
         hit_effects[i]["life"] = float(hit_effects[i]["life"]) - delta
@@ -92,23 +72,24 @@ func _process(delta: float) -> void:
     queue_redraw()
 
 func _find_hit_fish(point: Vector2) -> int:
-    for i in range(fish_nodes.size()):
-        if fish_nodes[i].visible and fish_nodes[i].position.distance_to(point) <= fish_hit_radius[i]:
+    for i in range(fish.size()):
+        var f: Dictionary = fish[i]
+        var radius: float = FISH_SIZES[int(f["kind"])] + 13.0
+        if Vector2(f["pos"]).distance_to(point) <= radius:
             return i
     return -1
 
 func _catch_fish(index: int, hit_position: Vector2) -> void:
-    var reward: int = FISH_REWARDS[index % FISH_REWARDS.size()]
+    var f: Dictionary = fish[index]
+    var kind: int = int(f["kind"])
+    var reward: int = FISH_REWARDS[kind]
     coins += reward
     score += reward
     caught_count += 1
-    hit_effects.append({"pos": hit_position, "life": 0.42, "max_life": 0.42})
-    var fish := fish_nodes[index]
-    fish.position = Vector2(
-        -fish_hit_radius[index] - 30.0 if fish_velocity[index].x > 0.0 else arena_size.x + fish_hit_radius[index] + 30.0,
-        randf_range(125.0, arena_size.y - 190.0)
-    )
-    fish.modulate = Color.WHITE
+    hit_effects.append({"pos": hit_position, "life": 0.45})
+    var direction := 1.0 if Vector2(f["vel"]).x > 0.0 else -1.0
+    f["pos"] = Vector2(-90.0 if direction > 0.0 else arena_size.x + 90.0, randf_range(105.0, arena_size.y - 185.0))
+    fish[index] = f
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch and event.pressed:
@@ -122,7 +103,7 @@ func _fire_at(target: Vector2) -> void:
     _aim(target)
     if shot_cooldown <= 0.0 and coins >= 100:
         var direction := Vector2.RIGHT.rotated(cannon_angle)
-        bullets.append({"pos": cannon_base + direction * 58.0, "velocity": direction * 760.0, "life": 1.7})
+        bullets.append({"pos": cannon_base + direction * 58.0, "vel": direction * 760.0, "life": 1.7})
         shot_cooldown = 0.18
         coins -= 100
         shots_fired += 1
@@ -130,50 +111,46 @@ func _fire_at(target: Vector2) -> void:
 func _aim(target: Vector2) -> void:
     cannon_angle = clampf((target - cannon_base).angle(), -PI + 0.12, -0.12)
 
+func _draw_fish(p: Vector2, radius: float, color: Color, direction: float) -> void:
+    var tail := PackedVector2Array([
+        p + Vector2(-radius * 0.62 * direction, 0.0),
+        p + Vector2(-radius * 1.48 * direction, -radius * 0.62),
+        p + Vector2(-radius * 1.48 * direction, radius * 0.62)
+    ])
+    draw_colored_polygon(tail, color.darkened(0.25))
+    draw_set_transform(p, 0.0, Vector2(1.0, 0.78))
+    draw_circle(Vector2.ZERO, radius, color)
+    draw_circle(Vector2(-radius * 0.18 * direction, -radius * 0.20), radius * 0.48, color.lightened(0.20))
+    draw_set_transform(Vector2.ZERO)
+    var fin := PackedVector2Array([p + Vector2(-radius * 0.12, -radius * 0.5), p + Vector2(radius * 0.28, -radius * 1.0), p + Vector2(radius * 0.48, -radius * 0.42)])
+    draw_colored_polygon(fin, color.darkened(0.12))
+    var eye := p + Vector2(radius * 0.48 * direction, -radius * 0.10)
+    draw_circle(eye, maxf(3.5, radius * 0.18), Color.WHITE)
+    draw_circle(eye + Vector2(direction * 1.0, 0.0), maxf(1.8, radius * 0.085), Color(0.02, 0.06, 0.12))
+    draw_arc(p, radius + 2.0, 0.0, TAU, 24, Color(1, 1, 1, 0.45), 1.8)
+
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, arena_size), Color(0.008, 0.10, 0.20))
     for i in range(10):
         var y := 80.0 + float(i) * arena_size.y / 10.0
         draw_line(Vector2(0, y), Vector2(arena_size.x, y + sin(Time.get_ticks_msec() * 0.0008 + i) * 7.0), Color(0.12, 0.50, 0.64, 0.22), 2.0)
-    for bubble in range(32):
-        var x := fposmod(float(bubble * 137) + Time.get_ticks_msec() * 0.012, arena_size.x)
-        var y := fposmod(float(bubble * 83) - Time.get_ticks_msec() * 0.025, arena_size.y)
-        draw_circle(Vector2(x, y), 2.0 + float(bubble % 3), Color(0.55, 0.88, 0.96, 0.30))
-    # Guaranteed visible fish fallback: keeps the arena playable even when an
-    # extracted Unity sprite is an atlas fragment or imports with full transparency.
-    for i in range(fish_nodes.size()):
-        var fish := fish_nodes[i]
-        var p: Vector2 = fish.position
-        var direction := 1.0 if fish_velocity[i].x >= 0.0 else -1.0
-        var radius := 27.0 + float(i % 4) * 5.0
-        var palette := [
-            Color(0.98, 0.48, 0.18), Color(0.20, 0.78, 0.92),
-            Color(0.96, 0.72, 0.18), Color(0.70, 0.48, 0.96),
-            Color(0.30, 0.86, 0.55), Color(0.96, 0.42, 0.58),
-            Color(0.35, 0.66, 1.0), Color(0.96, 0.62, 0.25)
-        ]
-        var body_color: Color = palette[i % palette.size()]
-        var tail := PackedVector2Array([
-            p + Vector2(-radius * 0.65 * direction, 0),
-            p + Vector2(-radius * 1.55 * direction, -radius * 0.62),
-            p + Vector2(-radius * 1.42 * direction, radius * 0.62)
-        ])
-        draw_colored_polygon(tail, body_color.darkened(0.22))
-        draw_set_transform(p, 0.0, Vector2(1.0, 0.72))
-        draw_circle(Vector2.ZERO, radius, body_color)
-        draw_circle(Vector2(-radius * 0.18 * direction, -radius * 0.15), radius * 0.48, body_color.lightened(0.18))
-        draw_set_transform(Vector2.ZERO)
-        var eye := p + Vector2(radius * 0.48 * direction, -radius * 0.10)
-        draw_circle(eye, 5.0, Color.WHITE)
-        draw_circle(eye + Vector2(direction * 1.2, 0.0), 2.5, Color(0.02, 0.06, 0.12))
-        draw_arc(p, radius + 3.0, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.28), 2.0)
+    for i in range(32):
+        var x := fposmod(float(i * 137) + Time.get_ticks_msec() * 0.012, arena_size.x)
+        var y := fposmod(float(i * 83) - Time.get_ticks_msec() * 0.025, arena_size.y)
+        draw_circle(Vector2(x, y), 2.0 + float(i % 3), Color(0.55, 0.88, 0.96, 0.30))
+
+    # Draw fish directly in the arena canvas; no external sprite is required.
+    for f in fish:
+        var kind: int = int(f["kind"])
+        var direction := 1.0 if Vector2(f["vel"]).x >= 0.0 else -1.0
+        _draw_fish(Vector2(f["pos"]), FISH_SIZES[kind], FISH_COLORS[kind], direction)
 
     for effect in hit_effects:
-        var progress: float = 1.0 - float(effect["life"]) / float(effect["max_life"])
-        draw_arc(effect["pos"], 12.0 + progress * 42.0, 0.0, TAU, 28, Color(1.0, 0.84, 0.30, 1.0 - progress), 4.0)
-    for bullet in bullets:
-        draw_circle(bullet["pos"], 9.0, Color(1.0, 0.72, 0.18, 0.45))
-        draw_circle(bullet["pos"], 5.0, Color(1.0, 0.91, 0.56))
+        var progress := 1.0 - float(effect["life"]) / 0.45
+        draw_arc(Vector2(effect["pos"]), 12.0 + progress * 42.0, 0.0, TAU, 28, Color(1.0, 0.84, 0.30, 1.0 - progress), 4.0)
+    for b in bullets:
+        draw_circle(Vector2(b["pos"]), 9.0, Color(1.0, 0.72, 0.18, 0.45))
+        draw_circle(Vector2(b["pos"]), 5.0, Color(1.0, 0.91, 0.56))
 
     draw_rect(Rect2(0, 0, arena_size.x, 66), Color(0.015, 0.055, 0.12, 0.94))
     draw_string(ThemeDB.fallback_font, Vector2(20, 28), "FISHING FRENZY", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
