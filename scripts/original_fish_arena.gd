@@ -16,6 +16,7 @@ const MAX_ROUNDS := 3
 const CANNON_COSTS := [100, 250, 500]
 const CANNON_DAMAGE := [1, 2, 3]
 const CANNON_SPEEDS := [760.0, 850.0, 950.0]
+const CANNON_UNLOCK_COSTS := [0, 100000, 300000]
 
 var arena_size := Vector2.ZERO
 var fish: Array[Dictionary] = []
@@ -40,6 +41,9 @@ var round_number := 1
 var round_time_left := ROUND_LENGTH
 var cannon_angle := -PI / 2.0
 var cannon_level := 0
+var cannon_unlocked: Array[bool] = [true, false, false]
+var shop_notice := ""
+var shop_notice_time := 0.0
 var shot_cooldown := 0.0
 var cannon_base := Vector2.ZERO
 
@@ -56,6 +60,7 @@ func _process(delta: float) -> void:
         queue_redraw()
         return
     shot_cooldown = maxf(0.0, shot_cooldown - delta)
+    shop_notice_time = maxf(0.0, shop_notice_time - delta)
     round_time_left -= delta
     if round_time_left <= 0.0:
         if round_number >= MAX_ROUNDS:
@@ -165,6 +170,9 @@ func _restart_match() -> void:
     round_number = 1
     round_time_left = ROUND_LENGTH
     cannon_level = 0
+    cannon_unlocked = [true, false, false]
+    shop_notice = ""
+    shop_notice_time = 0.0
     cannon_angle = -PI / 2.0
     shot_cooldown = 0.0
     bot_cooldown = 1.1
@@ -265,7 +273,19 @@ func _select_cannon_at(point: Vector2) -> bool:
     if point.y < arena_size.y - 112.0 or point.x > 350.0:
         return false
     var selected := clampi(int(point.x / 112.0), 0, 2)
-    cannon_level = selected
+    if cannon_unlocked[selected]:
+        cannon_level = selected
+        shop_notice = "MERIAM %d DIPILIH" % (selected + 1)
+    else:
+        var unlock_cost: int = CANNON_UNLOCK_COSTS[selected]
+        if coins >= unlock_cost:
+            coins -= unlock_cost
+            cannon_unlocked[selected] = true
+            cannon_level = selected
+            shop_notice = "MERIAM %d BERHASIL DIBELI!" % (selected + 1)
+        else:
+            shop_notice = "KOIN TIDAK CUKUP!"
+    shop_notice_time = 2.0
     queue_redraw()
     return true
 
@@ -377,8 +397,9 @@ func _draw() -> void:
         var button_color := Color(0.42, 0.28, 0.10, 0.98) if level == cannon_level else Color(0.08, 0.16, 0.25, 0.98)
         draw_rect(button_rect, button_color)
         draw_rect(button_rect, Color(1.0, 0.82, 0.35, 0.9) if level == cannon_level else Color(0.35, 0.52, 0.66, 0.8), false, 2.0)
-        draw_string(ThemeDB.fallback_font, button_rect.position + Vector2(10, 21), "MERIAM %d" % (level + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
-        draw_string(ThemeDB.fallback_font, button_rect.position + Vector2(10, 41), "%d KOIN" % CANNON_COSTS[level], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1.0, 0.86, 0.40))
+        draw_string(ThemeDB.fallback_font, button_rect.position + Vector2(10, 19), "MERIAM %d" % (level + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+        var cannon_status := "AKTIF" if cannon_unlocked[level] else "BELI %s" % _format_coins(CANNON_UNLOCK_COSTS[level])
+        draw_string(ThemeDB.fallback_font, button_rect.position + Vector2(7, 39), cannon_status, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1.0, 0.86, 0.40))
     draw_circle(bot_base, 30.0, Color(0.22, 0.07, 0.10))
     draw_circle(bot_base, 21.0, Color(0.42, 0.15, 0.18))
     draw_set_transform(bot_base, bot_angle - PI / 2.0)
@@ -392,6 +413,9 @@ func _draw() -> void:
     draw_set_transform(Vector2.ZERO)
     draw_string(ThemeDB.fallback_font, Vector2(365, arena_size.y - 18), "PILIH MERIAM DI KIRI  •  SENTUH IKAN UNTUK MENEMBAK  •  BOT AKTIF", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
     draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 155, arena_size.y - 18), "TEMBAKAN: %d" % shots_fired, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
+    if shop_notice_time > 0.0:
+        var notice_color := Color(1.0, 0.86, 0.35) if not shop_notice.contains("TIDAK") else Color(1.0, 0.40, 0.35)
+        draw_string(ThemeDB.fallback_font, Vector2(180.0, arena_size.y - 82.0), shop_notice, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, notice_color)
 
     if match_finished:
         draw_rect(Rect2(Vector2.ZERO, arena_size), Color(0.005, 0.012, 0.035, 0.82))
