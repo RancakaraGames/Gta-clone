@@ -61,10 +61,36 @@ var boss_active := false
 func _ready() -> void:
     randomize()
     arena_size = get_viewport_rect().size
+    _load_progress()
     cannon_base = Vector2(arena_size.x * 0.5, arena_size.y - 82.0)
     bot_base = Vector2(arena_size.x * 0.5, 88.0)
     _spawn_fish()
     queue_redraw()
+
+func _load_progress() -> void:
+    var save := ConfigFile.new()
+    if save.load("user://royalplay_progress.cfg") != OK:
+        coins = starting_coins
+        cannon_unlocked = [true, false, false]
+        cannon_level = 0
+        return
+    coins = maxi(0, int(save.get_value("progress", "coins", starting_coins)))
+    var saved_unlocks = save.get_value("progress", "cannon_unlocked", [true, false, false])
+    if saved_unlocks is Array and saved_unlocks.size() == 3:
+        cannon_unlocked = [bool(saved_unlocks[0]), bool(saved_unlocks[1]), bool(saved_unlocks[2])]
+    cannon_unlocked[0] = true
+    cannon_level = clampi(int(save.get_value("progress", "cannon_level", 0)), 0, 2)
+    if not cannon_unlocked[cannon_level]:
+        cannon_level = 0
+
+func _save_progress() -> void:
+    var save := ConfigFile.new()
+    save.set_value("progress", "coins", coins)
+    save.set_value("progress", "cannon_unlocked", cannon_unlocked)
+    save.set_value("progress", "cannon_level", cannon_level)
+    var error := save.save("user://royalplay_progress.cfg")
+    if error != OK:
+        push_warning("Gagal menyimpan progres ROYALPLAY: %s" % error_string(error))
 
 func _process(delta: float) -> void:
     if match_finished:
@@ -189,15 +215,14 @@ func _finish_match() -> void:
     queue_redraw()
 
 func _restart_match() -> void:
-    coins = starting_coins
     coins_earned = 0
     score = 0
     bot_score = 0
     shots_fired = 0
     round_number = 1
     round_time_left = ROUND_LENGTH
-    cannon_level = 0
-    cannon_unlocked = [true, false, false]
+    if not cannon_unlocked[cannon_level]:
+        cannon_level = 0
     boss_active = false
     shop_notice = ""
     shop_notice_time = 0.0
@@ -214,6 +239,7 @@ func _restart_match() -> void:
     catch_particles.clear()
     catch_rings.clear()
     _spawn_fish()
+    _save_progress()
     queue_redraw()
 
 func _start_next_round() -> void:
@@ -222,6 +248,7 @@ func _start_next_round() -> void:
     var bonus := 1000 * round_number
     coins += bonus
     coins_earned += bonus
+    _save_progress()
     score += bonus
     bot_score += bonus
     reward_effects.append({"pos": Vector2(arena_size.x * 0.5, arena_size.y * 0.42), "life": 1.5, "amount": bonus})
@@ -257,6 +284,7 @@ func _damage_fish(index: int, by_bot: bool, hit_position: Vector2, damage_amount
         else:
             coins += reward
             coins_earned += reward
+            _save_progress()
             score += reward
             reward_effects.append({"pos": Vector2(f["pos"]), "life": 1.15, "amount": reward})
         var catch_position: Vector2 = Vector2(f["pos"])
@@ -326,6 +354,7 @@ func _select_cannon_at(point: Vector2) -> bool:
         else:
             shop_notice = "KOIN TIDAK CUKUP!"
     shop_notice_time = 2.0
+    _save_progress()
     queue_redraw()
     return true
 
@@ -337,6 +366,7 @@ func _fire_at(target: Vector2) -> void:
         bullets.append({"pos": cannon_base + direction * 58.0, "vel": direction * CANNON_SPEEDS[cannon_level], "life": 1.7, "damage": CANNON_DAMAGE[cannon_level]})
         shot_cooldown = 0.18
         coins -= shot_cost
+        _save_progress()
         shots_fired += 1
 
 func _aim(target: Vector2) -> void:
