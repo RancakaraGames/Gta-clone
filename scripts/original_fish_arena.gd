@@ -3,7 +3,7 @@ extends Node2D
 # Fish textures are preloaded so Godot includes them in the exported Android PCK.
 # Gameplay is reconstructed around extracted art; it is not original Unity source.
 const FISH_TEXTURES = [
-    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-1736680934568559443_Sprite_-1736680934568559443.webp"),
+    preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-1736680934566101212_Sprite_-1736680934566101212.webp"),
     preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8667725452674184915_Sprite_-8667725452674184915.webp"),
     preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8666678600068554612_Sprite_-8666678600068554612.webp"),
     preload("res://assets/original/sprites/0302d0b4a1876aef13aa177715bbccf5_-8636289581144187490_Sprite_-8636289581144187490.webp"),
