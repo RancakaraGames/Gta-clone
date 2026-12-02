@@ -202,7 +202,15 @@ func _draw() -> void:
     for f in fish:
         var kind: int = int(f["kind"])
         var direction := 1.0 if Vector2(f["vel"]).x >= 0.0 else -1.0
-        _draw_fish(Vector2(f["pos"]), FISH_SIZES[kind], FISH_COLORS[kind], direction)
+        var fish_pos: Vector2 = f["pos"]
+        var fish_radius: float = FISH_SIZES[kind]
+        _draw_fish(fish_pos, fish_radius, FISH_COLORS[kind], direction)
+        # Small durability bar makes multi-hit fish readable during play.
+        var hp_ratio := clampf(float(f["hp"]) / maxf(1.0, float(f["max_hp"])), 0.0, 1.0)
+        var bar_width := fish_radius * 1.35
+        var bar_rect := Rect2(fish_pos.x - bar_width * 0.5, fish_pos.y - fish_radius - 16.0, bar_width, 5.0)
+        draw_rect(bar_rect, Color(0.015, 0.035, 0.06, 0.85))
+        draw_rect(Rect2(bar_rect.position, Vector2(bar_width * hp_ratio, bar_rect.size.y)), Color(0.30, 0.95, 0.58, 0.95))
 
     for effect in hit_effects:
         var progress := 1.0 - float(effect["life"]) / 0.45
