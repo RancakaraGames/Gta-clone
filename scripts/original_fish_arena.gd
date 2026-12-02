@@ -139,6 +139,35 @@ func _draw() -> void:
         var x := fposmod(float(bubble * 137) + Time.get_ticks_msec() * 0.012, arena_size.x)
         var y := fposmod(float(bubble * 83) - Time.get_ticks_msec() * 0.025, arena_size.y)
         draw_circle(Vector2(x, y), 2.0 + float(bubble % 3), Color(0.55, 0.88, 0.96, 0.30))
+    # Guaranteed visible fish fallback: keeps the arena playable even when an
+    # extracted Unity sprite is an atlas fragment or imports with full transparency.
+    for i in range(fish_nodes.size()):
+        var fish := fish_nodes[i]
+        var p: Vector2 = fish.position
+        var direction := 1.0 if fish_velocity[i].x >= 0.0 else -1.0
+        var radius := 27.0 + float(i % 4) * 5.0
+        var palette := [
+            Color(0.98, 0.48, 0.18), Color(0.20, 0.78, 0.92),
+            Color(0.96, 0.72, 0.18), Color(0.70, 0.48, 0.96),
+            Color(0.30, 0.86, 0.55), Color(0.96, 0.42, 0.58),
+            Color(0.35, 0.66, 1.0), Color(0.96, 0.62, 0.25)
+        ]
+        var body_color: Color = palette[i % palette.size()]
+        var tail := PackedVector2Array([
+            p + Vector2(-radius * 0.65 * direction, 0),
+            p + Vector2(-radius * 1.55 * direction, -radius * 0.62),
+            p + Vector2(-radius * 1.42 * direction, radius * 0.62)
+        ])
+        draw_colored_polygon(tail, body_color.darkened(0.22))
+        draw_set_transform(p, 0.0, Vector2(1.0, 0.72))
+        draw_circle(Vector2.ZERO, radius, body_color)
+        draw_circle(Vector2(-radius * 0.18 * direction, -radius * 0.15), radius * 0.48, body_color.lightened(0.18))
+        draw_set_transform(Vector2.ZERO)
+        var eye := p + Vector2(radius * 0.48 * direction, -radius * 0.10)
+        draw_circle(eye, 5.0, Color.WHITE)
+        draw_circle(eye + Vector2(direction * 1.2, 0.0), 2.5, Color(0.02, 0.06, 0.12))
+        draw_arc(p, radius + 3.0, 0.0, TAU, 24, Color(1.0, 1.0, 1.0, 0.28), 2.0)
+
     for effect in hit_effects:
         var progress: float = 1.0 - float(effect["life"]) / float(effect["max_life"])
         draw_arc(effect["pos"], 12.0 + progress * 42.0, 0.0, TAU, 28, Color(1.0, 0.84, 0.30, 1.0 - progress), 4.0)
