@@ -22,6 +22,11 @@ const RARE_FISH_HP := 4
 const RARE_REWARD_MULTIPLIER := 5
 const RARE_FISH_SIZE_MULTIPLIER := 1.22
 const RARE_FISH_COLOR := Color(1.0, 0.78, 0.20)
+const BOSS_FISH_CHANCE := 0.012
+const BOSS_FISH_HP := 12
+const BOSS_REWARD_MULTIPLIER := 15
+const BOSS_FISH_SIZE_MULTIPLIER := 1.7
+const BOSS_FISH_COLOR := Color(0.68, 0.34, 1.0)
 
 var arena_size := Vector2.ZERO
 var fish: Array[Dictionary] = []
@@ -51,6 +56,7 @@ var shop_notice := ""
 var shop_notice_time := 0.0
 var shot_cooldown := 0.0
 var cannon_base := Vector2.ZERO
+var boss_active := false
 
 func _ready() -> void:
     randomize()
@@ -140,19 +146,31 @@ func _process(delta: float) -> void:
             reward_effects[i] = reward_effect
     queue_redraw()
 
+func _roll_fish_variant(kind: int, allow_boss: bool = true) -> Dictionary:
+    var is_boss := allow_boss and not boss_active and randf() < BOSS_FISH_CHANCE
+    var is_rare := not is_boss and randf() < RARE_FISH_CHANCE
+    if is_boss:
+        boss_active = true
+    var hp := BOSS_FISH_HP if is_boss else (RARE_FISH_HP if is_rare else FISH_HP[kind])
+    return {"boss": is_boss, "rare": is_rare, "hp": hp}
+
 func _spawn_fish() -> void:
     fish.clear()
+    boss_active = false
     for i in range(12):
         var lane := i % 5
         var direction := 1.0 if i % 2 == 0 else -1.0
         var kind := i % FISH_COLORS.size()
-        var is_rare := randf() < RARE_FISH_CHANCE
-        var fish_hp := RARE_FISH_HP if is_rare else FISH_HP[kind]
+        var variant := _roll_fish_variant(kind)
+        var is_boss: bool = bool(variant["boss"])
+        var is_rare: bool = bool(variant["rare"])
+        var fish_hp: int = int(variant["hp"])
         fish.append({
             "pos": Vector2(randf_range(90.0, arena_size.x - 90.0), 115.0 + lane * maxf(75.0, (arena_size.y - 260.0) / 5.0)),
             "vel": Vector2(direction * randf_range(55.0, 105.0), randf_range(-9.0, 9.0)),
             "kind": kind,
             "rare": is_rare,
+            "boss": is_boss,
             "hp": fish_hp,
             "max_hp": fish_hp,
             "phase": randf_range(0.0, TAU)
@@ -180,6 +198,7 @@ func _restart_match() -> void:
     round_time_left = ROUND_LENGTH
     cannon_level = 0
     cannon_unlocked = [true, false, false]
+    boss_active = false
     shop_notice = ""
     shop_notice_time = 0.0
     cannon_angle = -PI / 2.0
@@ -216,7 +235,8 @@ func _start_next_round() -> void:
 func _find_hit_fish(point: Vector2) -> int:
     for i in range(fish.size()):
         var f: Dictionary = fish[i]
-        var radius: float = FISH_SIZES[int(f["kind"])] + 13.0
+        var size_scale := BOSS_FISH_SIZE_MULTIPLIER if bool(f.get("boss", false)) else (RARE_FISH_SIZE_MULTIPLIER if bool(f.get("rare", false)) else 1.0)
+        var radius: float = FISH_SIZES[int(f["kind"])] * size_scale + 13.0
         if Vector2(f["pos"]).distance_to(point) <= radius:
             return i
     return -1
@@ -228,8 +248,10 @@ func _damage_fish(index: int, by_bot: bool, hit_position: Vector2, damage_amount
     hit_effects.append({"pos": hit_position, "life": 0.35})
     if int(f["hp"]) <= 0:
         var kind: int = int(f["kind"])
+        var is_boss := bool(f.get("boss", false))
         var is_rare := bool(f.get("rare", false))
-        var reward: int = FISH_REWARDS[kind] * (RARE_REWARD_MULTIPLIER if is_rare else 1)
+        var reward_multiplier := BOSS_REWARD_MULTIPLIER if is_boss else (RARE_REWARD_MULTIPLIER if is_rare else 1)
+        var reward: int = FISH_REWARDS[kind] * reward_multiplier
         if by_bot:
             bot_score += reward
         else:
@@ -238,20 +260,23 @@ func _damage_fish(index: int, by_bot: bool, hit_position: Vector2, damage_amount
             score += reward
             reward_effects.append({"pos": Vector2(f["pos"]), "life": 1.15, "amount": reward})
         var catch_position: Vector2 = Vector2(f["pos"])
-        var burst_color := RARE_FISH_COLOR if is_rare else (Color(1.0, 0.78, 0.22) if not by_bot else Color(1.0, 0.32, 0.25))
+        var burst_color := BOSS_FISH_COLOR if is_boss else (RARE_FISH_COLOR if is_rare else (Color(1.0, 0.78, 0.22) if not by_bot else Color(1.0, 0.32, 0.25)))
         catch_rings.append({"pos": catch_position, "life": 0.48, "color": burst_color})
         for particle_index in range(12):
             var particle_angle := TAU * float(particle_index) / 12.0 + randf_range(-0.18, 0.18)
             var particle_speed := randf_range(65.0, 190.0)
-            var particle_color := RARE_FISH_COLOR if is_rare else (Color(1.0, 0.83, 0.30) if not by_bot else Color(1.0, 0.38, 0.30))
+            var particle_color := BOSS_FISH_COLOR if is_boss else (RARE_FISH_COLOR if is_rare else (Color(1.0, 0.83, 0.30) if not by_bot else Color(1.0, 0.38, 0.30)))
             catch_particles.append({"pos": catch_position, "vel": Vector2.RIGHT.rotated(particle_angle) * particle_speed, "life": randf_range(0.28, 0.62), "color": particle_color})
+        if is_boss:
+            boss_active = false
         var direction := 1.0 if Vector2(f["vel"]).x > 0.0 else -1.0
         f["pos"] = Vector2(-90.0 if direction > 0.0 else arena_size.x + 90.0, randf_range(105.0, arena_size.y - 185.0))
-        var respawn_rare := randf() < RARE_FISH_CHANCE
-        var respawn_hp := RARE_FISH_HP if respawn_rare else FISH_HP[kind]
+        var respawn_variant := _roll_fish_variant(kind)
+        var respawn_rare: bool = bool(respawn_variant["rare"])
         f["rare"] = respawn_rare
-        f["hp"] = respawn_hp
-        f["max_hp"] = respawn_hp
+        f["boss"] = bool(respawn_variant["boss"])
+        f["hp"] = int(respawn_variant["hp"])
+        f["max_hp"] = int(respawn_variant["hp"])
         fish[index] = f
 
 func _bot_fire() -> void:
@@ -366,11 +391,15 @@ func _draw() -> void:
         var kind: int = int(f["kind"])
         var direction := 1.0 if Vector2(f["vel"]).x >= 0.0 else -1.0
         var fish_pos: Vector2 = f["pos"]
+        var is_boss := bool(f.get("boss", false))
         var is_rare := bool(f.get("rare", false))
-        var fish_radius: float = FISH_SIZES[kind] * (RARE_FISH_SIZE_MULTIPLIER if is_rare else 1.0)
-        var fish_color: Color = RARE_FISH_COLOR if is_rare else FISH_COLORS[kind]
+        var size_scale := BOSS_FISH_SIZE_MULTIPLIER if is_boss else (RARE_FISH_SIZE_MULTIPLIER if is_rare else 1.0)
+        var fish_radius: float = FISH_SIZES[kind] * size_scale
+        var fish_color: Color = BOSS_FISH_COLOR if is_boss else (RARE_FISH_COLOR if is_rare else FISH_COLORS[kind])
         _draw_fish(fish_pos, fish_radius, fish_color, direction)
-        if is_rare:
+        if is_boss:
+            draw_string(ThemeDB.fallback_font, fish_pos + Vector2(0.0, -fish_radius - 24.0), "BOSS IKAN 15X", HORIZONTAL_ALIGNMENT_CENTER, -1, 17, Color(0.88, 0.72, 1.0))
+        elif is_rare:
             draw_string(ThemeDB.fallback_font, fish_pos + Vector2(0.0, -fish_radius - 22.0), "IKAN LANGKA 5X", HORIZONTAL_ALIGNMENT_CENTER, -1, 13, RARE_FISH_COLOR)
         # Small durability bar makes multi-hit fish readable during play.
         var hp_ratio := clampf(float(f["hp"]) / maxf(1.0, float(f["max_hp"])), 0.0, 1.0)
