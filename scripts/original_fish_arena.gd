@@ -9,7 +9,7 @@ const FISH_COLORS := [
     Color(0.30, 0.86, 0.55), Color(0.96, 0.42, 0.58),
     Color(0.35, 0.66, 1.0), Color(0.96, 0.62, 0.25)
 ]
-const FISH_SIZES := [28.0, 23.0, 34.0, 26.0, 20.0, 30.0, 25.0, 32.0]
+const FISH_SIZES := [42.0, 36.0, 50.0, 40.0, 34.0, 46.0, 38.0, 48.0]
 
 var arena_size := Vector2.ZERO
 var fish: Array[Dictionary] = []
@@ -112,22 +112,38 @@ func _aim(target: Vector2) -> void:
     cannon_angle = clampf((target - cannon_base).angle(), -PI + 0.12, -0.12)
 
 func _draw_fish(p: Vector2, radius: float, color: Color, direction: float) -> void:
+    # Draw every part in arena coordinates. Avoid CanvasItem transform state so
+    # fish cannot accidentally be translated off-screen on mobile renderers.
     var tail := PackedVector2Array([
-        p + Vector2(-radius * 0.62 * direction, 0.0),
-        p + Vector2(-radius * 1.48 * direction, -radius * 0.62),
-        p + Vector2(-radius * 1.48 * direction, radius * 0.62)
+        p + Vector2(-radius * 0.58 * direction, 0.0),
+        p + Vector2(-radius * 1.55 * direction, -radius * 0.72),
+        p + Vector2(-radius * 1.55 * direction, radius * 0.72)
     ])
-    draw_colored_polygon(tail, color.darkened(0.25))
-    draw_set_transform(p, 0.0, Vector2(1.0, 0.78))
-    draw_circle(Vector2.ZERO, radius, color)
-    draw_circle(Vector2(-radius * 0.18 * direction, -radius * 0.20), radius * 0.48, color.lightened(0.20))
-    draw_set_transform(Vector2.ZERO)
-    var fin := PackedVector2Array([p + Vector2(-radius * 0.12, -radius * 0.5), p + Vector2(radius * 0.28, -radius * 1.0), p + Vector2(radius * 0.48, -radius * 0.42)])
-    draw_colored_polygon(fin, color.darkened(0.12))
-    var eye := p + Vector2(radius * 0.48 * direction, -radius * 0.10)
-    draw_circle(eye, maxf(3.5, radius * 0.18), Color.WHITE)
-    draw_circle(eye + Vector2(direction * 1.0, 0.0), maxf(1.8, radius * 0.085), Color(0.02, 0.06, 0.12))
-    draw_arc(p, radius + 2.0, 0.0, TAU, 24, Color(1, 1, 1, 0.45), 1.8)
+    draw_colored_polygon(tail, color.darkened(0.30))
+
+    var body := PackedVector2Array()
+    for point_index in range(24):
+        var angle := TAU * float(point_index) / 24.0
+        body.append(p + Vector2(cos(angle) * radius, sin(angle) * radius * 0.68))
+    draw_colored_polygon(body, color)
+    draw_polyline(body + PackedVector2Array([body[0]]), Color(0.04, 0.10, 0.16, 0.95), 3.0, true)
+
+    var fin := PackedVector2Array([
+        p + Vector2(-radius * 0.12, -radius * 0.38),
+        p + Vector2(radius * 0.34, -radius * 0.96),
+        p + Vector2(radius * 0.56, -radius * 0.30)
+    ])
+    draw_colored_polygon(fin, color.lightened(0.18))
+    var belly := PackedVector2Array()
+    for point_index in range(13):
+        var angle := PI * float(point_index) / 12.0
+        belly.append(p + Vector2(cos(angle) * radius * 0.66, sin(angle) * radius * 0.43 + radius * 0.08))
+    draw_colored_polygon(belly, color.lightened(0.28))
+
+    var eye := p + Vector2(radius * 0.53 * direction, -radius * 0.13)
+    draw_circle(eye, maxf(5.0, radius * 0.19), Color.WHITE)
+    draw_circle(eye + Vector2(direction * 1.5, 0.0), maxf(2.8, radius * 0.105), Color(0.02, 0.06, 0.12))
+    draw_arc(p, radius + 2.0, 0.0, TAU, 28, Color(1, 1, 1, 0.78), 2.2)
 
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, arena_size), Color(0.008, 0.10, 0.20))
