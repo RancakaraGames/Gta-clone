@@ -10,10 +10,16 @@ const FISH_COLORS := [
     Color(0.35, 0.66, 1.0), Color(0.96, 0.62, 0.25)
 ]
 const FISH_SIZES := [42.0, 36.0, 50.0, 40.0, 34.0, 46.0, 38.0, 48.0]
+const FISH_HP := [2, 1, 3, 2, 1, 2, 1, 3]
 
 var arena_size := Vector2.ZERO
 var fish: Array[Dictionary] = []
 var bullets: Array[Dictionary] = []
+var bot_bullets: Array[Dictionary] = []
+var bot_score := 0
+var bot_cooldown := 1.1
+var bot_angle := PI / 2.0
+var bot_base := Vector2.ZERO
 var hit_effects: Array[Dictionary] = []
 var coins := 4000000
 var score := 0
@@ -27,6 +33,7 @@ func _ready() -> void:
     randomize()
     arena_size = get_viewport_rect().size
     cannon_base = Vector2(arena_size.x * 0.5, arena_size.y - 82.0)
+    bot_base = Vector2(arena_size.x * 0.5, 88.0)
     for i in range(12):
         var lane := i % 5
         var direction := 1.0 if i % 2 == 0 else -1.0
@@ -34,12 +41,17 @@ func _ready() -> void:
             "pos": Vector2(randf_range(90.0, arena_size.x - 90.0), 115.0 + lane * maxf(75.0, (arena_size.y - 260.0) / 5.0)),
             "vel": Vector2(direction * randf_range(55.0, 105.0), randf_range(-9.0, 9.0)),
             "kind": i % FISH_COLORS.size(),
+            "hp": FISH_HP[i % FISH_HP.size()],
+            "max_hp": FISH_HP[i % FISH_HP.size()],
             "phase": randf_range(0.0, TAU)
         })
     queue_redraw()
 
 func _process(delta: float) -> void:
     shot_cooldown = maxf(0.0, shot_cooldown - delta)
+    bot_cooldown = maxf(0.0, bot_cooldown - delta)
+    if bot_cooldown <= 0.0:
+        _bot_fire()
     for i in range(fish.size()):
         var f: Dictionary = fish[i]
         var p: Vector2 = f["pos"]
@@ -65,6 +77,19 @@ func _process(delta: float) -> void:
         else:
             bullets[i] = b
 
+    for i in range(bot_bullets.size() - 1, -1, -1):
+        var bb: Dictionary = bot_bullets[i]
+        bb["pos"] = Vector2(bb["pos"]) + Vector2(bb["vel"]) * delta
+        bb["life"] = float(bb["life"]) - delta
+        var bot_target := _find_hit_fish(Vector2(bb["pos"]))
+        if bot_target >= 0:
+            _damage_fish(bot_target, true, Vector2(bb["pos"]))
+            bot_bullets.remove_at(i)
+        elif float(bb["life"]) <= 0.0 or Vector2(bb["pos"]).y > arena_size.y - 55.0:
+            bot_bullets.remove_at(i)
+        else:
+            bot_bullets[i] = bb
+
     for i in range(hit_effects.size() - 1, -1, -1):
         hit_effects[i]["life"] = float(hit_effects[i]["life"]) - delta
         if float(hit_effects[i]["life"]) <= 0.0:
@@ -79,17 +104,35 @@ func _find_hit_fish(point: Vector2) -> int:
             return i
     return -1
 
-func _catch_fish(index: int, hit_position: Vector2) -> void:
+func _damage_fish(index: int, by_bot: bool, hit_position: Vector2) -> void:
     var f: Dictionary = fish[index]
-    var kind: int = int(f["kind"])
-    var reward: int = FISH_REWARDS[kind]
-    coins += reward
-    score += reward
-    caught_count += 1
-    hit_effects.append({"pos": hit_position, "life": 0.45})
-    var direction := 1.0 if Vector2(f["vel"]).x > 0.0 else -1.0
-    f["pos"] = Vector2(-90.0 if direction > 0.0 else arena_size.x + 90.0, randf_range(105.0, arena_size.y - 185.0))
+    f["hp"] = int(f["hp"]) - 1
     fish[index] = f
+    hit_effects.append({"pos": hit_position, "life": 0.35})
+    if int(f["hp"]) <= 0:
+        var kind: int = int(f["kind"])
+        var reward: int = FISH_REWARDS[kind]
+        if by_bot:
+            bot_score += reward
+        else:
+            coins += reward
+            score += reward
+            caught_count += 1
+        var direction := 1.0 if Vector2(f["vel"]).x > 0.0 else -1.0
+        f["pos"] = Vector2(-90.0 if direction > 0.0 else arena_size.x + 90.0, randf_range(105.0, arena_size.y - 185.0))
+        f["hp"] = FISH_HP[kind]
+        f["max_hp"] = FISH_HP[kind]
+        fish[index] = f
+
+func _bot_fire() -> void:
+    if fish.is_empty():
+        return
+    var target: Dictionary = fish[randi_range(0, fish.size() - 1)]
+    var target_pos: Vector2 = target["pos"]
+    var direction := (target_pos - bot_base).normalized()
+    bot_angle = direction.angle()
+    bot_bullets.append({"pos": bot_base + direction * 48.0, "vel": direction * 440.0, "life": 2.0})
+    bot_cooldown = randf_range(0.85, 1.45)
 
 func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch and event.pressed:
@@ -167,19 +210,27 @@ func _draw() -> void:
     for b in bullets:
         draw_circle(Vector2(b["pos"]), 9.0, Color(1.0, 0.72, 0.18, 0.45))
         draw_circle(Vector2(b["pos"]), 5.0, Color(1.0, 0.91, 0.56))
+    for bb in bot_bullets:
+        draw_circle(Vector2(bb["pos"]), 8.0, Color(1.0, 0.25, 0.22, 0.55))
+        draw_circle(Vector2(bb["pos"]), 4.5, Color(1.0, 0.55, 0.42))
 
     draw_rect(Rect2(0, 0, arena_size.x, 66), Color(0.015, 0.055, 0.12, 0.94))
-    draw_string(ThemeDB.fallback_font, Vector2(20, 28), "FISHING FRENZY", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
-    draw_string(ThemeDB.fallback_font, Vector2(20, 51), "TANGKAP: %d   SKOR: %d" % [caught_count, score], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.70, 0.88, 0.98))
+    draw_string(ThemeDB.fallback_font, Vector2(20, 28), "ROYALPLAY  |  TEMBAK IKAN", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
+    draw_string(ThemeDB.fallback_font, Vector2(20, 51), "KAMU %d  :  BOT %d" % [score, bot_score], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.70, 0.88, 0.98))
     draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 245, 40), "KOIN: %s" % _format_coins(coins), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1.0, 0.84, 0.32))
     draw_rect(Rect2(0, arena_size.y - 122, arena_size.x, 122), Color(0.015, 0.045, 0.10, 0.90))
+    draw_circle(bot_base, 30.0, Color(0.22, 0.07, 0.10))
+    draw_circle(bot_base, 21.0, Color(0.42, 0.15, 0.18))
+    draw_set_transform(bot_base, bot_angle - PI / 2.0)
+    draw_rect(Rect2(-10, -48, 20, 54), Color(0.78, 0.34, 0.30))
+    draw_set_transform(Vector2.ZERO)
     draw_circle(cannon_base, 38.0, Color(0.08, 0.17, 0.26))
     draw_circle(cannon_base, 28.0, Color(0.24, 0.34, 0.42))
     draw_set_transform(cannon_base, cannon_angle + PI / 2.0)
     draw_rect(Rect2(-13, -70, 26, 76), Color(0.75, 0.79, 0.84))
     draw_rect(Rect2(-6, -65, 7, 58), Color(1.0, 0.85, 0.42))
     draw_set_transform(Vector2.ZERO)
-    draw_string(ThemeDB.fallback_font, Vector2(18, arena_size.y - 18), "SENTUH AREA IKAN UNTUK MENEMBAK  •  BIAYA 100 KOIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
+    draw_string(ThemeDB.fallback_font, Vector2(18, arena_size.y - 18), "SENTUH AREA IKAN UNTUK MENEMBAK  •  BIAYA 100 KOIN  •  BOT AKTIF", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
     draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 155, arena_size.y - 18), "TEMBAKAN: %d" % shots_fired, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.82, 0.93, 1.0))
 
 func _format_coins(value: int) -> String:
