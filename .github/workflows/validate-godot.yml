@@ -1,5 +1,5 @@
 name: Validate Fishing Frenzy Godot project
-# Includes the generated original battle UI prefab scene and original asset gallery.
+# Validates every runnable game entry scene as well as supporting scenes.
 
 on:
   push:
@@ -33,6 +33,9 @@ jobs:
 
       - name: Import project resources
         run: godot --headless --editor --path . --quit
+
+      - name: Parse and run main game scene
+        run: godot --headless --path . --quit-after 5 res://scenes/original_fish_arena.tscn
 
       - name: Parse original battle UI prefabs
         run: godot --headless --path . --quit-after 3 res://scenes/original_battle_ui_prefabs.tscn
