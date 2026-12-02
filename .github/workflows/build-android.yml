@@ -63,8 +63,21 @@ jobs:
           godot --headless --path . --quit-after 3 res://scenes/original_fish_arena.tscn
 
       - name: Export Android APK
+        shell: bash
         run: |
           mkdir -p build
+          keytool -genkeypair -v \
+            -keystore "$GITHUB_WORKSPACE/build/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -validity 10000 \
+            -keyalg RSA \
+            -keysize 2048
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$GITHUB_WORKSPACE/build/debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
           godot --headless --verbose --path . --export-debug "Android" build/FishingFrenzy.apk
           test -s build/FishingFrenzy.apk
 
