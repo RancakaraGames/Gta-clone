@@ -11,6 +11,7 @@ const FISH_COLORS := [
 ]
 const FISH_SIZES := [42.0, 36.0, 50.0, 40.0, 34.0, 46.0, 38.0, 48.0]
 const FISH_HP := [2, 1, 3, 2, 1, 2, 1, 3]
+const ROUND_LENGTH := 60.0
 
 var arena_size := Vector2.ZERO
 var fish: Array[Dictionary] = []
@@ -25,6 +26,8 @@ var reward_effects: Array[Dictionary] = []
 var coins := 4000000
 var score := 0
 var shots_fired := 0
+var round_number := 1
+var round_time_left := ROUND_LENGTH
 var cannon_angle := -PI / 2.0
 var shot_cooldown := 0.0
 var cannon_base := Vector2.ZERO
@@ -49,6 +52,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
     shot_cooldown = maxf(0.0, shot_cooldown - delta)
+    round_time_left -= delta
+    if round_time_left <= 0.0:
+        _start_next_round()
     bot_cooldown = maxf(0.0, bot_cooldown - delta)
     if bot_cooldown <= 0.0:
         _bot_fire()
@@ -103,6 +109,20 @@ func _process(delta: float) -> void:
         else:
             reward_effects[i] = reward_effect
     queue_redraw()
+
+func _start_next_round() -> void:
+    round_number += 1
+    round_time_left = ROUND_LENGTH
+    var bonus := 1000 * round_number
+    coins += bonus
+    score += bonus
+    reward_effects.append({"pos": Vector2(arena_size.x * 0.5, arena_size.y * 0.42), "life": 1.5, "amount": bonus})
+    var speed_scale := minf(1.0 + float(round_number - 1) * 0.08, 1.6)
+    for i in range(fish.size()):
+        var f: Dictionary = fish[i]
+        f["vel"] = Vector2(f["vel"]) .normalized() * 80.0 * speed_scale
+        fish[i] = f
+    bot_cooldown = minf(bot_cooldown, maxf(0.45, 1.1 - float(round_number - 1) * 0.05))
 
 func _find_hit_fish(point: Vector2) -> int:
     for i in range(fish.size()):
@@ -241,7 +261,10 @@ func _draw() -> void:
     draw_rect(Rect2(0, 0, arena_size.x, 66), Color(0.015, 0.055, 0.12, 0.94))
     draw_string(ThemeDB.fallback_font, Vector2(20, 28), "ROYALPLAY  |  TEMBAK IKAN", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
     draw_string(ThemeDB.fallback_font, Vector2(20, 51), "KAMU %d  :  BOT %d" % [score, bot_score], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.70, 0.88, 0.98))
-    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 245, 40), "KOIN: %s" % _format_coins(coins), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1.0, 0.84, 0.32))
+    var round_seconds := int(ceil(maxf(0.0, round_time_left)))
+    var round_label := "RONDE %d  |  %02d:%02d" % [round_number, int(round_seconds / 60), round_seconds % 60]
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 430, 25), round_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.76, 0.88, 1.0))
+    draw_string(ThemeDB.fallback_font, Vector2(arena_size.x - 245, 50), "KOIN: %s" % _format_coins(coins), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color(1.0, 0.84, 0.32))
     draw_rect(Rect2(0, arena_size.y - 122, arena_size.x, 122), Color(0.015, 0.045, 0.10, 0.90))
     draw_circle(bot_base, 30.0, Color(0.22, 0.07, 0.10))
     draw_circle(bot_base, 21.0, Color(0.42, 0.15, 0.18))
