@@ -241,7 +241,7 @@ func _roll_fish_variant(kind: int, allow_boss: bool = true) -> Dictionary:
     var is_rare := not is_boss and randf() < RARE_FISH_CHANCE
     if is_boss:
         boss_active = true
-    var hp := BOSS_FISH_HP if is_boss else (RARE_FISH_HP if is_rare else FISH_HP[kind])
+    var hp: int = BOSS_FISH_HP if is_boss else (RARE_FISH_HP if is_rare else FISH_HP[kind])
     return {"boss": is_boss, "rare": is_rare, "hp": hp}
 
 func _spawn_fish() -> void:
