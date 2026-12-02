@@ -330,10 +330,16 @@ func _input(event: InputEvent) -> void:
             _start_game()
         return
     if match_finished:
-        if event is InputEventScreenTouch and event.pressed and _restart_button_rect().has_point(event.position):
-            _restart_match()
-        elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and _restart_button_rect().has_point(event.position):
-            _restart_match()
+        if event is InputEventScreenTouch and event.pressed:
+            if _restart_button_rect().has_point(event.position):
+                _restart_match()
+            elif _lobby_button_rect().has_point(event.position):
+                _return_to_lobby()
+        elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+            if _restart_button_rect().has_point(event.position):
+                _restart_match()
+            elif _lobby_button_rect().has_point(event.position):
+                _return_to_lobby()
         return
     if event is InputEventScreenTouch and event.pressed:
         if not _select_cannon_at(event.position):
@@ -346,6 +352,15 @@ func _input(event: InputEvent) -> void:
 
 func _lobby_start_rect() -> Rect2:
     return Rect2(arena_size.x * 0.5 - 170.0, arena_size.y * 0.64, 340.0, 68.0)
+
+func _lobby_button_rect() -> Rect2:
+    return Rect2(arena_size.x * 0.5 - 125.0, arena_size.y * 0.5 + 150.0, 250.0, 48.0)
+
+func _return_to_lobby() -> void:
+    in_lobby = true
+    _restart_match()
+    in_lobby = true
+    queue_redraw()
 
 func _start_game() -> void:
     in_lobby = false
@@ -558,6 +573,10 @@ func _draw() -> void:
         draw_rect(restart_rect, Color(0.48, 0.31, 0.09, 1.0))
         draw_rect(restart_rect, Color(1.0, 0.84, 0.36), false, 2.0)
         draw_string(ThemeDB.fallback_font, restart_rect.position + Vector2(restart_rect.size.x * 0.5, 39.0), "MAIN LAGI", HORIZONTAL_ALIGNMENT_CENTER, -1, 21, Color.WHITE)
+        var lobby_rect := _lobby_button_rect()
+        draw_rect(lobby_rect, Color(0.07, 0.16, 0.27, 1.0))
+        draw_rect(lobby_rect, Color(0.55, 0.68, 0.82, 0.9), false, 2.0)
+        draw_string(ThemeDB.fallback_font, lobby_rect.position + Vector2(lobby_rect.size.x * 0.5, 31.0), "MENU UTAMA", HORIZONTAL_ALIGNMENT_CENTER, -1, 17, Color.WHITE)
 
 func _format_coins(value: int) -> String:
     var digits := str(value)
