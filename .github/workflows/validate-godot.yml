@@ -31,14 +31,50 @@ jobs:
           use-dotnet: false
           include-templates: false
 
-      - name: Import project resources
-        run: godot --headless --editor --path . --quit
+      - name: Import project resources and fail on script errors
+        shell: bash
+        run: |
+          set +e
+          godot --headless --editor --path . --quit > /tmp/godot-import.log 2>&1
+          status=$?
+          cat /tmp/godot-import.log
+          if [ "$status" -ne 0 ] || grep -E "SCRIPT ERROR:|ERROR: Failed to load script" /tmp/godot-import.log; then
+            echo "Godot import reported a script/load error."
+            exit 1
+          fi
 
       - name: Parse and run main game scene
-        run: godot --headless --path . --quit-after 5 res://scenes/original_fish_arena.tscn
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path . --quit-after 5 res://scenes/original_fish_arena.tscn > /tmp/godot-main.log 2>&1
+          status=$?
+          cat /tmp/godot-main.log
+          if [ "$status" -ne 0 ] || grep -E "SCRIPT ERROR:|ERROR: Failed to load script" /tmp/godot-main.log; then
+            echo "Main game scene failed to load cleanly."
+            exit 1
+          fi
 
       - name: Parse original battle UI prefabs
-        run: godot --headless --path . --quit-after 3 res://scenes/original_battle_ui_prefabs.tscn
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path . --quit-after 3 res://scenes/original_battle_ui_prefabs.tscn > /tmp/godot-ui.log 2>&1
+          status=$?
+          cat /tmp/godot-ui.log
+          if [ "$status" -ne 0 ] || grep -E "SCRIPT ERROR:|ERROR: Failed to load script" /tmp/godot-ui.log; then
+            echo "Battle UI scene failed to load cleanly."
+            exit 1
+          fi
 
       - name: Parse original asset gallery
-        run: godot --headless --path . --quit-after 3 res://scenes/asset_gallery.tscn
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path . --quit-after 3 res://scenes/asset_gallery.tscn > /tmp/godot-gallery.log 2>&1
+          status=$?
+          cat /tmp/godot-gallery.log
+          if [ "$status" -ne 0 ] || grep -E "SCRIPT ERROR:|ERROR: Failed to load script" /tmp/godot-gallery.log; then
+            echo "Asset gallery scene failed to load cleanly."
+            exit 1
+          fi
