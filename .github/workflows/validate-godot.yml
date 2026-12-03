@@ -8,6 +8,7 @@ on:
     paths:
       - "project.godot"
       - "scripts/**"
+      - "tests/**"
       - "scenes/**"
       - "assets/original/fish_sprite_catalog.csv"
       - ".github/workflows/validate-godot.yml"
