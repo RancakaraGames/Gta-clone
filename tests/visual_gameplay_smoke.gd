@@ -1,7 +1,8 @@
 extends Node2D
 
 func _ready() -> void:
-    var game_scene := load("res://scenes/original_fish_arena.tscn").instantiate()
+    var packed_scene: PackedScene = load("res://scenes/original_fish_arena.tscn") as PackedScene
+    var game_scene: Node = packed_scene.instantiate()
     add_child(game_scene)
     await get_tree().process_frame
     game_scene.call("_start_game")
