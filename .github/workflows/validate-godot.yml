@@ -55,6 +55,29 @@ jobs:
             exit 1
           fi
 
+      - name: Capture graphical lobby smoke-test frame
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb ffmpeg
+          set +e
+          xvfb-run -a godot --path . --rendering-method gl_compatibility --write-movie /tmp/royalplay-lobby.avi --fixed-fps 2 --quit-after 2 > /tmp/godot-visual.log 2>&1
+          status=$?
+          cat /tmp/godot-visual.log
+          if [ "$status" -ne 0 ] || [ ! -s /tmp/royalplay-lobby.avi ]; then
+            echo "Graphical lobby capture failed."
+            exit 1
+          fi
+          ffmpeg -y -i /tmp/royalplay-lobby.avi -frames:v 1 /tmp/royalplay-lobby.png
+          test -s /tmp/royalplay-lobby.png
+
+      - name: Upload graphical smoke-test frame
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoyalPlay-Lobby-Visual-Check
+          path: /tmp/royalplay-lobby.png
+          if-no-files-found: error
+
       - name: Parse original battle UI prefabs
         shell: bash
         run: |
