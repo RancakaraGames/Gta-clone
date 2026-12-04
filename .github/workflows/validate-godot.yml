@@ -56,6 +56,18 @@ jobs:
             exit 1
           fi
 
+      - name: Run gameplay logic regression checks
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path . res://tests/gameplay_logic_smoke.tscn > /tmp/godot-gameplay-logic.log 2>&1
+          status=$?
+          cat /tmp/godot-gameplay-logic.log
+          if [ "$status" -ne 0 ] || grep -E "SCRIPT ERROR:|ERROR: Failed to load script|GAMEPLAY TEST FAILED:" /tmp/godot-gameplay-logic.log; then
+            echo "Gameplay logic regression checks failed."
+            exit 1
+          fi
+
       - name: Capture graphical lobby smoke-test frame
         shell: bash
         run: |
