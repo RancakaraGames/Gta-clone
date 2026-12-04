@@ -26,7 +26,7 @@ func _ready() -> void:
     _expect(int(game.get("cannon_level")) == 2, "Meriam yang dibeli harus langsung dipilih")
 
     var coins_before_catch := int(game.get("coins"))
-    game.set("fish", [{
+    var test_fish: Array[Dictionary] = [{
         "pos": Vector2(400.0, 300.0),
         "vel": Vector2(80.0, 0.0),
         "kind": 0,
@@ -35,7 +35,8 @@ func _ready() -> void:
         "hp": 1,
         "max_hp": 1,
         "phase": 0.0
-    }])
+    }]
+    game.set("fish", test_fish)
     game.call("_damage_fish", 0, false, Vector2(400.0, 300.0))
     _expect(int(game.get("coins")) == coins_before_catch + 500, "Menangkap ikan biasa harus memberi 500 koin")
     _expect(int(game.get("score")) == 500, "Skor pemain harus bertambah saat ikan tertangkap")
