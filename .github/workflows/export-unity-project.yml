@@ -53,8 +53,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APP="$(find /tmp/assetripper -type f -name 'AssetRipper' | head -n 1)"
-          test -n "$APP" || { echo "Executable AssetRipper tidak ditemukan setelah ekstraksi TAR."; exit 1; }
+          APP="$(find /tmp/assetripper -type f -name 'AssetRipper.GUI.Free' -print -quit)"
+          test -n "$APP" || { echo "Executable AssetRipper.GUI.Free tidak ditemukan setelah ekstraksi TAR."; find /tmp/assetripper -maxdepth 3 -type f -print; exit 1; }
           chmod +x "$APP"
           "$APP" --cli --input "$GITHUB_WORKSPACE/input" --output "$GITHUB_WORKSPACE/output" --mode Unity --script-content-level Level1
           test -n "$(find output -mindepth 1 -print -quit)" || { echo "AssetRipper tidak menghasilkan file."; exit 1; }
