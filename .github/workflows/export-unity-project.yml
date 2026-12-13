@@ -16,14 +16,14 @@ jobs:
         with:
           lfs: true
 
-      - name: Verify APK
+      - name: Verify and extract APK
         shell: bash
         run: |
           set -euo pipefail
           APK="$(find . -maxdepth 1 -type f -iname '*.apk' -print -quit)"
           test -n "$APK" || { echo "APK tidak ditemukan di root repository."; exit 1; }
           if head -c 120 "$APK" | grep -q 'git-lfs.github.com/spec'; then
-            echo "File APK masih berupa pointer Git LFS. Periksa akses LFS."
+            echo "File APK masih berupa pointer Git LFS."
             exit 1
           fi
           mkdir -p input output
@@ -31,31 +31,33 @@ jobs:
           echo "APK berhasil diekstrak: $APK"
           du -sh input
 
-      - name: Download AssetRipper Linux release
+      - name: Download AssetRipper Linux x64 release
         shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y jq unzip
-          URL="$(curl -fsSL https://api.github.com/repos/AssetRipper/AssetRipper/releases/latest | jq -r '.assets[] | select(.name | test("linux.*(x64|X64)|((x64|X64).*linux)"; "i")) | select(.name | endswith(".zip")) | .browser_download_url' | head -n 1)"
+          sudo apt-get install -y jq xz-utils
+          URL="$(curl -fsSL https://api.github.com/repos/AssetRipper/AssetRipper/releases/latest | jq -r '.assets[] | select(.name == "AssetRipper_linux_x64.tar.xz") | .browser_download_url' | head -n 1)"
           if [ -z "$URL" ]; then
-            echo "Tidak menemukan paket Linux ZIP pada rilis AssetRipper terbaru."
+            echo "Paket AssetRipper_linux_x64.tar.xz tidak ditemukan pada rilis resmi."
+            curl -fsSL https://api.github.com/repos/AssetRipper/AssetRipper/releases/latest | jq -r '.assets[].name'
             exit 1
           fi
-          curl -fL "$URL" -o /tmp/assetripper.zip
+          curl -fL "$URL" -o /tmp/assetripper.tar.xz
           mkdir -p /tmp/assetripper
-          unzip -q /tmp/assetripper.zip -d /tmp/assetripper
-          chmod +x /tmp/assetripper/AssetRipper* || true
-          find /tmp/assetripper -maxdepth 2 -type f | head -40
+          tar -xJf /tmp/assetripper.tar.xz -C /tmp/assetripper
+          chmod +x /tmp/assetripper/AssetRipper* 2>/dev/null || true
+          find /tmp/assetripper -maxdepth 3 -type f | head -50
 
       - name: Export editable Unity project
         shell: bash
         run: |
           set -euo pipefail
-          APP="$(find /tmp/assetripper -type f -name 'AssetRipper' -perm -u+x | head -n 1)"
-          test -n "$APP" || { echo "Executable AssetRipper tidak ditemukan."; exit 1; }
+          APP="$(find /tmp/assetripper -type f -name 'AssetRipper' | head -n 1)"
+          test -n "$APP" || { echo "Executable AssetRipper tidak ditemukan setelah ekstraksi TAR."; exit 1; }
+          chmod +x "$APP"
           "$APP" --cli --input "$GITHUB_WORKSPACE/input" --output "$GITHUB_WORKSPACE/output" --mode Unity --script-content-level Level1
-          test -d output || { echo "Folder hasil ekspor tidak ditemukan."; exit 1; }
+          test -n "$(find output -mindepth 1 -print -quit)" || { echo "AssetRipper tidak menghasilkan file."; exit 1; }
           du -sh output
           cd output
           zip -qr ../Unity-Project-Export.zip .
