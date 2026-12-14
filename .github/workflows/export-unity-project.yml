@@ -44,7 +44,7 @@ jobs:
         run: |
           python tools/build_scene_manifest.py output/ExportedProject
 
-      - name: Validate recovered project and package
+      - name: Validate recovered Unity project
         shell: bash
         run: |
           set -euo pipefail
@@ -59,7 +59,8 @@ jobs:
           import json
           p = "output/ExportedProject/Assets/Recovered/Metadata/scene_manifest.json"
           d = json.load(open(p, encoding="utf-8"))
-          print("Scene manifest:", d.get("object_count"), "GameObjects")
+          print("Scene manifest:", d.get("object_count"), "objects")
+          print("Transforms:", d.get("transform_count"), "| decoded GameObjects:", d.get("decoded_gameobject_count"), "| mesh links:", d.get("mesh_link_count"))
           if d.get("object_count", 0) < 1:
               raise SystemExit("Validasi gagal: scene manifest kosong.")
           PY
@@ -81,7 +82,5 @@ jobs:
         with:
           name: Unity-Project-Export
           path: output/ExportedProject/
-          if-no-files-found: error
-          retention-days: 7
           if-no-files-found: error
           retention-days: 7
