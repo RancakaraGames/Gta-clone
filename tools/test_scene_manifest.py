@@ -98,10 +98,19 @@ with tempfile.TemporaryDirectory() as tmp:
         "type_counts": {"GameObject": 2, "Mesh": 1},
         "error_counts_by_type": {}, "raw_fallback_counts_by_type": {}
     }), encoding="utf-8")
+    il2cpp_dir = recovered / "IL2CPP"
+    il2cpp_dir.mkdir(parents=True)
+    (il2cpp_dir / "il2cpp_recovery_report.json").write_text(json.dumps({
+        "status": "success", "tool": "synthetic", "dummy_dll_count": 2,
+        "output_files": ["dump.cs", "DummyDll/Assembly-CSharp.dll"],
+        "note": "Synthetic metadata-only test"
+    }), encoding="utf-8")
     diagnostics_dir = Path(tmp) / "Diagnostics"
     subprocess.run([sys.executable, str(SUMMARIZER), str(project), str(diagnostics_dir)],
                    capture_output=True, text=True, check=True)
     summary = json.loads((diagnostics_dir / "recovery_summary.json").read_text(encoding="utf-8"))
+    assert summary["il2cpp_recovery"]["status"] == "success"
+    assert summary["il2cpp_recovery"]["dummy_dll_count"] == 2
     assert summary["scene_manifest"]["mesh_link_count"] == 1
     assert summary["reference_diagnostics"]["component_count"] == 6
     assert summary["asset_inventory"]["Meshes"]["files"] == 1
