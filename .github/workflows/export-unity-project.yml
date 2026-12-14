@@ -16,6 +16,9 @@ jobs:
         with:
           lfs: true
 
+      - name: Validate recovery scripts before downloading APK
+        run: python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py
+
       - name: Verify APK and extract Unity files
         shell: bash
         run: |
