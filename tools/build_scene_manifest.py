@@ -183,7 +183,7 @@ for source in sources:
     source_prefixes.setdefault(legacy, source)
 texture_files = {}
 for path in (ROOT / "Textures").rglob("*.png"):
-    match = re.search(r"__(-?\\d+)\\.png$", path.name)
+    match = re.search(r"__(-?\d+)\.png$", path.name)
     if not match:
         continue
     prefix = path.name.split("__", 1)[0]
