@@ -251,7 +251,7 @@ for transform in transforms:
         cdata = component["data"]
         ctype = component["type"]
         component_rows.append(component_summary(component))
-        if ctype == "MeshFilter":
+        if ctype in ("MeshFilter", "SkinnedMeshRenderer"):
             refs = pptrs(cdata.get("m_Mesh", {}))
             mesh_ref = next((x for x in refs if x["path_id"]), None)
             if mesh_ref and mesh_ref["file_id"] == 0:
@@ -259,11 +259,13 @@ for transform in transforms:
                 relation_counts["mesh_reference_local"] += 1
                 if not mesh:
                     unresolved.append({"kind": "mesh_asset_not_exported", "source": transform["source"],
-                                       "owner_path_id": component["path_id"], "target": mesh_ref})
+                                       "owner_path_id": component["path_id"], "owner_type": ctype,
+                                       "target": mesh_ref})
             elif mesh_ref:
                 unresolved.append({"kind": "mesh_cross_file", "source": transform["source"],
-                                   "owner_path_id": component["path_id"], "target": mesh_ref})
-        elif ctype in ("MeshRenderer", "SkinnedMeshRenderer"):
+                                   "owner_path_id": component["path_id"], "owner_type": ctype,
+                                   "target": mesh_ref})
+        if ctype in ("MeshRenderer", "SkinnedMeshRenderer"):
             renderer_types.append(ctype)
             for ref in pptrs(cdata.get("m_Materials", {})):
                 material_refs.append(ref)
