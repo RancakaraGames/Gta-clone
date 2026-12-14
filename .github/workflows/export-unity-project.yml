@@ -40,7 +40,7 @@ jobs:
         run: |
           python tools/recover_unity_assets.py input output/ExportedProject
 
-      - name: Validate recovered project and package
+      - name: Build scene reconstruction manifest\n        run: |\n          python tools/build_scene_manifest.py\n\n      - name: Validate recovered project and package
         shell: bash
         run: |
           set -euo pipefail
