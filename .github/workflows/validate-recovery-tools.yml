@@ -1,0 +1,39 @@
+name: Validate Unity recovery tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/recover_unity_assets.py'
+      - 'tools/build_scene_manifest.py'
+      - 'tools/test_scene_manifest.py'
+      - 'Assets/Editor/RecoveredSceneBuilder.cs'
+      - '.github/workflows/validate-recovery-tools.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout scripts only (no Git LFS APK download)
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python recovery scripts
+        run: python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/test_scene_manifest.py
+      - name: Run synthetic scene reconstruction regression test
+        run: python tools/test_scene_manifest.py
+      - name: Check Unity builder reconstruction features
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'ObjectKey(r)' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'ApplyRecoveredMaterials' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'ApplyBuiltInComponents' Assets/Editor/RecoveredSceneBuilder.cs
