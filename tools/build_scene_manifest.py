@@ -55,7 +55,7 @@ def vec(value, default):
             result.append(default[i])
     return result
 
-def component_summary(record):
+def component_summary(record, mesh_files=None):
     """Flatten common built-in component properties for Editor-side reconstruction."""
     d = record.get("data", {})
     def number(key, default=0.0):
@@ -63,6 +63,11 @@ def component_summary(record):
         except (TypeError, ValueError): return default
     def boolean(key, default=True):
         return bool(d.get(key, default))
+    mesh_refs = pptrs(d.get("m_Mesh", {}))
+    mesh_ref = next((x for x in mesh_refs if x["path_id"]), None)
+    mesh_asset = None
+    if mesh_ref and mesh_ref["file_id"] == 0 and mesh_files:
+        mesh_asset = mesh_files.get((record["source"], mesh_ref["path_id"]))
     return {
         "source": record["source"], "path_id": record["path_id"],
         "type": record["type"], "name": record.get("name", ""),
@@ -72,6 +77,16 @@ def component_summary(record):
         "size": vec(d.get("m_Size"), [1.0, 1.0, 1.0]),
         "radius": number("m_Radius", 0.5),
         "height": number("m_Height", 2.0),
+        "slope_limit": number("m_SlopeLimit", 45.0),
+        "step_offset": number("m_StepOffset", 0.3),
+        "skin_width": number("m_SkinWidth", 0.08),
+        "convex": boolean("m_Convex", False),
+        "mesh_asset": mesh_asset,
+        "volume": number("m_Volume", 1.0),
+        "pitch": number("m_Pitch", 1.0),
+        "loop": boolean("Loop", False),
+        "play_on_awake": boolean("m_PlayOnAwake", True),
+        "spatial_blend": number("Spatialize", 0.0),
         "direction": int(number("m_Direction", 1)),
         "mass": number("m_Mass", 1.0),
         "use_gravity": boolean("m_UseGravity", True),
@@ -250,7 +265,7 @@ for transform in transforms:
     for component in components:
         cdata = component["data"]
         ctype = component["type"]
-        component_rows.append(component_summary(component))
+        component_rows.append(component_summary(component, mesh_files))
         if ctype in ("MeshFilter", "SkinnedMeshRenderer"):
             refs = pptrs(cdata.get("m_Mesh", {}))
             mesh_ref = next((x for x in refs if x["path_id"]), None)
@@ -326,7 +341,7 @@ for key, go in gameobjects.items():
         "scale": [1.0, 1.0, 1.0], "mesh": None, "mesh_ref": None,
         "renderer": None, "material_refs": [], "material_records": [],
         "components": sorted({c["type"] for c in components}),
-        "component_records": [component_summary(c) for c in components],
+        "component_records": [component_summary(c, mesh_files) for c in components],
     })
 
 # Preserve all PPtrs from serialized records so later passes can resolve references
