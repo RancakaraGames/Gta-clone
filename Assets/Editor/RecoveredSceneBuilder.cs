@@ -15,7 +15,13 @@ using UnityEngine;
     public RecoveredComponentRecord[] component_records;
 }
 [Serializable] public class RecoveredComponentRecord {
-    public string source; public long path_id; public string type;
+    public string source; public long path_id; public string type; public string name;
+    public bool enabled = true; public bool is_trigger;
+    public float[] center; public float[] size;
+    public float radius = 0.5f; public float height = 2f; public int direction = 1;
+    public float mass = 1f; public bool use_gravity = true; public bool is_kinematic;
+    public float intensity = 1f; public float range = 10f; public int light_type = 2;
+    public float field_of_view = 60f; public float near_clip = 0.3f; public float far_clip = 1000f;
 }
 public static class RecoveredSceneBuilder {
     [MenuItem("Recovered APK/Build Scene From Manifest")]
@@ -26,6 +32,7 @@ public static class RecoveredSceneBuilder {
         if (manifest == null || manifest.objects == null) { Debug.LogError("Invalid scene manifest."); return; }
         var root = new GameObject("Recovered_APK_Scene");
         var map = new Dictionary<string,GameObject>();
+        int appliedComponents = 0;
         foreach (var r in manifest.objects) {
             string key = r.source + "#" + r.transform_id;
             if (map.ContainsKey(key)) continue;
@@ -52,8 +59,13 @@ public static class RecoveredSceneBuilder {
                     var model = AssetDatabase.LoadAssetAtPath<GameObject>(r.mesh);
                     if (model) { var mf0 = model.GetComponentInChildren<MeshFilter>(); if (mf0) mesh = mf0.sharedMesh; }
                 }
-                if (mesh) { var mf = go.AddComponent<MeshFilter>(); mf.sharedMesh = mesh; go.AddComponent<MeshRenderer>(); }
+                if (mesh) {
+                    var mf = go.GetComponent<MeshFilter>() ?? go.AddComponent<MeshFilter>();
+                    mf.sharedMesh = mesh;
+                    if (!go.GetComponent<MeshRenderer>()) go.AddComponent<MeshRenderer>();
+                }
             }
+            if (r.component_records != null) appliedComponents += ApplyBuiltInComponents(go, r.component_records);
         }
         Selection.activeGameObject = root;
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
@@ -61,9 +73,61 @@ public static class RecoveredSceneBuilder {
         foreach (var r in manifest.objects)
             if (r.component_records != null) componentRecords += r.component_records.Length;
         Debug.Log("Created " + manifest.objects.Length + " recovered GameObjects; preserved " +
-            componentRecords + " serialized component records in the manifest. " +
-            "Component property application, materials, scripts, animations, and scene settings still require reconstruction.");
+            componentRecords + " component records; applied " + appliedComponents +
+            " supported built-in components. Materials, scripts, animations, audio clips, " +
+            "terrain details, and scene settings still require reconstruction.");
     }
-    static Vector3 V3(float[] a, Vector3 d) { return a != null && a.Length >= 3 ? new Vector3(a[0],a[1],a[2]) : d; }
+
+    static int ApplyBuiltInComponents(GameObject go, RecoveredComponentRecord[] records) {
+        int applied = 0;
+        foreach (var c in records) {
+            if (c == null || string.IsNullOrEmpty(c.type)) continue;
+            switch (c.type) {
+                case "BoxCollider": {
+                    var x = go.GetComponent<BoxCollider>() ?? go.AddComponent<BoxCollider>();
+                    x.enabled = c.enabled; x.isTrigger = c.is_trigger;
+                    x.center = V3(c.center, Vector3.zero); x.size = V3(c.size, Vector3.one); applied++; break;
+                }
+                case "SphereCollider": {
+                    var x = go.GetComponent<SphereCollider>() ?? go.AddComponent<SphereCollider>();
+                    x.enabled = c.enabled; x.isTrigger = c.is_trigger;
+                    x.center = V3(c.center, Vector3.zero); x.radius = Mathf.Max(0.001f, c.radius); applied++; break;
+                }
+                case "CapsuleCollider": {
+                    var x = go.GetComponent<CapsuleCollider>() ?? go.AddComponent<CapsuleCollider>();
+                    x.enabled = c.enabled; x.isTrigger = c.is_trigger;
+                    x.center = V3(c.center, Vector3.zero); x.radius = Mathf.Max(0.001f, c.radius);
+                    x.height = Mathf.Max(c.height, x.radius * 2f); x.direction = Mathf.Clamp(c.direction, 0, 2); applied++; break;
+                }
+                case "Rigidbody": {
+                    var x = go.GetComponent<Rigidbody>() ?? go.AddComponent<Rigidbody>();
+                    x.mass = Mathf.Max(0.001f, c.mass); x.useGravity = c.use_gravity;
+                    x.isKinematic = c.is_kinematic; applied++; break;
+                }
+                case "Light": {
+                    var x = go.GetComponent<Light>() ?? go.AddComponent<Light>();
+                    x.enabled = c.enabled; x.intensity = Mathf.Max(0f, c.intensity);
+                    x.range = Mathf.Max(0f, c.range); x.type = (LightType)Mathf.Clamp(c.light_type, 0, 3); applied++; break;
+                }
+                case "Camera": {
+                    var x = go.GetComponent<Camera>() ?? go.AddComponent<Camera>();
+                    x.enabled = c.enabled; x.fieldOfView = Mathf.Clamp(c.field_of_view, 1f, 179f);
+                    x.nearClipPlane = Mathf.Max(0.001f, c.near_clip);
+                    x.farClipPlane = Mathf.Max(x.nearClipPlane + 0.01f, c.far_clip); applied++; break;
+                }
+                case "AudioSource": {
+                    var x = go.GetComponent<AudioSource>() ?? go.AddComponent<AudioSource>();
+                    x.enabled = c.enabled; applied++; break;
+                }
+                case "WheelCollider": {
+                    var x = go.GetComponent<WheelCollider>() ?? go.AddComponent<WheelCollider>();
+                    x.enabled = c.enabled; x.center = V3(c.center, Vector3.zero);
+                    x.radius = Mathf.Max(0.001f, c.radius); x.suspensionDistance = Mathf.Max(0f, c.height); applied++; break;
+                }
+            }
+        }
+        return applied;
+    }
+\n    static Vector3 V3(float[] a, Vector3 d) { return a != null && a.Length >= 3 ? new Vector3(a[0],a[1],a[2]) : d; }
     static Quaternion Q(float[] a) { return a != null && a.Length >= 4 ? new Quaternion(a[0],a[1],a[2],a[3]) : Quaternion.identity; }
 }
