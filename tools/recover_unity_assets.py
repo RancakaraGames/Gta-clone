@@ -173,6 +173,75 @@ with (ASSETS / "Metadata" / "object_inventory.csv").open("w", newline="", encodi
     writer.writerow(["type", "count"])
     writer.writerows(sorted(type_counts.items(), key=lambda x: (-x[1], x[0])))
 
+
+# Build a normalized reconstruction manifest from exported metadata.
+# This keeps original PPtr file/path identifiers so a Unity Editor builder can
+# reconnect GameObjects, transforms, renderers, meshes and materials later.
+meta_dir = DIRS["Metadata"]
+manifest_types = {"GameObject", "Transform", "RectTransform", "MeshFilter",
+                  "MeshRenderer", "SkinnedMeshRenderer", "Material", "MonoBehaviour",
+                  "Animator", "Animation", "Rigidbody", "BoxCollider", "SphereCollider",
+                  "CapsuleCollider", "Terrain", "TerrainData", "Camera", "Light",
+                  "LODGroup", "WheelCollider", "ParticleSystem"}
+manifest_objects = []
+by_key = {}
+for meta_path in meta_dir.glob("*.json"):
+    if meta_path.name in {"recovery_report.json", "scene_manifest.json",
+                          "reconstruction_summary.json"}:
+        continue
+    try:
+        item = json.loads(meta_path.read_text(encoding="utf-8"))
+        if item.get("type") not in manifest_types:
+            continue
+        row = {"source": item.get("source", ""), "path_id": item.get("path_id"),
+               "type": item.get("type", ""), "name": item.get("name", ""),
+               "data": item.get("data", {})}
+        manifest_objects.append(row)
+        by_key[(row["source"], int(row["path_id"]))] = row
+    except Exception as exc:
+        errors.append({"file": str(meta_path), "error": "manifest: " + str(exc)})
+
+def pptrs(value):
+    found = []
+    if isinstance(value, dict):
+        if "m_PathID" in value:
+            try:
+                found.append({"file_id": int(value.get("m_FileID", 0) or 0),
+                              "path_id": int(value.get("m_PathID", 0) or 0)})
+            except Exception:
+                pass
+        for child in value.values():
+            found.extend(pptrs(child))
+    elif isinstance(value, list):
+        for child in value:
+            found.extend(pptrs(child))
+    return found
+
+gameobjects = [x for x in manifest_objects if x["type"] == "GameObject"]
+transforms = [x for x in manifest_objects if x["type"] in {"Transform", "RectTransform"}]
+component_types = Counter(x["type"] for x in manifest_objects)
+scene_manifest = {
+    "format": 1,
+    "description": "Recovered runtime object graph; references retain source file and Unity path IDs.",
+    "objects": manifest_objects
+}
+dump_json(meta_dir / "scene_manifest.json", scene_manifest)
+summary = {
+    "gameobjects": len(gameobjects),
+    "transforms": len(transforms),
+    "manifest_objects": len(manifest_objects),
+    "component_types": dict(component_types),
+    "gameobjects_with_components": sum(
+        1 for x in gameobjects if bool(x.get("data", {}).get("m_Component"))),
+    "transforms_with_parent": sum(
+        1 for x in transforms if bool(x.get("data", {}).get("m_Father"))),
+    "transforms_with_children": sum(
+        1 for x in transforms if bool(x.get("data", {}).get("m_Children"))),
+    "note": "This manifest is the input for an Editor-side reconstruction pass; it is not an original Unity scene."
+}
+dump_json(meta_dir / "reconstruction_summary.json", summary)
+print("REKONSTRUKSI MANIFEST:", json.dumps(summary, ensure_ascii=False), flush=True)
+
 version = next(iter(unity_versions), "2021.3.0f1")
 (PROJECT / "ProjectSettings" / "ProjectVersion.txt").write_text(
     f"m_EditorVersion: {version}\nm_EditorVersionWithRevision: {version} (recovered-from-apk)\n",
