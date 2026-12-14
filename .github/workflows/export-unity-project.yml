@@ -36,31 +36,79 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y jq xz-utils
+          sudo apt-get install -y jq xz-utils curl
           URL="$(curl -fsSL https://api.github.com/repos/AssetRipper/AssetRipper/releases/latest | jq -r '.assets[] | select(.name == "AssetRipper_linux_x64.tar.xz") | .browser_download_url' | head -n 1)"
           if [ -z "$URL" ]; then
             echo "Paket AssetRipper_linux_x64.tar.xz tidak ditemukan pada rilis resmi."
-            curl -fsSL https://api.github.com/repos/AssetRipper/AssetRipper/releases/latest | jq -r '.assets[].name'
             exit 1
           fi
           curl -fL "$URL" -o /tmp/assetripper.tar.xz
           mkdir -p /tmp/assetripper
           tar -xJf /tmp/assetripper.tar.xz -C /tmp/assetripper
-          chmod +x /tmp/assetripper/AssetRipper* 2>/dev/null || true
-          find /tmp/assetripper -maxdepth 3 -type f | head -50
+          APP="/tmp/assetripper/AssetRipper.GUI.Free"
+          test -x "$APP" || { echo "AssetRipper.GUI.Free tidak ditemukan atau tidak executable."; find /tmp/assetripper -maxdepth 2 -type f -print; exit 1; }
+          echo "AssetRipper resmi berhasil disiapkan."
 
-      - name: Export editable Unity project
+      - name: Load APK files and export Unity project through AssetRipper API
         shell: bash
         run: |
           set -euo pipefail
-          APP="$(find /tmp/assetripper -type f -name 'AssetRipper.GUI.Free' -print -quit)"
-          test -n "$APP" || { echo "Executable AssetRipper.GUI.Free tidak ditemukan setelah ekstraksi TAR."; find /tmp/assetripper -maxdepth 3 -type f -print; exit 1; }
-          chmod +x "$APP"
-          "$APP" --cli --input "$GITHUB_WORKSPACE/input" --output "$GITHUB_WORKSPACE/output" --mode Unity --script-content-level Level1
-          test -n "$(find output -mindepth 1 -print -quit)" || { echo "AssetRipper tidak menghasilkan file."; exit 1; }
+          APP="/tmp/assetripper/AssetRipper.GUI.Free"
+          PORT=8765
+          "$APP" --port "$PORT" --headless > /tmp/assetripper-server.log 2>&1 &
+          SERVER_PID=$!
+          cleanup() {
+            kill "$SERVER_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          READY=0
+          for i in $(seq 1 120); do
+            if curl -fsS "http://127.0.0.1:$PORT/" -o /dev/null; then
+              READY=1
+              break
+            fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "AssetRipper berhenti sebelum server siap."
+              cat /tmp/assetripper-server.log
+              exit 1
+            fi
+            sleep 2
+          done
+          if [ "$READY" -ne 1 ]; then
+            echo "Server AssetRipper tidak siap dalam batas waktu."
+            cat /tmp/assetripper-server.log
+            exit 1
+          fi
+
+          echo "Memuat file game hasil ekstraksi APK..."
+          LOAD_CODE="$(curl -sS -o /tmp/assetripper-load-response.txt -w '%{http_code}' -X POST -F "Path=$GITHUB_WORKSPACE/input" "http://127.0.0.1:$PORT/LoadFolder")"
+          if [ "$LOAD_CODE" != "302" ]; then
+            echo "Gagal memuat file game. HTTP $LOAD_CODE"
+            cat /tmp/assetripper-load-response.txt
+            cat /tmp/assetripper-server.log
+            exit 1
+          fi
+
+          echo "Mengekspor proyek Unity..."
+          EXPORT_CODE="$(curl -sS -o /tmp/assetripper-export-response.txt -w '%{http_code}' -X POST -F "Path=$GITHUB_WORKSPACE/output" "http://127.0.0.1:$PORT/Export/UnityProject")"
+          if [ "$EXPORT_CODE" != "302" ]; then
+            echo "Ekspor gagal. HTTP $EXPORT_CODE"
+            cat /tmp/assetripper-export-response.txt
+            cat /tmp/assetripper-server.log
+            exit 1
+          fi
+
+          test -n "$(find output -mindepth 1 -print -quit)" || {
+            echo "AssetRipper tidak menghasilkan file proyek."
+            cat /tmp/assetripper-server.log
+            exit 1
+          }
           du -sh output
           cd output
           zip -qr ../Unity-Project-Export.zip .
+          test -s ../Unity-Project-Export.zip
+          ls -lh ../Unity-Project-Export.zip
 
       - name: Upload exported Unity project
         uses: actions/upload-artifact@v4
