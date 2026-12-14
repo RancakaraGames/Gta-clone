@@ -43,7 +43,7 @@ def quat(value):
     return [float(value.get(k, d)) for k, d in zip(("x", "y", "z", "w"), (0, 0, 0, 1))]
 
 def safe_name(value):
-    return re.sub(r'[^A-Za-z0-9_.-]+', "_", str(value or "unnamed")).strip("._") or "unnamed"
+    return re.sub(r'[\\/:*?"<>|\\x00-\\x1f]+', "_", str(value or "unnamed")).strip(" ._") or "unnamed"
 
 records = []
 lookup = {}
