@@ -37,3 +37,6 @@ jobs:
           grep -q 'ObjectKey(r)' Assets/Editor/RecoveredSceneBuilder.cs
           grep -q 'ApplyRecoveredMaterials' Assets/Editor/RecoveredSceneBuilder.cs
           grep -q 'ApplyBuiltInComponents' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'case "MeshCollider"' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'case "CharacterController"' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'case "AudioSource"' Assets/Editor/RecoveredSceneBuilder.cs
