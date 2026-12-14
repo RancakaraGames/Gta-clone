@@ -53,40 +53,47 @@ jobs:
           test -x "$APP" || { echo "AssetRipper.GUI.Free tidak ditemukan atau tidak executable."; find /tmp/assetripper -maxdepth 2 -type f -print; exit 1; }
           echo "AssetRipper resmi berhasil disiapkan."
 
-      - name: Load APK files and export Unity project through AssetRipper API
+      - name: Locate Unity data and export project through AssetRipper API
         shell: bash
         run: |
           set -euo pipefail
+          echo "Memeriksa struktur APK..."
+          find input -type f \\( -name 'globalgamemanagers' -o -name 'data.unity3d' -o -name 'globalgamemanagers.assets' -o -name '*.assets' -o -name '*.bundle' \\) -printf '%p %s bytes\\n' | head -200 || true
+
+          DATA_DIR="$(find input -type f -name 'globalgamemanagers' -printf '%h\\n' -quit)"
+          if [ -z "$DATA_DIR" ]; then
+            DATA_DIR="$(find input -type f -name 'data.unity3d' -printf '%h\\n' -quit)"
+          fi
+          if [ -z "$DATA_DIR" ]; then
+            echo "Folder Unity Data tidak ditemukan; mencoba folder hasil ekstraksi APK."
+            DATA_DIR="$GITHUB_WORKSPACE/input"
+          fi
+          echo "Folder yang akan dimuat AssetRipper: $DATA_DIR"
+          find "$DATA_DIR" -maxdepth 2 -type f -printf '%f\\n' | head -100 || true
+
           APP="/tmp/assetripper/AssetRipper.GUI.Free"
           PORT=8765
           "$APP" --port "$PORT" --headless > /tmp/assetripper-server.log 2>&1 &
           SERVER_PID=$!
-          cleanup() {
-            kill "$SERVER_PID" 2>/dev/null || true
-          }
-          trap cleanup EXIT
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
 
           READY=0
           for i in $(seq 1 120); do
-            if curl -fsS "http://127.0.0.1:$PORT/" -o /dev/null; then
-              READY=1
-              break
-            fi
+            if curl -fsS "http://127.0.0.1:$PORT/" -o /dev/null; then READY=1; break; fi
             if ! kill -0 "$SERVER_PID" 2>/dev/null; then
-              echo "AssetRipper berhenti sebelum server siap."
               cat /tmp/assetripper-server.log
               exit 1
             fi
             sleep 2
           done
           if [ "$READY" -ne 1 ]; then
-            echo "Server AssetRipper tidak siap dalam batas waktu."
+            echo "Server AssetRipper tidak siap."
             cat /tmp/assetripper-server.log
             exit 1
           fi
 
-          echo "Memuat file game hasil ekstraksi APK..."
-          LOAD_CODE="$(curl -sS -o /tmp/assetripper-load-response.txt -w '%{http_code}' -X POST --data-urlencode "Path=$GITHUB_WORKSPACE/input" "http://127.0.0.1:$PORT/LoadFolder")"
+          echo "Memuat Unity Data..."
+          LOAD_CODE="$(curl -sS -o /tmp/assetripper-load-response.txt -w '%{http_code}' -X POST --data-urlencode "Path=$DATA_DIR" "http://127.0.0.1:$PORT/LoadFolder")"
           if [ "$LOAD_CODE" != "302" ]; then
             echo "Gagal memuat file game. HTTP $LOAD_CODE"
             cat /tmp/assetripper-load-response.txt
@@ -94,7 +101,7 @@ jobs:
             exit 1
           fi
 
-          echo "Mengekspor proyek Unity..."
+          echo "Menjalankan ekspor Unity..."
           EXPORT_CODE="$(curl -sS -o /tmp/assetripper-export-response.txt -w '%{http_code}' -X POST --data-urlencode "Path=$GITHUB_WORKSPACE/output" "http://127.0.0.1:$PORT/Export/UnityProject")"
           if [ "$EXPORT_CODE" != "302" ]; then
             echo "Ekspor gagal. HTTP $EXPORT_CODE"
@@ -103,11 +110,18 @@ jobs:
             exit 1
           fi
 
-          test -n "$(find output -mindepth 1 -print -quit)" || {
-            echo "AssetRipper tidak menghasilkan file proyek."
+          echo "Memvalidasi isi proyek..."
+          find output -maxdepth 3 -type d -print | head -100
+          ASSET_COUNT="$(find output/ExportedProject/Assets -type f 2>/dev/null | wc -l || true)"
+          SCENE_COUNT="$(find output/ExportedProject/Assets -type f -name '*.unity' 2>/dev/null | wc -l || true)"
+          PREFAB_COUNT="$(find output/ExportedProject/Assets -type f -name '*.prefab' 2>/dev/null | wc -l || true)"
+          echo "Assets files: $ASSET_COUNT; scenes: $SCENE_COUNT; prefabs: $PREFAB_COUNT"
+          if [ "$ASSET_COUNT" -lt 1 ]; then
+            echo "VALIDASI GAGAL: AssetRipper tidak mengekspor aset ke ExportedProject/Assets."
+            echo "Log server AssetRipper:"
             cat /tmp/assetripper-server.log
             exit 1
-          }
+          fi
           du -sh output
           cd output
           zip -qr ../Unity-Project-Export.zip .
