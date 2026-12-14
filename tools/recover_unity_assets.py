@@ -212,6 +212,14 @@ for obj in objects:
             data.export(str(export_dir))
             exported_files = [p for p in export_dir.rglob("*") if p.is_file()]
             totals["files_exported"] += len(exported_files)
+            # Renderer components carry the material array and other scene links.
+            # Preserve their typetree as well as the optional renderer export.
+            renderer_meta = parsed(obj)
+            if renderer_meta is not None:
+                dump_json(DIRS["Metadata"] / f"{stem}.json",
+                          {"source": source_name, "path_id": int(obj.path_id),
+                           "type": kind, "name": name, "data": renderer_meta})
+                totals["metadata_exported"] += 1
         elif kind == "AudioClip":
             data = obj.read()
             samples = getattr(data, "samples", {}) or {}
