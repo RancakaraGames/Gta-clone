@@ -124,7 +124,7 @@ for obj in objects:
         source_tag = safe(Path(source_name).name)
         kind = getattr(obj.type, "name", str(obj.type))
         type_counts[kind] += 1
-        key = (str(source), int(obj.path_id))
+        key = (source_name, int(obj.path_id))
         if key in seen:
             continue
         seen.add(key)
