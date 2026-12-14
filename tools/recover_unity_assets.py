@@ -61,6 +61,7 @@ type_counts = Counter()
 unity_versions = Counter()
 file_rows = []
 errors = []
+error_counts_by_type = Counter()
 seen = set()
 metadata_types = {
     "GameObject", "Transform", "RectTransform", "MeshFilter", "MeshRenderer",
@@ -186,8 +187,10 @@ for obj in objects:
                     totals["files_exported"] += 1
                     exported = True
             except Exception as mesh_exc:
+                error_counts_by_type[kind] += 1
                 errors.append({"file": source_name, "path_id": int(obj.path_id),
-                               "type": kind, "name": name, "error": "mesh export: " + str(mesh_exc)})
+                               "type": kind, "name": name, "stage": "mesh_export",
+                               "error_type": type(mesh_exc).__name__, "error": str(mesh_exc)})
             mesh_data = parsed(obj)
             if mesh_data is not None:
                 dump_json(DIRS["Metadata"] / f"{stem}.json",
@@ -268,12 +271,14 @@ for obj in objects:
                 totals["files_exported"] += 1
     except Exception as exc:
         totals["object_errors"] += 1
-        if len(errors) < 300:
-            errors.append({"file": source_name, "path_id": int(obj.path_id),
-                           "type": kind, "name": name, "error": str(exc)})
+        error_counts_by_type[kind] += 1
+        errors.append({"file": source_name, "path_id": int(obj.path_id),
+                       "type": kind, "name": name, "stage": "object_export",
+                       "error_type": type(exc).__name__, "error": str(exc)})
 
 report = {"totals": dict(totals), "unity_versions": dict(unity_versions),
-          "type_counts": dict(type_counts), "source_files": file_rows, "errors": errors[:300]}
+          "type_counts": dict(type_counts), "error_counts_by_type": dict(error_counts_by_type),
+          "source_files": file_rows, "errors": errors}
 (ASSETS / "Metadata").mkdir(parents=True, exist_ok=True)
 (ASSETS / "Metadata" / "recovery_report.json").write_text(
     json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
