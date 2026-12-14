@@ -47,12 +47,21 @@ jobs:
         run: |
           python tools/build_scene_manifest.py output/ExportedProject
 
+      - name: Add Unity Editor scene builder
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output/ExportedProject/Assets/Editor
+          cp tools/RecoveredSceneBuilder.cs output/ExportedProject/Assets/Editor/RecoveredSceneBuilder.cs
+          test -s output/ExportedProject/Assets/Editor/RecoveredSceneBuilder.cs
+
       - name: Validate recovered Unity project
         shell: bash
         run: |
           set -euo pipefail
           PROJECT="output/ExportedProject"
           test -s "$PROJECT/ProjectSettings/ProjectVersion.txt"
+          test -s "$PROJECT/Assets/Editor/RecoveredSceneBuilder.cs"
           test -d "$PROJECT/Assets/Recovered"
           REPORT="$PROJECT/Assets/Recovered/Metadata/recovery_report.json"
           test -s "$REPORT"
