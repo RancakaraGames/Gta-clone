@@ -91,14 +91,19 @@ except Exception as exc:
 
 def source_for(obj):
     asset_file = getattr(obj, "assets_file", None)
-    raw = getattr(asset_file, "name", "") or getattr(asset_file, "path", "")
+    # UnityPy's name may be an internal CAB/container name, not the APK path.
+    # Prefer the physical source path; only fall back to the internal name.
+    raw = getattr(asset_file, "path", "") or getattr(asset_file, "name", "")
     raw = str(raw).replace("\\\\", "/").strip()
     if raw:
         root_text = str(SRC.resolve()).replace("\\\\", "/").rstrip("/") + "/"
         if raw.startswith(root_text):
             return raw[len(root_text):]
-        if raw in {p.relative_to(SRC).as_posix() for p in files}:
-            return raw
+        normalized = raw.lstrip("./")
+        for candidate in files:
+            relative = candidate.relative_to(SRC).as_posix()
+            if normalized == relative or normalized.endswith("/" + relative):
+                return relative
         matches = [p for p in files if p.name == Path(raw).name]
         if len(matches) == 1:
             return matches[0].relative_to(SRC).as_posix()
