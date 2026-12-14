@@ -39,6 +39,19 @@ with tempfile.TemporaryDirectory() as tmp:
         "m_GameObject": pptr(1), "m_Enabled": 1, "m_IsTrigger": 0,
         "m_Center": {"x": 0, "y": 0, "z": 0}, "m_Size": {"x": 2, "y": 1, "z": 4}
     })
+    write_record(meta, source, 6, "MeshCollider", "CarMeshCollider", {
+        "m_GameObject": pptr(1), "m_Enabled": 1, "m_IsTrigger": 0,
+        "m_Convex": 1, "m_Mesh": pptr(101)
+    })
+    write_record(meta, source, 7, "CharacterController", "DriverController", {
+        "m_GameObject": pptr(1), "m_Enabled": 1, "m_Center": {"x": 0, "y": 1, "z": 0},
+        "m_Radius": 0.5, "m_Height": 2.0, "m_SlopeLimit": 60.0,
+        "m_StepOffset": 0.4, "m_SkinWidth": 0.08
+    })
+    write_record(meta, source, 8, "AudioSource", "EngineAudio", {
+        "m_GameObject": pptr(1), "m_Enabled": 1, "m_Volume": 0.5,
+        "m_Pitch": 1.2, "Loop": 1, "m_PlayOnAwake": 0, "m_SpatialBlend": 0.8
+    })
     write_record(meta, source, 101, "Mesh", "CarMesh", {"m_Name": "CarMesh"})
     write_record(meta, source, 201, "Material", "CarPaint", {
         "m_SavedProperties": {
@@ -62,13 +75,19 @@ with tempfile.TemporaryDirectory() as tmp:
     assert manifest["mesh_link_count"] == 1, manifest["mesh_link_count"]
     assert manifest["local_material_reference_count"] == 1, manifest["local_material_reference_count"]
     assert manifest["resolved_material_metadata_count"] == 1, manifest["resolved_material_metadata_count"]
-    assert diagnostics["component_count"] == 3, diagnostics["component_count"]
+    assert diagnostics["component_count"] == 6, diagnostics["component_count"]
     assert diagnostics["unattached_component_count"] == 0, diagnostics["unattached_component_count"]
     assert diagnostics["non_scene_asset_record_count"] == 4, diagnostics["non_scene_asset_record_count"]
     car = next(x for x in manifest["objects"] if x["name"] == "Car")
     assert car["material_records"][0]["color"] == [0.2, 0.4, 0.8, 1.0]
     assert car["material_records"][0]["metallic"] == 0.7
     assert car["material_records"][0]["main_texture"].endswith("data.unity3d__CarPaintTexture__301.png")
-    assert len(car["component_records"]) == 3
+    assert len(car["component_records"]) == 6
+    mesh_collider = next(x for x in car["component_records"] if x["type"] == "MeshCollider")
+    assert mesh_collider["convex"] is True and mesh_collider["mesh_asset"].endswith("data.unity3d__CarMesh__101.obj")
+    character = next(x for x in car["component_records"] if x["type"] == "CharacterController")
+    assert character["slope_limit"] == 60.0 and character["step_offset"] == 0.4
+    audio = next(x for x in car["component_records"] if x["type"] == "AudioSource")
+    assert audio["volume"] == 0.5 and audio["pitch"] == 1.2 and audio["spatial_blend"] == 0.8
 
 print("PASS: scene objects, components, mesh, material, texture, and asset-only records.")
