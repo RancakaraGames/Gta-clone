@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fast synthetic regression test for the recovered Unity scene manifest builder."""
+import hashlib
 import json
 import subprocess
 import sys
@@ -64,8 +65,9 @@ with tempfile.TemporaryDirectory() as tmp:
     write_record(meta, source, 999, "MonoScript", "ScriptOnly", {"m_ClassName": "Example"})
     write_record(meta, source, 10, "GameObject", "NoTransform", {"m_Name": "NoTransform", "m_IsActive": 1, "m_Layer": 0})
 
-    (meshes / "data.unity3d__CarMesh__101.obj").write_text("# synthetic mesh\n", encoding="utf-8")
-    (textures / "data.unity3d__CarPaintTexture__301.png").write_bytes(b"synthetic")
+    source_tag = Path(source).name + "_" + hashlib.sha1(source.encode("utf-8")).hexdigest()[:8]
+    (meshes / f"{source_tag}__CarMesh__101.obj").write_text("# synthetic mesh\\n", encoding="utf-8")
+    (textures / f"{source_tag}__CarPaintTexture__301.png").write_bytes(b"synthetic")
 
     subprocess.run([sys.executable, str(BUILDER), str(project)], capture_output=True, text=True, check=True)
     manifest = json.loads((recovered / "Metadata" / "scene_manifest.json").read_text(encoding="utf-8"))
@@ -81,10 +83,10 @@ with tempfile.TemporaryDirectory() as tmp:
     car = next(x for x in manifest["objects"] if x["name"] == "Car")
     assert car["material_records"][0]["color"] == [0.2, 0.4, 0.8, 1.0]
     assert car["material_records"][0]["metallic"] == 0.7
-    assert car["material_records"][0]["main_texture"].endswith("data.unity3d__CarPaintTexture__301.png")
+    assert car["material_records"][0]["main_texture"].endswith(source_tag + "__CarPaintTexture__301.png")
     assert len(car["component_records"]) == 6
     mesh_collider = next(x for x in car["component_records"] if x["type"] == "MeshCollider")
-    assert mesh_collider["convex"] is True and mesh_collider["mesh_asset"].endswith("data.unity3d__CarMesh__101.obj")
+    assert mesh_collider["convex"] is True and mesh_collider["mesh_asset"].endswith(source_tag + "__CarMesh__101.obj")
     character = next(x for x in car["component_records"] if x["type"] == "CharacterController")
     assert character["slope_limit"] == 60.0 and character["step_offset"] == 0.4
     audio = next(x for x in car["component_records"] if x["type"] == "AudioSource")
