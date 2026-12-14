@@ -22,7 +22,11 @@ using UnityEngine;
 }
 [Serializable] public class RecoveredComponentRecord {
     public string source; public long path_id; public string type; public string name;
-    public bool enabled = true; public bool is_trigger;
+    public bool enabled = true; public bool is_trigger; public bool convex;
+    public bool loop; public bool play_on_awake = true; public string mesh_asset;
+    public float slope_limit = 45f; public float step_offset = 0.3f; public float skin_width = 0.08f;
+    public float suspension_distance = 0.2f; public float volume = 1f; public float pitch = 1f;
+    public float spatial_blend;
     public float[] center; public float[] size;
     public float radius = 0.5f; public float height = 2f; public int direction = 1;
     public float mass = 1f; public bool use_gravity = true; public bool is_kinematic;
@@ -153,6 +157,23 @@ public static class RecoveredSceneBuilder {
                     x.center = V3(c.center, Vector3.zero); x.radius = Mathf.Max(0.001f, c.radius);
                     x.height = Mathf.Max(c.height, x.radius * 2f); x.direction = Mathf.Clamp(c.direction, 0, 2); applied++; break;
                 }
+                case "MeshCollider": {
+                    var x = go.GetComponent<MeshCollider>() ?? go.AddComponent<MeshCollider>();
+                    x.enabled = c.enabled; x.isTrigger = c.is_trigger; x.convex = c.convex;
+                    if (!string.IsNullOrEmpty(c.mesh_asset)) {
+                        var assets = AssetDatabase.LoadAllAssetsAtPath(c.mesh_asset);
+                        foreach (var asset in assets) if (asset is Mesh) { x.sharedMesh = (Mesh)asset; break; }
+                    }
+                    applied++; break;
+                }
+                case "CharacterController": {
+                    var x = go.GetComponent<CharacterController>() ?? go.AddComponent<CharacterController>();
+                    x.enabled = c.enabled; x.center = V3(c.center, Vector3.zero);
+                    x.radius = Mathf.Max(0.001f, c.radius); x.height = Mathf.Max(c.height, x.radius * 2f);
+                    x.slopeLimit = Mathf.Clamp(c.slope_limit, 0f, 90f);
+                    x.stepOffset = Mathf.Max(0f, c.step_offset); x.skinWidth = Mathf.Max(0f, c.skin_width);
+                    applied++; break;
+                }
                 case "Rigidbody": {
                     var x = go.GetComponent<Rigidbody>() ?? go.AddComponent<Rigidbody>();
                     x.mass = Mathf.Max(0.001f, c.mass); x.useGravity = c.use_gravity;
@@ -171,12 +192,15 @@ public static class RecoveredSceneBuilder {
                 }
                 case "AudioSource": {
                     var x = go.GetComponent<AudioSource>() ?? go.AddComponent<AudioSource>();
-                    x.enabled = c.enabled; applied++; break;
+                    x.enabled = c.enabled; x.volume = Mathf.Clamp01(c.volume);
+                    x.pitch = Mathf.Clamp(c.pitch, -3f, 3f); x.loop = c.loop;
+                    x.playOnAwake = c.play_on_awake; x.spatialBlend = Mathf.Clamp01(c.spatial_blend);
+                    applied++; break;
                 }
                 case "WheelCollider": {
                     var x = go.GetComponent<WheelCollider>() ?? go.AddComponent<WheelCollider>();
                     x.enabled = c.enabled; x.center = V3(c.center, Vector3.zero);
-                    x.radius = Mathf.Max(0.001f, c.radius); x.suspensionDistance = Mathf.Max(0f, c.height); applied++; break;
+                    x.radius = Mathf.Max(0.001f, c.radius); x.suspensionDistance = Mathf.Max(0f, c.suspension_distance); applied++; break;
                 }
             }
         }
