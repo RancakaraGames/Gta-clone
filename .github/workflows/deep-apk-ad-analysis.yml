@@ -2,6 +2,7 @@ name: Deep APK ad inventory
 on:
   workflow_dispatch:
   push:
+    branches: [game-no-ads]
     paths:
       - ".github/workflows/deep-apk-ad-analysis.yml"
 jobs:
