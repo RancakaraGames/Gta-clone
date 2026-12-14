@@ -14,10 +14,17 @@ jobs:
       - name: Checkout repository and download APK from Git LFS
         uses: actions/checkout@v4
         with:
-          lfs: true
+          lfs: false
 
       - name: Validate recovery scripts before downloading APK
-        run: python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/analyze_apk_ads.py
+        run: |
+          python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/analyze_apk_ads.py tools/test_scene_manifest.py tools/summarize_recovery.py
+          python tools/test_scene_manifest.py
+
+      - name: Download APK from Git LFS only after script validation
+        run: |
+          git lfs install
+          git lfs pull --include="*.apk" --exclude=""
 
       - name: Verify APK and extract Unity files
         shell: bash
@@ -58,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p output/ExportedProject/Assets/Editor
-          cp tools/RecoveredSceneBuilder.cs output/ExportedProject/Assets/Editor/RecoveredSceneBuilder.cs
+          cp Assets/Editor/RecoveredSceneBuilder.cs output/ExportedProject/Assets/Editor/RecoveredSceneBuilder.cs
           test -s output/ExportedProject/Assets/Editor/RecoveredSceneBuilder.cs
 
       - name: Validate recovered Unity project
@@ -94,6 +101,17 @@ jobs:
           PY
           echo "Project siap di output/ExportedProject"
           du -sh "$PROJECT"
+
+      - name: Build compact recovery diagnostics
+        run: python tools/summarize_recovery.py output/ExportedProject output/Recovery-Diagnostics
+
+      - name: Upload compact recovery diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity-Recovery-Diagnostics
+          path: output/Recovery-Diagnostics/
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Fix invalid Windows filename characters
         shell: bash
