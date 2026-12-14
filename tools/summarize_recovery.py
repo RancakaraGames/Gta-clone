@@ -35,7 +35,22 @@ for folder in ("Meshes", "Textures", "Sprites", "Audio", "Fonts", "Shaders", "Ra
         "extensions": dict(ext),
     }
 
+il2cpp_path = project / "Assets" / "Recovered" / "IL2CPP" / "il2cpp_recovery_report.json"
+il2cpp = json.loads(il2cpp_path.read_text(encoding="utf-8")) if il2cpp_path.is_file() else {}
+
 summary = {
+    "il2cpp_recovery": {
+        "status": il2cpp.get("status", "not_run"),
+        "tool": il2cpp.get("tool"),
+        "binary": il2cpp.get("binary"),
+        "metadata": il2cpp.get("metadata"),
+        "binary_candidates": il2cpp.get("binary_candidates", 0),
+        "metadata_candidates": il2cpp.get("metadata_candidates", 0),
+        "dummy_dll_count": il2cpp.get("dummy_dll_count", 0),
+        "output_file_count": len(il2cpp.get("output_files", [])),
+        "note": il2cpp.get("note"),
+        "error": il2cpp.get("error"),
+    },
     "recovery_totals": totals,
     "unity_type_counts": recovery.get("type_counts", {}),
     "export_error_counts_by_type": recovery.get("error_counts_by_type", {}),
@@ -67,6 +82,8 @@ out_dir.mkdir(parents=True, exist_ok=True)
 (out_dir / "recovery_summary.json").write_text(
     json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({
+    "il2cpp_status": summary["il2cpp_recovery"]["status"],
+    "il2cpp_dummy_dlls": summary["il2cpp_recovery"]["dummy_dll_count"],
     "objects": summary["scene_manifest"]["object_count"],
     "mesh_links": summary["scene_manifest"]["mesh_link_count"],
     "material_links": summary["scene_manifest"]["resolved_material_metadata_count"],
