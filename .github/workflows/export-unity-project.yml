@@ -102,6 +102,33 @@ jobs:
           echo "Project siap di output/ExportedProject"
           du -sh "$PROJECT"
 
+      - name: Fix invalid Windows filename characters
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re
+          root = "output/ExportedProject"
+          invalid = re.compile(r'[<>:"/\\\\|?*\\x00-\\x1f]')
+          renamed = 0
+          for current, dirs, files in os.walk(root, topdown=False):
+              for name in files + dirs:
+                  clean = invalid.sub("_", name).rstrip(" .")
+                  if not clean:
+                      clean = "_"
+                  if clean != name:
+                      src = os.path.join(current, name)
+                      dst = os.path.join(current, clean)
+                      if os.path.exists(dst):
+                          base, ext = os.path.splitext(clean)
+                          i = 1
+                          while os.path.exists(os.path.join(current, f"{base}_{i}{ext}")):
+                              i += 1
+                          dst = os.path.join(current, f"{base}_{i}{ext}")
+                      os.rename(src, dst)
+                      renamed += 1
+          print(f"Nama file/folder diperbaiki: {renamed}")
+          PY
+
       - name: Upload recovered Unity project
         uses: actions/upload-artifact@v4
         with:
