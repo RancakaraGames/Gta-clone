@@ -128,6 +128,7 @@ public static class RecoveredSceneBuilder {
         }
         return applied;
     }
-\n    static Vector3 V3(float[] a, Vector3 d) { return a != null && a.Length >= 3 ? new Vector3(a[0],a[1],a[2]) : d; }
+
+    static Vector3 V3(float[] a, Vector3 d) { return a != null && a.Length >= 3 ? new Vector3(a[0],a[1],a[2]) : d; }
     static Quaternion Q(float[] a) { return a != null && a.Length >= 4 ? new Quaternion(a[0],a[1],a[2],a[3]) : Quaternion.identity; }
 }
