@@ -66,7 +66,7 @@ for path in META.glob("*.json"):
 
 # The extractor prefixes OBJ files with the source file's sanitized basename.
 mesh_files = {}
-for path in (ROOT / "Meshes").glob("*.obj"):
+for path in (ROOT / "Meshes").rglob("*.obj"):
     match = re.search(r"__(-?\d+)\.obj$", path.name)
     if not match:
         continue
