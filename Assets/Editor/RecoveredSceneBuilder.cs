@@ -36,6 +36,8 @@ public static class RecoveredSceneBuilder {
         if (!File.Exists(manifestPath)) { Debug.LogError("Manifest not found: " + manifestPath); return; }
         var manifest = JsonUtility.FromJson<RecoveredSceneManifest>(File.ReadAllText(manifestPath));
         if (manifest == null || manifest.objects == null) { Debug.LogError("Invalid scene manifest."); return; }
+        var previous = GameObject.Find("Recovered_APK_Scene");
+        if (previous) Undo.DestroyObjectImmediate(previous);
         var root = new GameObject("Recovered_APK_Scene");
         var map = new Dictionary<string,GameObject>();
         int appliedComponents = 0;
@@ -66,23 +68,35 @@ public static class RecoveredSceneBuilder {
                     if (model) { var mf0 = model.GetComponentInChildren<MeshFilter>(); if (mf0) mesh = mf0.sharedMesh; }
                 }
                 if (mesh) {
-                    var mf = go.GetComponent<MeshFilter>() ?? go.AddComponent<MeshFilter>();
-                    mf.sharedMesh = mesh;
-                    if (!go.GetComponent<MeshRenderer>()) go.AddComponent<MeshRenderer>();
+                    if (r.renderer == "SkinnedMeshRenderer") {
+                        var skinned = go.GetComponent<SkinnedMeshRenderer>() ?? go.AddComponent<SkinnedMeshRenderer>();
+                        skinned.sharedMesh = mesh;
+                    } else {
+                        var mf = go.GetComponent<MeshFilter>() ?? go.AddComponent<MeshFilter>();
+                        mf.sharedMesh = mesh;
+                        if (!go.GetComponent<MeshRenderer>()) go.AddComponent<MeshRenderer>();
+                    }
                 }
+            } else if (r.renderer == "MeshRenderer" && !go.GetComponent<MeshRenderer>()) {
+                go.AddComponent<MeshRenderer>();
+            } else if (r.renderer == "SkinnedMeshRenderer" && !go.GetComponent<SkinnedMeshRenderer>()) {
+                go.AddComponent<SkinnedMeshRenderer>();
             }
             if (r.component_records != null) appliedComponents += ApplyBuiltInComponents(go, r.component_records);
             if (r.material_records != null) ApplyRecoveredMaterials(go, r.material_records);
         }
         Selection.activeGameObject = root;
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        Directory.CreateDirectory("Assets/Recovered/Scenes");
+        bool saved = EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(),
+            "Assets/Recovered/Scenes/Reconstructed.unity");
         int componentRecords = 0;
         foreach (var r in manifest.objects)
             if (r.component_records != null) componentRecords += r.component_records.Length;
         Debug.Log("Created " + manifest.objects.Length + " recovered GameObjects; preserved " +
             componentRecords + " component records; applied " + appliedComponents +
             " supported built-in components. Materials, scripts, animations, audio clips, " +
-            "terrain details, and scene settings still require reconstruction.");
+            "terrain details, and scene settings still require reconstruction. Scene saved: " + saved);
     }
 
 
