@@ -10,6 +10,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 BUILDER = REPO / "tools" / "build_scene_manifest.py"
 SUMMARIZER = REPO / "tools" / "summarize_recovery.py"
+IL2CPP_RUNNER = REPO / "tools" / "recover_il2cpp.py"
 
 def pptr(path_id, file_id=0):
     return {"m_FileID": file_id, "m_PathID": path_id}
@@ -141,4 +142,15 @@ with tempfile.TemporaryDirectory() as tmp:
     assert summary["reference_diagnostics"]["component_count"] == 8
     assert summary["asset_inventory"]["Meshes"]["files"] == 1
 
-print("PASS: scene graph, components, mesh/material/texture links, and compact diagnostics.")
+empty_input = Path(tmp) / "EmptyApk"
+empty_input.mkdir()
+fake_tool = Path(tmp) / "Il2CppDumper.dll"
+fake_tool.write_bytes(b"test placeholder")
+il2cpp_output = Path(tmp) / "NoIl2Cpp"
+subprocess.run([sys.executable, str(IL2CPP_RUNNER), str(empty_input), str(fake_tool), str(il2cpp_output)],
+               capture_output=True, text=True, check=True)
+il2cpp_report = json.loads((il2cpp_output / "il2cpp_recovery_report.json").read_text(encoding="utf-8"))
+assert il2cpp_report["status"] == "missing_inputs"
+assert il2cpp_report["binary_candidates"] == 0 and il2cpp_report["metadata_candidates"] == 0
+
+print("PASS: scene graph, components, materials, diagnostics, and IL2CPP missing-input handling.")
