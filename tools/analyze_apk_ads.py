@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Static scan extracted Android APK files for ad SDKs and public ad identifiers."""
+"""Static scan of APK files for high-confidence ad SDK fingerprints and identifiers."""
 import json, re, sys
 from pathlib import Path
 
 root = Path(sys.argv[1])
 out = Path(sys.argv[2])
 patterns = {
-    "Google AdMob / Google Mobile Ads": [rb"com/google/android/gms/ads", rb"com\.google\.android\.gms\.ads", rb"MobileAds", rb"AdView", rb"InterstitialAd", rb"RewardedAd", rb"googleads\.g\.doubleclick\.net", rb"pagead2\.googlesyndication\.com"],
-    "Unity Ads": [rb"com/unity3d/ads", rb"com\.unity3d\.ads", rb"UnityAds", rb"unityads\.unity3d\.com"],
-    "AppLovin": [rb"com/applovin", rb"com\.applovin", rb"applovin\.com"],
-    "ironSource / LevelPlay": [rb"com/ironsource", rb"com\.ironsource", rb"ironsrc\.com"],
-    "Meta Audience Network": [rb"com/facebook/ads", rb"com\.facebook\.ads", rb"facebook\.com/audiencenetwork"],
-    "Start.io / StartApp": [rb"com/startapp", rb"startappservice\.com"],
-    "Pangle / TikTok Ads": [rb"com/bytedance/sdk/openadsdk", rb"pangle", rb"pangleglobal\.com"],
-    "Vungle": [rb"com/vungle", rb"vungle\.com"],
-    "Chartboost": [rb"com/chartboost", rb"chartboost\.com"],
+    # Avoid generic AdView/InterstitialAd/RewardedAd tokens: other SDKs use these names too.
+    "Google Mobile Ads / AdMob": [
+        rb"com/google/android/gms/ads",
+        rb"com\\.google\\.android\\.gms\\.ads",
+        rb"MobileAds",
+        rb"googleads\\.g\\.doubleclick\\.net",
+        rb"pagead2\\.googlesyndication\\.com",
+    ],
+    "Unity Ads": [rb"com/unity3d/ads", rb"com\\.unity3d\\.ads", rb"UnityAds", rb"unityads\\.unity3d\\.com"],
+    "AppLovin": [rb"com/applovin", rb"com\\.applovin", rb"applovin\\.com"],
+    "ironSource / LevelPlay": [rb"com/ironsource", rb"com\\.ironsource", rb"ironsrc\\.com"],
+    "Meta Audience Network": [rb"com/facebook/ads", rb"com\\.facebook\\.ads", rb"facebook\\.com/audiencenetwork"],
+    "Start.io / StartApp": [rb"com/startapp", rb"startappservice\\.com"],
+    "Pangle / TikTok Ads": [rb"com/bytedance/sdk/openadsdk", rb"pangle", rb"pangleglobal\\.com"],
+    "Vungle": [rb"com/vungle", rb"vungle\\.com"],
+    "Chartboost": [rb"com/chartboost", rb"chartboost\\.com"],
 }
 compiled = {k: [re.compile(p, re.I) for p in v] for k, v in patterns.items()}
 id_patterns = {
@@ -53,10 +60,11 @@ report = {
     "matches": results,
     "candidate_ad_identifiers": identifiers,
     "limitations": [
-        "SDK fingerprints show embedded references, not proof that every network is active or serves ads.",
+        "SDK fingerprints show embedded references, not proof that a network is active or serves ads.",
+        "Generic AdView/InterstitialAd/RewardedAd class names are intentionally excluded to reduce cross-SDK false positives.",
         "Candidate identifiers must be validated in their SDK context; no identifier may be present in the APK.",
         "Obfuscated, encrypted, dynamically downloaded, or server-side ad configuration may not be visible.",
-        "This scan does not fully decode binary AndroidManifest.xml or reconstruct runtime ad call flows."
+        "This scan does not reconstruct runtime ad call flows or prove that native IL2CPP code calls a bundled SDK."
     ]
 }
 out.parent.mkdir(parents=True, exist_ok=True)
