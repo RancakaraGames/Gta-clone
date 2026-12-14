@@ -9,19 +9,19 @@ patterns = {
     # Avoid generic AdView/InterstitialAd/RewardedAd tokens: other SDKs use these names too.
     "Google Mobile Ads / AdMob": [
         rb"com/google/android/gms/ads",
-        rb"com\\.google\\.android\\.gms\\.ads",
+        rb"com\.google\.android\.gms\.ads",
         rb"MobileAds",
-        rb"googleads\\.g\\.doubleclick\\.net",
-        rb"pagead2\\.googlesyndication\\.com",
+        rb"googleads\.g\.doubleclick\.net",
+        rb"pagead2\.googlesyndication\.com",
     ],
-    "Unity Ads": [rb"com/unity3d/ads", rb"com\\.unity3d\\.ads", rb"UnityAds", rb"unityads\\.unity3d\\.com"],
-    "AppLovin": [rb"com/applovin", rb"com\\.applovin", rb"applovin\\.com"],
-    "ironSource / LevelPlay": [rb"com/ironsource", rb"com\\.ironsource", rb"ironsrc\\.com"],
-    "Meta Audience Network": [rb"com/facebook/ads", rb"com\\.facebook\\.ads", rb"facebook\\.com/audiencenetwork"],
-    "Start.io / StartApp": [rb"com/startapp", rb"startappservice\\.com"],
-    "Pangle / TikTok Ads": [rb"com/bytedance/sdk/openadsdk", rb"pangle", rb"pangleglobal\\.com"],
-    "Vungle": [rb"com/vungle", rb"vungle\\.com"],
-    "Chartboost": [rb"com/chartboost", rb"chartboost\\.com"],
+    "Unity Ads": [rb"com/unity3d/ads", rb"com\.unity3d\.ads", rb"UnityAds", rb"unityads\.unity3d\.com"],
+    "AppLovin": [rb"com/applovin", rb"com\.applovin", rb"applovin\.com"],
+    "ironSource / LevelPlay": [rb"com/ironsource", rb"com\.ironsource", rb"ironsrc\.com"],
+    "Meta Audience Network": [rb"com/facebook/ads", rb"com\.facebook\.ads", rb"facebook\.com/audiencenetwork"],
+    "Start.io / StartApp": [rb"com/startapp", rb"startappservice\.com"],
+    "Pangle / TikTok Ads": [rb"com/bytedance/sdk/openadsdk", rb"pangle", rb"pangleglobal\.com"],
+    "Vungle": [rb"com/vungle", rb"vungle\.com"],
+    "Chartboost": [rb"com/chartboost", rb"chartboost\.com"],
 }
 compiled = {k: [re.compile(p, re.I) for p in v] for k, v in patterns.items()}
 id_patterns = {
