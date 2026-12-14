@@ -63,7 +63,13 @@ unity_versions = Counter()
 file_rows = []
 errors = []
 error_counts_by_type = Counter()
+raw_fallback_counts_by_type = Counter()
 seen = set()
+
+def record_raw_fallback(kind):
+    totals["raw_fallbacks"] += 1
+    raw_fallback_counts_by_type[kind] += 1
+    raw_fallback_counts_by_type[kind] += 1
 metadata_types = {
     "GameObject", "Transform", "RectTransform", "MeshFilter", "MeshRenderer",
     "SkinnedMeshRenderer", "Mesh", "Material", "MonoBehaviour", "MonoScript",
@@ -278,6 +284,7 @@ for obj in objects:
             if raw:
                 (DIRS["Raw"] / f"{stem}.bin").write_bytes(raw)
                 totals["files_exported"] += 1
+                record_raw_fallback(kind)
     except Exception as exc:
         totals["object_errors"] += 1
         error_counts_by_type[kind] += 1
@@ -287,6 +294,7 @@ for obj in objects:
 
 report = {"totals": dict(totals), "unity_versions": dict(unity_versions),
           "type_counts": dict(type_counts), "error_counts_by_type": dict(error_counts_by_type),
+          "raw_fallback_counts_by_type": dict(raw_fallback_counts_by_type),
           "source_files": file_rows, "errors": errors}
 (ASSETS / "Metadata").mkdir(parents=True, exist_ok=True)
 (ASSETS / "Metadata" / "recovery_report.json").write_text(
@@ -458,8 +466,9 @@ version = next(iter(unity_versions), "2021.3.0f1")
     "PNG, and audio files are importable Unity assets.\n\n"
     "## Build the recovered scene\n\n"
     "Open this folder in the Unity Editor version listed in ProjectSettings/ProjectVersion.txt. "
-    "After Unity finishes importing assets, choose Recovery > Build Recovered Scene. "
+    "After Unity finishes importing assets, choose Recovered APK > Build Scene From Manifest. "
     "The generated scene is saved to Assets/Recovered/Scenes/Reconstructed.unity.\n\n"
+    "The builder restores supported built-in components and recovered material color/texture bindings. " 
     "This is a best-effort reconstruction: missing type metadata, meshes, materials, colliders, "
     "and original gameplay scripts may require manual repair.\n", encoding="utf-8")
 print("RINGKASAN:", json.dumps(report["totals"], ensure_ascii=False), flush=True)
