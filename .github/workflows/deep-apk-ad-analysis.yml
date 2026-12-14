@@ -15,7 +15,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y apktool curl jq unzip
-          JADX_URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .browser_download_url' | head -n 1)"
+          JADX_URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\.zip$")) | .browser_download_url' | head -n 1)"
           test -n "$JADX_URL"
           curl -fL "$JADX_URL" -o /tmp/jadx.zip
           sudo mkdir -p /opt/jadx
@@ -62,19 +62,19 @@ jobs:
              counts[vendor]+=1
              if len(examples[vendor])<8: examples[vendor].append(s)
           call_patterns={
-           "AdMob initialize":r"\\bMobileAds\\s*\\.\\s*initialize\\b",
-           "AdMob banner view":r"\\bAdView\\s*\\(",
-           "AdMob interstitial load":r"\\bInterstitialAd\\s*\\.\\s*load\\b",
-           "AdMob rewarded load":r"\\bRewardedAd\\s*\\.\\s*load\\b",
-           "Unity initialize":r"\\bUnityAds\\s*\\.\\s*initialize\\b",
-           "Unity load":r"\\bUnityAds\\s*\\.\\s*load\\b",
-           "Unity show":r"\\bUnityAds\\s*\\.\\s*show\\b",
-           "AppLovin initialize":r"\\bMaxSdk\\s*\\.\\s*initialize\\b",
-           "ironSource initialize":r"\\bIronSource\\s*\\.\\s*init\\b|\\bLevelPlay\\s*\\.\\s*init\\b",
-           "Meta initialize":r"\\bAudienceNetworkAds\\s*\\.\\s*initialize\\b",
-           "Pangle initialize":r"\\bTTAdSdk\\s*\\.\\s*init\\b",
-           "Vungle initialize":r"\\bVungleAds\\s*\\.\\s*init\\b",
-           "Chartboost initialize":r"\\bChartboost\\s*\\.\\s*start\\b"
+           "AdMob initialize":r"\bMobileAds\s*\.\s*initialize\b",
+           "AdMob banner view":r"\bAdView\s*\(",
+           "AdMob interstitial load":r"\bInterstitialAd\s*\.\s*load\b",
+           "AdMob rewarded load":r"\bRewardedAd\s*\.\s*load\b",
+           "Unity initialize":r"\bUnityAds\s*\.\s*initialize\b",
+           "Unity load":r"\bUnityAds\s*\.\s*load\b",
+           "Unity show":r"\bUnityAds\s*\.\s*show\b",
+           "AppLovin initialize":r"\bMaxSdk\s*\.\s*initialize\b",
+           "ironSource initialize":r"\bIronSource\s*\.\s*init\b|\bLevelPlay\s*\.\s*init\b",
+           "Meta initialize":r"\bAudienceNetworkAds\s*\.\s*initialize\b",
+           "Pangle initialize":r"\bTTAdSdk\s*\.\s*init\b",
+           "Vungle initialize":r"\bVungleAds\s*\.\s*init\b",
+           "Chartboost initialize":r"\bChartboost\s*\.\s*start\b"
           }
           calls=[]
           for p in files:
@@ -82,7 +82,7 @@ jobs:
            except: continue
            for label,pat in call_patterns.items():
             for m in re.finditer(pat,data):
-             calls.append({"api":label,"file":str(p),"line":data.count("\\n",0,m.start())+1,"context":data[max(0,m.start()-160):m.end()+220].replace("\\n"," ")[:500]})
+             calls.append({"api":label,"file":str(p),"line":data.count("\n",0,m.start())+1,"context":data[max(0,m.start()-160):m.end()+220].replace("\n"," ")[:500]})
           id_patterns={
            "AdMob App ID":r"ca-app-pub-[0-9]{10,20}~[0-9]{4,20}",
            "AdMob Ad Unit ID":r"ca-app-pub-[0-9]{10,20}/[0-9]{4,20}",
