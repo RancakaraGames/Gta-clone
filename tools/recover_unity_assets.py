@@ -294,7 +294,13 @@ version = next(iter(unity_versions), "2021.3.0f1")
     "APK extraction cannot restore the original Unity Editor project, original C# source code, "
     "or guarantee original scene/prefab serialization. GameObject, Transform, renderer, "
     "material, and component data are preserved as JSON for reconstruction. Exported OBJ, "
-    "PNG, and audio files are importable Unity assets.\n", encoding="utf-8")
+    "PNG, and audio files are importable Unity assets.\n\n"
+    "## Build the recovered scene\n\n"
+    "Open this folder in the Unity Editor version listed in ProjectSettings/ProjectVersion.txt. "
+    "After Unity finishes importing assets, choose Recovery > Build Recovered Scene. "
+    "The generated scene is saved to Assets/Recovered/Scenes/Reconstructed.unity.\n\n"
+    "This is a best-effort reconstruction: missing type metadata, meshes, materials, colliders, "
+    "and original gameplay scripts may require manual repair.\n", encoding="utf-8")
 print("RINGKASAN:", json.dumps(report["totals"], ensure_ascii=False), flush=True)
 if totals["objects_seen"] == 0 or totals["files_exported"] == 0:
     raise SystemExit("Validasi gagal: tidak ada objek/aset yang berhasil diekspor.")
