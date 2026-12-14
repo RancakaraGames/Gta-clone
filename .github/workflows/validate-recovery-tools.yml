@@ -42,3 +42,6 @@ jobs:
           grep -q 'case "MeshCollider"' Assets/Editor/RecoveredSceneBuilder.cs
           grep -q 'case "CharacterController"' Assets/Editor/RecoveredSceneBuilder.cs
           grep -q 'case "AudioSource"' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'case "CanvasGroup"' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'case "Canvas"' Assets/Editor/RecoveredSceneBuilder.cs
+          grep -q 'is_rect_transform' Assets/Editor/RecoveredSceneBuilder.cs
