@@ -1,0 +1,52 @@
+name: Reconstruct editable Unity scene
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful extraction run ID"
+        required: true
+        default: "49229772535"
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Download previous export (does not fetch APK)
+        uses: actions/download-artifact@v4
+        with:
+          name: Unity-Project-Export
+          path: incoming
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Unpack export
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="$(find incoming -type f -name '*.zip' -print -quit)"
+          test -n "$ZIP"
+          mkdir work
+          unzip -q "$ZIP" -d work
+          PROJECT="$(find work -type d -path '*/Assets/Recovered/Metadata/Objects' -print -quit | sed 's#/Assets/Recovered/Metadata/Objects##')"
+          test -n "$PROJECT"
+          echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
+      - name: Build scene manifest
+        run: python tools/build_scene_manifest.py "$PROJECT"
+      - name: Package editable project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PROJECT/Assets/Editor"
+          cp tools/RecoveredSceneBuilder.cs "$PROJECT/Assets/Editor/RecoveredSceneBuilder.cs"
+          cd "$(dirname "$PROJECT")"
+          zip -qr "$GITHUB_WORKSPACE/Unity-Reconstructed-Project.zip" "$(basename "$PROJECT")"
+          ls -lh "$GITHUB_WORKSPACE/Unity-Reconstructed-Project.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Unity-Reconstructed-Project
+          path: Unity-Reconstructed-Project.zip
+          retention-days: 7
