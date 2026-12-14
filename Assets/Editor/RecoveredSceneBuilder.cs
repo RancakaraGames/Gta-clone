@@ -13,6 +13,12 @@ using UnityEngine;
     public string mesh; public string renderer;
     public string[] components;
     public RecoveredComponentRecord[] component_records;
+    public RecoveredMaterialRecord[] material_records;
+}
+[Serializable] public class RecoveredMaterialRecord {
+    public string source; public long path_id; public string name;
+    public float[] color; public float metallic = 0f; public float smoothness = 0.5f;
+    public string main_texture;
 }
 [Serializable] public class RecoveredComponentRecord {
     public string source; public long path_id; public string type; public string name;
@@ -34,7 +40,7 @@ public static class RecoveredSceneBuilder {
         var map = new Dictionary<string,GameObject>();
         int appliedComponents = 0;
         foreach (var r in manifest.objects) {
-            string key = r.source + "#" + r.transform_id;
+            string key = ObjectKey(r);
             if (map.ContainsKey(key)) continue;
             var go = new GameObject(string.IsNullOrEmpty(r.name) ? "RecoveredObject" : r.name);
             go.layer = Mathf.Clamp(r.layer,0,31);
@@ -66,6 +72,7 @@ public static class RecoveredSceneBuilder {
                 }
             }
             if (r.component_records != null) appliedComponents += ApplyBuiltInComponents(go, r.component_records);
+            if (r.material_records != null) ApplyRecoveredMaterials(go, r.material_records);
         }
         Selection.activeGameObject = root;
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
@@ -76,6 +83,39 @@ public static class RecoveredSceneBuilder {
             componentRecords + " component records; applied " + appliedComponents +
             " supported built-in components. Materials, scripts, animations, audio clips, " +
             "terrain details, and scene settings still require reconstruction.");
+    }
+
+
+    static string ObjectKey(RecoveredObject r) {
+        return r.source + "#" + (r.transform_id != 0 ? r.transform_id.ToString() : "GO" + r.path_id.ToString());
+    }
+
+    static void ApplyRecoveredMaterials(GameObject go, RecoveredMaterialRecord[] records) {
+        var renderer = go.GetComponent<Renderer>();
+        if (!renderer || records == null || records.Length == 0) return;
+        var mats = new List<Material>();
+        foreach (var record in records) {
+            if (record == null) continue;
+            Shader shader = Shader.Find("Standard");
+            if (shader == null) shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) continue;
+            var material = new Material(shader);
+            material.name = string.IsNullOrEmpty(record.name) ? "Recovered_Material" : record.name;
+            if (record.color != null && record.color.Length >= 4)
+                material.color = new Color(record.color[0], record.color[1], record.color[2], record.color[3]);
+            if (material.HasProperty("_Metallic")) material.SetFloat("_Metallic", Mathf.Clamp01(record.metallic));
+            if (material.HasProperty("_Glossiness")) material.SetFloat("_Glossiness", Mathf.Clamp01(record.smoothness));
+            if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", Mathf.Clamp01(record.smoothness));
+            if (!string.IsNullOrEmpty(record.main_texture)) {
+                var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(record.main_texture);
+                if (texture) {
+                    if (material.HasProperty("_MainTex")) material.SetTexture("_MainTex", texture);
+                    if (material.HasProperty("_BaseMap")) material.SetTexture("_BaseMap", texture);
+                }
+            }
+            mats.Add(material);
+        }
+        if (mats.Count > 0) renderer.sharedMaterials = mats.ToArray();
     }
 
     static int ApplyBuiltInComponents(GameObject go, RecoveredComponentRecord[] records) {
