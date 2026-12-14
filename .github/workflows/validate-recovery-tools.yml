@@ -7,6 +7,7 @@ on:
       - 'tools/recover_unity_assets.py'
       - 'tools/build_scene_manifest.py'
       - 'tools/test_scene_manifest.py'
+      - 'tools/summarize_recovery.py'
       - 'Assets/Editor/RecoveredSceneBuilder.cs'
       - '.github/workflows/validate-recovery-tools.yml'
   workflow_dispatch:
@@ -27,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile Python recovery scripts
-        run: python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/test_scene_manifest.py
+        run: python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/test_scene_manifest.py tools/summarize_recovery.py
       - name: Run synthetic scene reconstruction regression test
         run: python tools/test_scene_manifest.py
       - name: Check Unity builder reconstruction features
