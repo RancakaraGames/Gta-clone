@@ -1,0 +1,62 @@
+name: Scan APK advertising SDKs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scan-apk-ads.yml'
+      - 'tools/analyze_apk_ads.py'
+
+permissions:
+  contents: read
+
+jobs:
+  scan-ads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository and download APK from Git LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Verify APK and extract only ad-relevant files
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$(find . -maxdepth 1 -type f -iname '*.apk' -print -quit)"
+          test -n "$APK"
+          if head -c 120 "$APK" | grep -q 'git-lfs.github.com/spec'; then
+            echo "APK masih berupa pointer Git LFS."
+            exit 1
+          fi
+          python - "$APK" <<'PY'
+          import sys, zipfile
+          from pathlib import Path
+          apk = Path(sys.argv[1])
+          out = Path("ad_scan_input")
+          count = 0
+          with zipfile.ZipFile(apk) as z:
+              for info in z.infolist():
+                  name = info.filename
+                  base = Path(name).name
+                  suffix = Path(name).suffix.lower()
+                  if base == "AndroidManifest.xml" or suffix in {".dex", ".so", ".xml"}:
+                      target = out / name
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(z.read(info))
+                      count += 1
+          print(f"File relevan diekstrak: {count}")
+          PY
+
+      - name: Scan advertising SDK fingerprints
+        run: python tools/analyze_apk_ads.py ad_scan_input ad_analysis_report.json
+
+      - name: Upload ad analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: APK-Ad-Analysis
+          path: ad_analysis_report.json
+          if-no-files-found: error
+          retention-days: 14
