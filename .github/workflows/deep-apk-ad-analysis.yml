@@ -13,9 +13,18 @@ jobs:
         with:
           lfs: true
       - name: Install APK analysis tools
+        shell: bash
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y apktool jadx
+          sudo apt-get install -y apktool curl jq unzip
+          JADX_URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .browser_download_url' | head -n 1)"
+          test -n "$JADX_URL"
+          curl -fL "$JADX_URL" -o /tmp/jadx.zip
+          sudo mkdir -p /opt/jadx
+          sudo unzip -q /tmp/jadx.zip -d /opt/jadx
+          sudo chmod +x /opt/jadx/bin/jadx
+          echo "/opt/jadx/bin" >> "$GITHUB_PATH"
       - name: Verify and decompile APK
         shell: bash
         run: |
@@ -34,12 +43,7 @@ jobs:
           import json,re
           from pathlib import Path
           roots=[Path("jadx_out"),Path("apktool_out"),Path("deep_ad_input")]
-          terms=[
-            "MobileAds.initialize","InterstitialAd.load","RewardedAd.load","AdView",
-            "UnityAds.initialize","UnityAds.load","UnityAds.show","UnityAds.init",
-            "IronSource.init","LevelPlay.init","MaxSdk.initialize","AppLovinSdk",
-            "AudienceNetworkAds.initialize","TTAdSdk.init","Vungle.init","Chartboost.start"
-          ]
+          terms=["MobileAds.initialize","InterstitialAd.load","RewardedAd.load","AdView","UnityAds.initialize","UnityAds.load","UnityAds.show","UnityAds.init","IronSource.init","LevelPlay.init","MaxSdk.initialize","AppLovinSdk","AudienceNetworkAds.initialize","TTAdSdk.init","Vungle.init","Chartboost.start"]
           id_patterns={
             "AdMob App ID":re.compile(r"ca-app-pub-[0-9]{10,20}~[0-9]{4,20}"),
             "AdMob Ad Unit ID":re.compile(r"ca-app-pub-[0-9]{10,20}/[0-9]{4,20}"),
@@ -50,7 +54,7 @@ jobs:
           for root in roots:
             if not root.exists(): continue
             for p in root.rglob("*"):
-              if not p.is_file() or p.stat().st_size>20_000_000: continue
+              if not p.is_file() or p.stat().st_size>20000000: continue
               if p.name=="AndroidManifest.xml":
                 try: manifest=p.read_text(errors="ignore")
                 except: pass
