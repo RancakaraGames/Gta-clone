@@ -24,7 +24,7 @@ jobs:
           lfs: true
 
       - name: Validate recovery scripts before downloading APK
-        run: python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py
+        run: python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/analyze_apk_ads.py
 
       - name: Verify APK and extract Unity files
         shell: bash
@@ -49,6 +49,12 @@ jobs:
       - name: Recover assets with UnityPy
         run: |
           python tools/recover_unity_assets.py input output/ExportedProject
+
+      - name: Scan APK for advertising SDK fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/analyze_apk_ads.py input output/ExportedProject/Assets/Recovered/Metadata/ad_analysis_report.json
 
       - name: Build scene reconstruction manifest
         run: |
