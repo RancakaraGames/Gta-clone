@@ -185,7 +185,7 @@ for obj in objects:
                 data = parsed(obj)
                 if data is not None:
                     dump_json(DIRS["Metadata"] / f"{stem}.json",
-                              {"source": str(source.relative_to(SRC)), "path_id": int(obj.path_id),
+                              {"source": source_name, "path_id": int(obj.path_id),
                                "type": kind, "name": name, "data": data})
                     totals["metadata_exported"] += 1
             elif kind in raw_types:
@@ -198,7 +198,6 @@ for obj in objects:
             if len(errors) < 300:
                 errors.append({"file": source_name, "path_id": int(obj.path_id),
                                "type": kind, "name": name, "error": str(exc)})
-    print(f"  objek: {len(objects)}", flush=True)
 
 report = {"totals": dict(totals), "unity_versions": dict(unity_versions),
           "type_counts": dict(type_counts), "source_files": file_rows, "errors": errors[:300]}
