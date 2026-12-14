@@ -50,7 +50,7 @@ public static class RecoveredSceneBuilder {
             map[key] = go;
         }
         foreach (var r in manifest.objects) {
-            string key = r.source + "#" + r.transform_id;
+            string key = ObjectKey(r);
             if (!map.ContainsKey(key)) continue;
             var go = map[key];
             string parentKey = r.source + "#" + r.parent_transform_id;
