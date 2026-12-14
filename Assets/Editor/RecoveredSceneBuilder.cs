@@ -11,6 +11,11 @@ using UnityEngine;
     public long transform_id; public long parent_transform_id;
     public float[] position; public float[] rotation; public float[] scale;
     public string mesh; public string renderer;
+    public string[] components;
+    public RecoveredComponentRecord[] component_records;
+}
+[Serializable] public class RecoveredComponentRecord {
+    public string source; public long path_id; public string type;
 }
 public static class RecoveredSceneBuilder {
     [MenuItem("Recovered APK/Build Scene From Manifest")]
@@ -52,7 +57,12 @@ public static class RecoveredSceneBuilder {
         }
         Selection.activeGameObject = root;
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-        Debug.Log("Created " + manifest.objects.Length + " recovered GameObjects. Materials, scripts, animations, and scene settings still require manual review.");
+        int componentRecords = 0;
+        foreach (var r in manifest.objects)
+            if (r.component_records != null) componentRecords += r.component_records.Length;
+        Debug.Log("Created " + manifest.objects.Length + " recovered GameObjects; preserved " +
+            componentRecords + " serialized component records in the manifest. " +
+            "Component property application, materials, scripts, animations, and scene settings still require reconstruction.");
     }
     static Vector3 V3(float[] a, Vector3 d) { return a != null && a.Length >= 3 ? new Vector3(a[0],a[1],a[2]) : d; }
     static Quaternion Q(float[] a) { return a != null && a.Length >= 4 ? new Quaternion(a[0],a[1],a[2],a[3]) : Quaternion.identity; }
