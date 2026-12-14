@@ -86,7 +86,7 @@ jobs:
           fi
 
           echo "Memuat file game hasil ekstraksi APK..."
-          LOAD_CODE="$(curl -sS -o /tmp/assetripper-load-response.txt -w '%{http_code}' -X POST -F "Path=$GITHUB_WORKSPACE/input" "http://127.0.0.1:$PORT/LoadFolder")"
+          LOAD_CODE="$(curl -sS -o /tmp/assetripper-load-response.txt -w '%{http_code}' -X POST --data-urlencode "Path=$GITHUB_WORKSPACE/input" "http://127.0.0.1:$PORT/LoadFolder")"
           if [ "$LOAD_CODE" != "302" ]; then
             echo "Gagal memuat file game. HTTP $LOAD_CODE"
             cat /tmp/assetripper-load-response.txt
@@ -95,7 +95,7 @@ jobs:
           fi
 
           echo "Mengekspor proyek Unity..."
-          EXPORT_CODE="$(curl -sS -o /tmp/assetripper-export-response.txt -w '%{http_code}' -X POST -F "Path=$GITHUB_WORKSPACE/output" "http://127.0.0.1:$PORT/Export/UnityProject")"
+          EXPORT_CODE="$(curl -sS -o /tmp/assetripper-export-response.txt -w '%{http_code}' -X POST --data-urlencode "Path=$GITHUB_WORKSPACE/output" "http://127.0.0.1:$PORT/Export/UnityProject")"
           if [ "$EXPORT_CODE" != "302" ]; then
             echo "Ekspor gagal. HTTP $EXPORT_CODE"
             cat /tmp/assetripper-export-response.txt
