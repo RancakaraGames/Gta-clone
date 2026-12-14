@@ -3,8 +3,9 @@ import json, re, sys, zipfile
 from pathlib import Path
 from collections import Counter, defaultdict
 
-ROOT = Path(sys.argv[1])
-OUT = Path(sys.argv[2])
+APK_ROOT = Path(sys.argv[1])
+ANALYSIS_ROOT = Path(sys.argv[2])
+OUT = Path(sys.argv[3])
 VENDORS = {
     "Google Mobile Ads": ("com/google/android/gms/ads/", "com/google/ads/"),
     "Unity Ads": ("com/unity3d/ads/", "com/unity3d/services/"),
@@ -30,14 +31,10 @@ CALL_PATTERNS = {
     "Unity load": r"\bUnityAds\s*\.\s*load\b",
     "Unity show": r"\bUnityAds\s*\.\s*show\b",
 }
+
 def scan(apk):
-    name = apk.name
-    sdk_files = Counter()
-    sdk_examples = defaultdict(list)
-    calls = []
-    ids = []
-    native = []
-    archive_entries = []
+    sdk_files, sdk_examples = Counter(), defaultdict(list)
+    calls, ids, native, archive_entries = [], [], [], []
     with zipfile.ZipFile(apk) as z:
         names = z.namelist()
         archive_entries = [n for n in names if n.endswith((".dex", ".so")) or "global-metadata" in n or n.endswith("AndroidManifest.xml")]
@@ -52,7 +49,7 @@ def scan(apk):
                         ids.append({"type": label, "value": m.group(0).decode("ascii", "replace"), "file": n})
                 if any(x in n.lower() for x in ("il2cpp", "metadata")):
                     native.append({"file": n, "size": z.getinfo(n).file_size})
-    jadx = ROOT / (apk.stem.replace(" ", "_") + "_jadx") / "sources"
+    jadx = ANALYSIS_ROOT / (apk.stem.replace(" ", "_") + "_jadx") / "sources"
     if jadx.exists():
         for p in jadx.rglob("*.java"):
             rel = p.as_posix()
@@ -70,15 +67,16 @@ def scan(apk):
                     calls.append({
                         "api": label,
                         "file": rel,
-                        "line": src.count("\\n", 0, m.start()) + 1,
+                        "line": src.count("\n", 0, m.start()) + 1,
                         "package_is_vendor_sdk": any(v in rel for ps in VENDORS.values() for v in ps),
-                        "context": src[max(0, m.start()-100):m.end()+160].replace("\\n", " ")[:360],
+                        "context": src[max(0, m.start()-100):m.end()+160].replace("\n", " ")[:360],
                     })
             for label, pat in ID_PATTERNS.items():
-                for m in re.finditer(pat.decode("ascii"), src.encode("utf-8", "ignore")):
-                    ids.append({"type": label, "value": m.group(0).decode("ascii", "replace"), "file": rel})
+                text_pat = pat.decode("ascii")
+                for m in re.finditer(text_pat, src):
+                    ids.append({"type": label, "value": m.group(0), "file": rel})
     return {
-        "apk": name,
+        "apk": apk.name,
         "size_bytes": apk.stat().st_size,
         "archive_entry_count": len(archive_entries),
         "native_il2cpp_files": native,
@@ -95,7 +93,7 @@ def scan(apk):
     }
 
 def main():
-    apks = sorted(ROOT.glob("*.apk"))
+    apks = sorted(APK_ROOT.glob("*.apk"))
     reports = [scan(p) for p in apks]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"reports": reports}, indent=2), encoding="utf-8")
