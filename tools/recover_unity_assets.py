@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Recover importable Unity assets and structured object data from APK files."""
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -136,7 +137,7 @@ totals["objects_seen"] = len(objects)
 
 for obj in objects:
     source_name = source_by_object[id(obj)]
-    source_tag = safe(Path(source_name).name)
+    source_tag = safe(Path(source_name).name) + "_" + hashlib.sha1(source_name.encode("utf-8")).hexdigest()[:8]
     kind = getattr(obj.type, "name", str(obj.type))
     type_counts[kind] += 1
     key = (source_name, int(obj.path_id))
