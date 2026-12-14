@@ -138,7 +138,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert summary["il2cpp_recovery"]["status"] == "success"
     assert summary["il2cpp_recovery"]["dummy_dll_count"] == 2
     assert summary["scene_manifest"]["mesh_link_count"] == 1
-    assert summary["reference_diagnostics"]["component_count"] == 6
+    assert summary["reference_diagnostics"]["component_count"] == 8
     assert summary["asset_inventory"]["Meshes"]["files"] == 1
 
 print("PASS: scene graph, components, mesh/material/texture links, and compact diagnostics.")
