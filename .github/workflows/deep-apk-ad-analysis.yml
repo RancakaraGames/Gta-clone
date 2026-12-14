@@ -1,21 +1,18 @@
-name: Deep APK ad call-flow analysis
+name: Deep APK ad inventory
 on:
   workflow_dispatch:
   push:
     paths:
       - ".github/workflows/deep-apk-ad-analysis.yml"
 jobs:
-  decompile-and-inspect:
+  inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository and download APK from Git LFS
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           lfs: true
-      - name: Install APK analysis tools
-        shell: bash
+      - name: Install tools
         run: |
-          set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y apktool curl jq unzip
           JADX_URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | jq -r '.assets[] | select(.name | test("^jadx-[0-9.]+\\.zip$")) | .browser_download_url' | head -n 1)"
@@ -25,56 +22,89 @@ jobs:
           sudo unzip -q /tmp/jadx.zip -d /opt/jadx
           sudo chmod +x /opt/jadx/bin/jadx
           echo "/opt/jadx/bin" >> "$GITHUB_PATH"
-      - name: Verify and decompile APK
-        shell: bash
+      - name: Decompile APK and decode manifest
         run: |
           set -euo pipefail
           APK="$(find . -maxdepth 2 -type f -iname '*.apk' | head -n 1)"
           test -n "$APK"
-          mkdir -p deep_ad_input jadx_out apktool_out
-          unzip -q "$APK" -d deep_ad_input
+          mkdir -p jadx_out apktool_out
           jadx --show-bad-code -d jadx_out "$APK" || true
-          apktool d -f -s -o apktool_out "$APK" || true
-      - name: Extract ad initialization, load and show call references
+          apktool d -f -o apktool_out "$APK" || true
+      - name: Inventory ad SDKs, calls and identifiers
         shell: bash
         run: |
-          set -euo pipefail
           python3 - <<'PY'
-          import json,re
+          import json,re,collections
           from pathlib import Path
-          roots=[Path("jadx_out"),Path("apktool_out"),Path("deep_ad_input")]
-          terms=["MobileAds.initialize","InterstitialAd.load","RewardedAd.load","AdView","UnityAds.initialize","UnityAds.load","UnityAds.show","UnityAds.init","IronSource.init","LevelPlay.init","MaxSdk.initialize","AppLovinSdk","AudienceNetworkAds.initialize","TTAdSdk.init","Vungle.init","Chartboost.start"]
-          id_patterns={
-            "AdMob App ID":re.compile(r"ca-app-pub-[0-9]{10,20}~[0-9]{4,20}"),
-            "AdMob Ad Unit ID":re.compile(r"ca-app-pub-[0-9]{10,20}/[0-9]{4,20}"),
-            "Unity Game ID candidate":re.compile(r"(?i)(?:gameId|game_id|unity_game_id)[^A-Za-z0-9]{0,16}([0-9]{5,12})"),
-            "ironSource App Key candidate":re.compile(r"(?i)(?:appKey|app_key|ironSourceAppKey)[^A-Za-z0-9]{0,16}([A-Fa-f0-9-]{16,40})")
+          root=Path("jadx_out/sources")
+          vendors={
+           "Google Mobile Ads / AdMob":["com/google/android/gms/ads/","com/google/ads/"],
+           "Unity Ads":["com/unity3d/ads/","com/unity3d/services/"],
+           "AppLovin MAX":["com/applovin/"],
+           "ironSource / LevelPlay":["com/ironsource/","com/unity3d/mediation/"],
+           "Meta Audience Network":["com/facebook/ads/"],
+           "Pangle / TikTok Ads":["com/bytedance/sdk/openadsdk/","com/pangle/"],
+           "Vungle":["com/vungle/"],
+           "Chartboost":["com/chartboost/"],
+           "Mintegral":["com/mbridge/msdk/"],
+           "InMobi":["com/inmobi/"],
+           "Liftoff Monetize":["com/liftoff/","com/vungle/"],
+           "DT Exchange":["com/fyber/"],
+           "Amazon Publisher Services":["com/amazon/device/ads/"],
+           "Yandex Ads":["com/yandex/mobile/ads/"]
           }
-          calls=[]; ids=[]; manifest=""
-          for root in roots:
-            if not root.exists(): continue
-            for p in root.rglob("*"):
-              if not p.is_file() or p.stat().st_size>20000000: continue
-              if p.name=="AndroidManifest.xml":
-                try: manifest=p.read_text(errors="ignore")
-                except: pass
-              if p.suffix.lower() not in {".java",".kt",".xml",".json",".txt",".properties",".smali"}: continue
-              try: data=p.read_text(errors="ignore")
-              except: continue
-              for term in terms:
-                for m in re.finditer(re.escape(term),data,re.I):
-                  line=data.count("\\n",0,m.start())+1
-                  excerpt=data[max(0,m.start()-180):min(len(data),m.end()+220)].replace("\\n"," ")
-                  calls.append({"term":term,"file":str(p),"line":line,"context":excerpt[:500]})
-              for label,rx in id_patterns.items():
-                for m in rx.finditer(data):
-                  ids.append({"type":label,"value":m.group(0),"file":str(p)})
-          report={"scope":"JADX decompilation and APKTool manifest/resource inspection","call_reference_count":len(calls),"call_references":calls[:500],"candidate_identifiers":ids[:300],"manifest_excerpt":manifest[:12000],"limitations":["A reference in decompiled code does not alone prove the code path executes at runtime.","Obfuscation, reflection, native IL2CPP code, remote configuration, or encrypted strings may hide call flows.","Ad serving provider should be confirmed by runtime logs or observed network behavior."]}
+          counts=collections.Counter(); examples=collections.defaultdict(list)
+          files=list(root.rglob("*.java")) if root.exists() else []
+          for p in files:
+           s=str(p)
+           for vendor, prefixes in vendors.items():
+            if any(x in s for x in prefixes):
+             counts[vendor]+=1
+             if len(examples[vendor])<8: examples[vendor].append(s)
+          call_patterns={
+           "AdMob initialize":r"\\bMobileAds\\s*\\.\\s*initialize\\b",
+           "AdMob banner view":r"\\bAdView\\s*\\(",
+           "AdMob interstitial load":r"\\bInterstitialAd\\s*\\.\\s*load\\b",
+           "AdMob rewarded load":r"\\bRewardedAd\\s*\\.\\s*load\\b",
+           "Unity initialize":r"\\bUnityAds\\s*\\.\\s*initialize\\b",
+           "Unity load":r"\\bUnityAds\\s*\\.\\s*load\\b",
+           "Unity show":r"\\bUnityAds\\s*\\.\\s*show\\b",
+           "AppLovin initialize":r"\\bMaxSdk\\s*\\.\\s*initialize\\b",
+           "ironSource initialize":r"\\bIronSource\\s*\\.\\s*init\\b|\\bLevelPlay\\s*\\.\\s*init\\b",
+           "Meta initialize":r"\\bAudienceNetworkAds\\s*\\.\\s*initialize\\b",
+           "Pangle initialize":r"\\bTTAdSdk\\s*\\.\\s*init\\b",
+           "Vungle initialize":r"\\bVungleAds\\s*\\.\\s*init\\b",
+           "Chartboost initialize":r"\\bChartboost\\s*\\.\\s*start\\b"
+          }
+          calls=[]
+          for p in files:
+           try: data=p.read_text(errors="ignore")
+           except: continue
+           for label,pat in call_patterns.items():
+            for m in re.finditer(pat,data):
+             calls.append({"api":label,"file":str(p),"line":data.count("\\n",0,m.start())+1,"context":data[max(0,m.start()-160):m.end()+220].replace("\\n"," ")[:500]})
+          id_patterns={
+           "AdMob App ID":r"ca-app-pub-[0-9]{10,20}~[0-9]{4,20}",
+           "AdMob Ad Unit ID":r"ca-app-pub-[0-9]{10,20}/[0-9]{4,20}",
+           "Unity Game ID candidate":r"(?i)(?:gameId|game_id|unity_game_id)[^A-Za-z0-9]{0,16}([0-9]{5,12})",
+           "ironSource App Key candidate":r"(?i)(?:appKey|app_key|ironSourceAppKey)[^A-Za-z0-9]{0,16}([A-Fa-f0-9-]{16,40})"
+          }
+          ids=[]
+          for p in list(root.rglob("*"))+list(Path("apktool_out").rglob("*")):
+           if not p.is_file() or p.stat().st_size>20000000: continue
+           if p.suffix.lower() not in {".java",".xml",".json",".txt",".properties",".smali"}: continue
+           try: data=p.read_text(errors="ignore")
+           except: continue
+           for label,pat in id_patterns.items():
+            for m in re.finditer(pat,data): ids.append({"type":label,"value":m.group(0),"file":str(p)})
+          manifest=""
+          mp=Path("apktool_out/AndroidManifest.xml")
+          if mp.exists(): manifest=mp.read_text(errors="ignore")
+          report={"sdk_inventory":[{"name":k,"decompiled_java_file_count":counts[k],"examples":examples[k],"status":"package files found" if counts[k] else "not found in JADX source scan"} for k in vendors],"api_call_reference_count":len(calls),"api_call_references":calls[:1000],"candidate_identifiers":ids[:500],"decoded_manifest":manifest[:30000],"limitations":["Embedded SDK presence does not prove that ads were served in the observed session.","A decompiled API call reference does not prove the relevant code path executes.","Native IL2CPP, reflection, remote configuration, encrypted strings, or dynamically downloaded code may hide integration details.","Runtime testing is needed to confirm which network actually serves impressions."]}
           Path("deep_ad_report.json").write_text(json.dumps(report,indent=2))
-          print(json.dumps({"call_reference_count":len(calls),"candidate_identifiers":ids[:100],"manifest_found":bool(manifest)},indent=2))
+          print(json.dumps({"sdk_inventory":[{"name":k,"files":counts[k]} for k in vendors],"api_call_reference_count":len(calls),"identifiers_found":len(ids),"manifest_decoded":bool(manifest)},indent=2))
           PY
-      - name: Upload deep ad analysis
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: APK-Deep-Ad-Analysis
           path: deep_ad_report.json
