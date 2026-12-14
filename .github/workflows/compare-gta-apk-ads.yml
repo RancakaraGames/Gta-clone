@@ -62,7 +62,7 @@ jobs:
           done
 
       - name: Compare SDKs and candidate ad identifiers
-        run: python tools/compare_gta_apk_ads.py analysis analysis/compare_report.json
+        run: python tools/compare_gta_apk_ads.py apk_inputs analysis analysis/compare_report.json
 
       - name: Upload comparison report
         uses: actions/upload-artifact@v4
