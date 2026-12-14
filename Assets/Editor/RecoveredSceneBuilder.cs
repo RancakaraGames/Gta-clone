@@ -9,6 +9,9 @@ using UnityEngine;
 [Serializable] public class RecoveredObject {
     public string source; public long path_id; public string name; public bool active; public int layer;
     public long transform_id; public long parent_transform_id;
+    public bool is_rect_transform;
+    public float[] anchor_min; public float[] anchor_max; public float[] anchored_position;
+    public float[] size_delta; public float[] pivot; public float[] offset_min; public float[] offset_max;
     public float[] position; public float[] rotation; public float[] scale;
     public string mesh; public string renderer;
     public string[] components;
@@ -48,7 +51,9 @@ public static class RecoveredSceneBuilder {
         foreach (var r in manifest.objects) {
             string key = ObjectKey(r);
             if (map.ContainsKey(key)) continue;
-            var go = new GameObject(string.IsNullOrEmpty(r.name) ? "RecoveredObject" : r.name);
+            var go = r.is_rect_transform
+                ? new GameObject(string.IsNullOrEmpty(r.name) ? "RecoveredObject" : r.name, typeof(RectTransform))
+                : new GameObject(string.IsNullOrEmpty(r.name) ? "RecoveredObject" : r.name);
             go.layer = Mathf.Clamp(r.layer,0,31);
             go.transform.localPosition = V3(r.position,Vector3.zero);
             go.transform.localRotation = Q(r.rotation);
@@ -62,6 +67,18 @@ public static class RecoveredSceneBuilder {
             string parentKey = r.source + "#" + r.parent_transform_id;
             if (r.parent_transform_id != 0 && map.ContainsKey(parentKey)) go.transform.SetParent(map[parentKey].transform,false);
             else go.transform.SetParent(root.transform,false);
+            if (r.is_rect_transform) {
+                var rect = go.GetComponent<RectTransform>();
+                if (rect) {
+                    rect.anchorMin = V2(r.anchor_min, new Vector2(0f, 0f));
+                    rect.anchorMax = V2(r.anchor_max, new Vector2(1f, 1f));
+                    rect.anchoredPosition = V2(r.anchored_position, Vector2.zero);
+                    rect.sizeDelta = V2(r.size_delta, Vector2.zero);
+                    rect.pivot = V2(r.pivot, new Vector2(0.5f, 0.5f));
+                    rect.offsetMin = V2(r.offset_min, Vector2.zero);
+                    rect.offsetMax = V2(r.offset_max, Vector2.zero);
+                }
+            }
             go.SetActive(r.active);
             if (!string.IsNullOrEmpty(r.mesh)) {
                 var assets = AssetDatabase.LoadAllAssetsAtPath(r.mesh);
@@ -190,6 +207,27 @@ public static class RecoveredSceneBuilder {
                     x.nearClipPlane = Mathf.Max(0.001f, c.near_clip);
                     x.farClipPlane = Mathf.Max(x.nearClipPlane + 0.01f, c.far_clip); applied++; break;
                 }
+                case "Canvas": {
+                    var x = go.GetComponent<Canvas>() ?? go.AddComponent<Canvas>();
+                    x.enabled = c.enabled; x.renderMode = (RenderMode)Mathf.Clamp(c.render_mode, 0, 2);
+                    x.planeDistance = Mathf.Max(0.01f, c.plane_distance);
+                    x.pixelPerfect = c.pixel_perfect; x.sortingOrder = c.sorting_order;
+                    x.targetDisplay = Mathf.Max(0, c.target_display); applied++; break;
+                }
+                case "CanvasGroup": {
+                    var x = go.GetComponent<CanvasGroup>() ?? go.AddComponent<CanvasGroup>();
+                    x.alpha = Mathf.Clamp01(c.alpha); x.interactable = c.interactable;
+                    x.blocksRaycasts = c.blocks_raycasts; x.ignoreParentGroups = c.ignore_parent_groups;
+                    applied++; break;
+                }
+                case "Animator": {
+                    var x = go.GetComponent<Animator>() ?? go.AddComponent<Animator>();
+                    x.applyRootMotion = c.apply_root_motion; x.enabled = c.enabled; applied++; break;
+                }
+                case "AudioListener": {
+                    var x = go.GetComponent<AudioListener>() ?? go.AddComponent<AudioListener>();
+                    x.enabled = c.enabled; applied++; break;
+                }
                 case "AudioSource": {
                     var x = go.GetComponent<AudioSource>() ?? go.AddComponent<AudioSource>();
                     x.enabled = c.enabled; x.volume = Mathf.Clamp01(c.volume);
@@ -207,6 +245,7 @@ public static class RecoveredSceneBuilder {
         return applied;
     }
 
+    static Vector2 V2(float[] a, Vector2 d) { return a != null && a.Length >= 2 ? new Vector2(a[0],a[1]) : d; }
     static Vector3 V3(float[] a, Vector3 d) { return a != null && a.Length >= 3 ? new Vector3(a[0],a[1],a[2]) : d; }
     static Quaternion Q(float[] a) { return a != null && a.Length >= 4 ? new Quaternion(a[0],a[1],a[2],a[3]) : Quaternion.identity; }
 }
