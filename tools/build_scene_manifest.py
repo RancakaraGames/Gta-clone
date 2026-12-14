@@ -131,6 +131,11 @@ for transform in transforms:
         "mesh": mesh,
         "renderer": renderer,
         "components": sorted(set(component_types)),
+        "component_records": [
+            {"source": component["source"], "path_id": component["path_id"],
+             "type": component["type"], "data": component["data"]}
+            for component in components
+        ],
     })
     represented.add(key)
 
@@ -147,7 +152,12 @@ for key, go in gameobjects.items():
         "transform_id": 0, "parent_transform_id": 0,
         "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0],
         "scale": [1.0, 1.0, 1.0], "mesh": None, "renderer": None,
-        "components": [],
+        "components": sorted(set(c["type"] for c in components_by_go.get(key, []))),
+        "component_records": [
+            {"source": c["source"], "path_id": c["path_id"],
+             "type": c["type"], "data": c["data"]}
+            for c in components_by_go.get(key, [])
+        ],
     })
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
