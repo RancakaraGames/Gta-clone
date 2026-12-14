@@ -84,6 +84,66 @@ def component_summary(record):
         "far_clip": number("far clip plane", number("m_FarClipPlane", 1000.0)),
     }
 
+def material_summary(record, texture_files):
+    data = record.get("data", {})
+    color = [1.0, 1.0, 1.0, 1.0]
+    metallic = 0.0
+    smoothness = 0.5
+    main_texture = None
+    refs = pptrs(data)
+
+    def walk(value):
+        nonlocal color, metallic, smoothness, main_texture
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key == "m_Colors" and isinstance(child, list):
+                    for pair in child:
+                        if not isinstance(pair, dict):
+                            continue
+                        first = pair.get("first", {})
+                        name = first.get("name", "") if isinstance(first, dict) else str(first)
+                        rgba = pair.get("second", {})
+                        if name in ("_Color", "_BaseColor") and isinstance(rgba, dict):
+                            color = [float(rgba.get(k, d)) for k, d in zip(("r", "g", "b", "a"), (1, 1, 1, 1))]
+                elif key == "m_Floats" and isinstance(child, list):
+                    for pair in child:
+                        if not isinstance(pair, dict):
+                            continue
+                        first = pair.get("first", {})
+                        name = first.get("name", "") if isinstance(first, dict) else str(first)
+                        try:
+                            value = float(pair.get("second", 0.0))
+                        except (TypeError, ValueError):
+                            continue
+                        if name in ("_Metallic", "_MetallicGlossMap"):
+                            metallic = max(0.0, min(1.0, value))
+                        elif name in ("_Glossiness", "_Smoothness"):
+                            smoothness = max(0.0, min(1.0, value))
+                elif key == "m_TexEnvs" and isinstance(child, list):
+                    for pair in child:
+                        if not isinstance(pair, dict):
+                            continue
+                        first = pair.get("first", {})
+                        name = first.get("name", "") if isinstance(first, dict) else str(first)
+                        if name not in ("_MainTex", "_BaseMap"):
+                            continue
+                        second = pair.get("second", {})
+                        tex = second.get("m_Texture", {}) if isinstance(second, dict) else {}
+                        tex_ref = next((x for x in pptrs(tex) if x["path_id"]), None)
+                        if tex_ref and tex_ref["file_id"] == 0:
+                            main_texture = texture_files.get((record["source"], tex_ref["path_id"]))
+                if isinstance(child, (dict, list)):
+                    walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+
+    walk(data)
+    return {"source": record["source"], "path_id": record["path_id"],
+            "name": record["name"], "color": color, "metallic": metallic,
+            "smoothness": smoothness, "main_texture": main_texture,
+            "references": refs}
+
 def quat(value):
     if not isinstance(value, dict):
         return [0.0, 0.0, 0.0, 1.0]
@@ -121,6 +181,16 @@ for source in sources:
     tagged = legacy + "_" + hashlib.sha1(source.encode("utf-8")).hexdigest()[:8]
     source_prefixes[tagged] = source
     source_prefixes.setdefault(legacy, source)
+texture_files = {}
+for path in (ROOT / "Textures").rglob("*.png"):
+    match = re.search(r"__(-?\\d+)\\.png$", path.name)
+    if not match:
+        continue
+    prefix = path.name.split("__", 1)[0]
+    source = source_prefixes.get(prefix)
+    if source:
+        texture_files[(source, int(match.group(1)))] = "Assets/Recovered/Textures/" + path.relative_to(ROOT / "Textures").as_posix()
+
 mesh_files = {}
 for path in (ROOT / "Meshes").rglob("*.obj"):
     match = re.search(r"__(-?\d+)\.obj$", path.name)
@@ -204,7 +274,8 @@ for transform in transforms:
                         material_records.append({
                             "source": material["source"], "path_id": material["path_id"],
                             "name": material["name"], "data": material["data"],
-                            "references": pptrs(material["data"])
+                            "references": pptrs(material["data"]),
+                            **material_summary(material, texture_files)
                         })
                         relation_counts["material_metadata_resolved"] += 1
                     else:
