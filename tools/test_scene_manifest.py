@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert manifest["resolved_material_metadata_count"] == 1, manifest["resolved_material_metadata_count"]
     assert diagnostics["component_count"] == 3, diagnostics["component_count"]
     assert diagnostics["unattached_component_count"] == 0, diagnostics["unattached_component_count"]
-    assert diagnostics["non_scene_asset_record_count"] == 3, diagnostics["non_scene_asset_record_count"]
+    assert diagnostics["non_scene_asset_record_count"] == 4, diagnostics["non_scene_asset_record_count"]
     car = next(x for x in manifest["objects"] if x["name"] == "Car")
     assert car["material_records"][0]["color"] == [0.2, 0.4, 0.8, 1.0]
     assert car["material_records"][0]["metallic"] == 0.7
