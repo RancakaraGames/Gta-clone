@@ -1,0 +1,77 @@
+name: Deep APK ad call-flow analysis
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/deep-apk-ad-analysis.yml"
+jobs:
+  decompile-and-inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository and download APK from Git LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install APK analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool jadx
+      - name: Verify and decompile APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$(find . -maxdepth 2 -type f -iname '*.apk' | head -n 1)"
+          test -n "$APK"
+          mkdir -p deep_ad_input jadx_out apktool_out
+          unzip -q "$APK" -d deep_ad_input
+          jadx --show-bad-code -d jadx_out "$APK" || true
+          apktool d -f -s -o apktool_out "$APK" || true
+      - name: Extract ad initialization, load and show call references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          roots=[Path("jadx_out"),Path("apktool_out"),Path("deep_ad_input")]
+          terms=[
+            "MobileAds.initialize","InterstitialAd.load","RewardedAd.load","AdView",
+            "UnityAds.initialize","UnityAds.load","UnityAds.show","UnityAds.init",
+            "IronSource.init","LevelPlay.init","MaxSdk.initialize","AppLovinSdk",
+            "AudienceNetworkAds.initialize","TTAdSdk.init","Vungle.init","Chartboost.start"
+          ]
+          id_patterns={
+            "AdMob App ID":re.compile(r"ca-app-pub-[0-9]{10,20}~[0-9]{4,20}"),
+            "AdMob Ad Unit ID":re.compile(r"ca-app-pub-[0-9]{10,20}/[0-9]{4,20}"),
+            "Unity Game ID candidate":re.compile(r"(?i)(?:gameId|game_id|unity_game_id)[^A-Za-z0-9]{0,16}([0-9]{5,12})"),
+            "ironSource App Key candidate":re.compile(r"(?i)(?:appKey|app_key|ironSourceAppKey)[^A-Za-z0-9]{0,16}([A-Fa-f0-9-]{16,40})")
+          }
+          calls=[]; ids=[]; manifest=""
+          for root in roots:
+            if not root.exists(): continue
+            for p in root.rglob("*"):
+              if not p.is_file() or p.stat().st_size>20_000_000: continue
+              if p.name=="AndroidManifest.xml":
+                try: manifest=p.read_text(errors="ignore")
+                except: pass
+              if p.suffix.lower() not in {".java",".kt",".xml",".json",".txt",".properties",".smali"}: continue
+              try: data=p.read_text(errors="ignore")
+              except: continue
+              for term in terms:
+                for m in re.finditer(re.escape(term),data,re.I):
+                  line=data.count("\\n",0,m.start())+1
+                  excerpt=data[max(0,m.start()-180):min(len(data),m.end()+220)].replace("\\n"," ")
+                  calls.append({"term":term,"file":str(p),"line":line,"context":excerpt[:500]})
+              for label,rx in id_patterns.items():
+                for m in rx.finditer(data):
+                  ids.append({"type":label,"value":m.group(0),"file":str(p)})
+          report={"scope":"JADX decompilation and APKTool manifest/resource inspection","call_reference_count":len(calls),"call_references":calls[:500],"candidate_identifiers":ids[:300],"manifest_excerpt":manifest[:12000],"limitations":["A reference in decompiled code does not alone prove the code path executes at runtime.","Obfuscation, reflection, native IL2CPP code, remote configuration, or encrypted strings may hide call flows.","Ad serving provider should be confirmed by runtime logs or observed network behavior."]}
+          Path("deep_ad_report.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps({"call_reference_count":len(calls),"candidate_identifiers":ids[:100],"manifest_found":bool(manifest)},indent=2))
+          PY
+      - name: Upload deep ad analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: APK-Deep-Ad-Analysis
+          path: deep_ad_report.json
+          if-no-files-found: error
