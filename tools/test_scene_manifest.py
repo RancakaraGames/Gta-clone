@@ -65,6 +65,25 @@ with tempfile.TemporaryDirectory() as tmp:
     write_record(meta, source, 301, "Texture2D", "CarPaintTexture", {"m_Name": "CarPaintTexture"})
     write_record(meta, source, 999, "MonoScript", "ScriptOnly", {"m_ClassName": "Example"})
     write_record(meta, source, 10, "GameObject", "NoTransform", {"m_Name": "NoTransform", "m_IsActive": 1, "m_Layer": 0})
+    write_record(meta, source, 20, "GameObject", "HUD", {"m_Name": "HUD", "m_IsActive": 1, "m_Layer": 5})
+    write_record(meta, source, 21, "RectTransform", "HUDRect", {
+        "m_GameObject": pptr(20), "m_Father": pptr(0),
+        "m_LocalPosition": {"x": 0, "y": 0, "z": 0},
+        "m_LocalRotation": {"x": 0, "y": 0, "z": 0, "w": 1},
+        "m_LocalScale": {"x": 1, "y": 1, "z": 1},
+        "m_AnchorMin": {"x": 0.1, "y": 0.2}, "m_AnchorMax": {"x": 0.9, "y": 0.8},
+        "m_AnchoredPosition": {"x": 12, "y": -8},
+        "m_SizeDelta": {"x": 300, "y": 100}, "m_Pivot": {"x": 0.5, "y": 0.5},
+        "m_OffsetMin": {"x": -100, "y": -50}, "m_OffsetMax": {"x": 100, "y": 50}
+    })
+    write_record(meta, source, 22, "Canvas", "HUDCanvas", {
+        "m_GameObject": pptr(20), "m_Enabled": 1, "m_RenderMode": 0,
+        "m_PlaneDistance": 100, "m_PixelPerfect": 1, "m_SortingOrder": 3
+    })
+    write_record(meta, source, 23, "CanvasGroup", "HUDGroup", {
+        "m_GameObject": pptr(20), "m_Enabled": 1, "m_Alpha": 0.8,
+        "m_Interactable": 1, "m_BlocksRaycasts": 1, "m_IgnoreParentGroups": 0
+    })
 
     source_tag = Path(source).name + "_" + hashlib.sha1(source.encode("utf-8")).hexdigest()[:8]
     (meshes / f"{source_tag}__CarMesh__101.obj").write_text("# synthetic mesh\\n", encoding="utf-8")
@@ -74,11 +93,11 @@ with tempfile.TemporaryDirectory() as tmp:
     manifest = json.loads((recovered / "Metadata" / "scene_manifest.json").read_text(encoding="utf-8"))
     diagnostics = json.loads((recovered / "Metadata" / "reference_diagnostics.json").read_text(encoding="utf-8"))
 
-    assert manifest["object_count"] == 2, manifest["object_count"]
+    assert manifest["object_count"] == 3, manifest["object_count"]
     assert manifest["mesh_link_count"] == 1, manifest["mesh_link_count"]
     assert manifest["local_material_reference_count"] == 1, manifest["local_material_reference_count"]
     assert manifest["resolved_material_metadata_count"] == 1, manifest["resolved_material_metadata_count"]
-    assert diagnostics["component_count"] == 6, diagnostics["component_count"]
+    assert diagnostics["component_count"] == 8, diagnostics["component_count"]
     assert diagnostics["unattached_component_count"] == 0, diagnostics["unattached_component_count"]
     assert diagnostics["non_scene_asset_record_count"] == 4, diagnostics["non_scene_asset_record_count"]
     car = next(x for x in manifest["objects"] if x["name"] == "Car")
@@ -86,6 +105,13 @@ with tempfile.TemporaryDirectory() as tmp:
     assert car["material_records"][0]["metallic"] == 0.7
     assert car["material_records"][0]["main_texture"].endswith(source_tag + "__CarPaintTexture__301.png")
     assert len(car["component_records"]) == 6
+    hud = next(x for x in manifest["objects"] if x["name"] == "HUD")
+    assert hud["is_rect_transform"] is True
+    assert hud["anchor_min"] == [0.1, 0.2] and hud["anchor_max"] == [0.9, 0.8]
+    canvas = next(x for x in hud["component_records"] if x["type"] == "Canvas")
+    assert canvas["render_mode"] == 0 and canvas["sorting_order"] == 3
+    canvas_group = next(x for x in hud["component_records"] if x["type"] == "CanvasGroup")
+    assert canvas_group["alpha"] == 0.8 and canvas_group["interactable"] is True
     mesh_collider = next(x for x in car["component_records"] if x["type"] == "MeshCollider")
     assert mesh_collider["convex"] is True and mesh_collider["mesh_asset"].endswith(source_tag + "__CarMesh__101.obj")
     character = next(x for x in car["component_records"] if x["type"] == "CharacterController")
