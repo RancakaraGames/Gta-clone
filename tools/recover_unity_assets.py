@@ -71,29 +71,57 @@ metadata_types = {
 }
 raw_types = {"VideoClip", "ComputeShader", "ComputeProgram", "NavMeshData", "OcclusionCullingData"}
 
-for source in files:
-    print(f"MEMBACA: {source} ({source.stat().st_size} bytes)", flush=True)
-    try:
-        env = UnityPy.load(str(source))
-        objects = list(env.objects)
-        version = ""
-        for obj in objects[:20]:
-            version = getattr(obj.assets_file, "unity_version", "") or ""
-            if version:
-                break
-        if version:
-            unity_versions[version] += 1
-        file_rows.append({"file": str(source.relative_to(SRC)), "bytes": source.stat().st_size,
-                          "objects": len(objects), "unity_version": version})
-        totals["files_read"] += 1
-        totals["objects_seen"] += len(objects)
-    except Exception as exc:
-        errors.append({"file": str(source), "error": str(exc)})
-        print(f"GAGAL MEMBACA {source}: {exc}", flush=True)
-        continue
+# Load the discovered Unity files together so external .resource data can be
+# resolved while parsing Mesh, Texture and other streamed assets.
+print("MEMUAT SEMUA FILE UNITY BERSAMAAN...", flush=True)
+try:
+    env = UnityPy.load(*[str(path) for path in files])
+    objects = list(env.objects)
+except Exception as exc:
+    raise SystemExit(f"Gagal memuat kumpulan file Unity: {exc}")
 
-    source_tag = safe(source.name)
-    for obj in objects:
+def source_for(obj):
+    asset_file = getattr(obj, "assets_file", None)
+    raw = getattr(asset_file, "name", "") or getattr(asset_file, "path", "")
+    raw = str(raw).replace("\\\\", "/").strip()
+    if raw:
+        root_text = str(SRC.resolve()).replace("\\\\", "/").rstrip("/") + "/"
+        if raw.startswith(root_text):
+            return raw[len(root_text):]
+        if raw in {p.relative_to(SRC).as_posix() for p in files}:
+            return raw
+        matches = [p for p in files if p.name == Path(raw).name]
+        if len(matches) == 1:
+            return matches[0].relative_to(SRC).as_posix()
+        return Path(raw).name
+    return "unknown-unity-source"
+
+source_by_object = {id(obj): source_for(obj) for obj in objects}
+counts_by_source = Counter(source_by_object.values())
+versions_by_source = {}
+for obj in objects:
+    source_name = source_by_object[id(obj)]
+    version = getattr(getattr(obj, "assets_file", None), "unity_version", "") or ""
+    if version:
+        versions_by_source[source_name] = version
+        unity_versions[version] += 1
+
+for source in files:
+    relative = source.relative_to(SRC).as_posix()
+    file_rows.append({
+        "file": relative,
+        "bytes": source.stat().st_size,
+        "objects": counts_by_source.get(relative, 0),
+        "unity_version": versions_by_source.get(relative, ""),
+    })
+    print(f"FILE UNITY: {relative} | {counts_by_source.get(relative, 0)} objek", flush=True)
+
+totals["files_read"] = len(files)
+totals["objects_seen"] = len(objects)
+
+for obj in objects:
+        source_name = source_by_object[id(obj)]
+        source_tag = safe(Path(source_name).name)
         kind = getattr(obj.type, "name", str(obj.type))
         type_counts[kind] += 1
         key = (str(source), int(obj.path_id))
@@ -118,9 +146,18 @@ for source in files:
             elif kind == "Mesh":
                 data = obj.read()
                 mesh_text = data.export()
-                if mesh_text:
+                if mesh_text and mesh_text.strip():
                     (DIRS[kind] / f"{stem}.obj").write_text(mesh_text, encoding="utf-8", newline="")
                     totals["files_exported"] += 1
+            elif kind in ("MeshRenderer", "SkinnedMeshRenderer"):
+                # Renderer export can resolve a mesh plus its linked materials/textures.
+                # Keep this as a fallback for streamed meshes that do not export directly.
+                data = obj.read()
+                export_dir = DIRS["Mesh"] / stem
+                export_dir.mkdir(parents=True, exist_ok=True)
+                data.export(str(export_dir))
+                exported_files = [p for p in export_dir.rglob("*") if p.is_file()]
+                totals["files_exported"] += len(exported_files)
             elif kind == "AudioClip":
                 data = obj.read()
                 for sample_name, sample_data in data.samples.items():
@@ -159,7 +196,7 @@ for source in files:
         except Exception as exc:
             totals["object_errors"] += 1
             if len(errors) < 300:
-                errors.append({"file": str(source), "path_id": int(obj.path_id),
+                errors.append({"file": source_name, "path_id": int(obj.path_id),
                                "type": kind, "name": name, "error": str(exc)})
     print(f"  objek: {len(objects)}", flush=True)
 
