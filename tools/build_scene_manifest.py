@@ -54,6 +54,35 @@ def vec(value, default):
             result.append(default[i])
     return result
 
+def component_summary(record):
+    """Flatten common built-in component properties for Editor-side reconstruction."""
+    d = record.get("data", {})
+    def number(key, default=0.0):
+        try: return float(d.get(key, default))
+        except (TypeError, ValueError): return default
+    def boolean(key, default=True):
+        return bool(d.get(key, default))
+    return {
+        "source": record["source"], "path_id": record["path_id"],
+        "type": record["type"], "name": record.get("name", ""),
+        "enabled": boolean("m_Enabled", True),
+        "is_trigger": boolean("m_IsTrigger", False),
+        "center": vec(d.get("m_Center"), [0.0, 0.0, 0.0]),
+        "size": vec(d.get("m_Size"), [1.0, 1.0, 1.0]),
+        "radius": number("m_Radius", 0.5),
+        "height": number("m_Height", 2.0),
+        "direction": int(number("m_Direction", 1)),
+        "mass": number("m_Mass", 1.0),
+        "use_gravity": boolean("m_UseGravity", True),
+        "is_kinematic": boolean("m_IsKinematic", False),
+        "intensity": number("m_Intensity", 1.0),
+        "range": number("m_Range", 10.0),
+        "light_type": int(number("m_Type", 2)),
+        "field_of_view": number("field of view", number("m_FieldOfView", 60.0)),
+        "near_clip": number("near clip plane", number("m_NearClipPlane", 0.3)),
+        "far_clip": number("far clip plane", number("m_FarClipPlane", 1000.0)),
+    }
+
 def quat(value):
     if not isinstance(value, dict):
         return [0.0, 0.0, 0.0, 1.0]
@@ -134,8 +163,7 @@ for transform in transforms:
     for component in components:
         cdata = component["data"]
         ctype = component["type"]
-        component_rows.append({"source": component["source"], "path_id": component["path_id"],
-                               "type": ctype, "name": component["name"], "data": cdata})
+        component_rows.append(component_summary(component))
         if ctype == "MeshFilter":
             refs = pptrs(cdata.get("m_Mesh", {}))
             mesh_ref = next((x for x in refs if x["path_id"]), None)
@@ -199,7 +227,7 @@ for key, go in gameobjects.items():
         "components": sorted({c["type"] for c in components}),
         "component_records": [
             {"source": c["source"], "path_id": c["path_id"], "type": c["type"],
-             "name": c["name"], "data": c["data"]} for c in components],
+             "name": c["name"], "enabled": bool(c["data"].get("m_Enabled", True))} for c in components],
     })
 
 # Preserve all PPtrs from serialized records so later passes can resolve references
