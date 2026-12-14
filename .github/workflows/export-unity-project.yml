@@ -96,6 +96,46 @@ jobs:
           echo "Project siap di output/ExportedProject"
           du -sh "$PROJECT"
 
+      - name: Sanitize exported paths for Windows-compatible ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          root = Path("output/ExportedProject")
+          invalid = re.compile(r'[<>:"|?*\\\\\\r\\n]')
+          renamed = []
+          for base, dirs, files in os.walk(root, topdown=False):
+              for name in files + dirs:
+                  src = Path(base) / name
+                  clean = invalid.sub("_", name).rstrip(" .")
+                  if not clean:
+                      clean = "_unnamed"
+                  if clean != name:
+                      dst = src.with_name(clean)
+                      n = 1
+                      while dst.exists():
+                          dst = src.with_name(f"{clean}_{n}")
+                          n += 1
+                      src.rename(dst)
+                      renamed.append((name, dst.name))
+          # Repair OBJ material-library references after filename sanitization.
+          if renamed:
+              pairs = sorted(set(renamed), key=lambda x: len(x[0]), reverse=True)
+              for p in root.rglob("*.obj"):
+                  try:
+                      data = p.read_text(encoding="utf-8")
+                      for old, new in pairs:
+                          data = data.replace(old, new)
+                      p.write_text(data, encoding="utf-8")
+                  except (UnicodeDecodeError, OSError):
+                      pass
+          print(f"Nama file/folder dibersihkan: {len(renamed)}")
+          PY
+          echo "Ukuran proyek setelah sanitasi:"
+          du -sh output/ExportedProject
+
       - name: Upload recovered Unity project
         uses: actions/upload-artifact@v4
         with:
