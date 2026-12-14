@@ -88,6 +88,16 @@ def component_summary(record, mesh_files=None):
         "loop": boolean("Loop", False),
         "play_on_awake": boolean("m_PlayOnAwake", True),
         "spatial_blend": number("m_SpatialBlend", 0.0),
+        "alpha": number("m_Alpha", 1.0),
+        "interactable": boolean("m_Interactable", True),
+        "blocks_raycasts": boolean("m_BlocksRaycasts", True),
+        "ignore_parent_groups": boolean("m_IgnoreParentGroups", False),
+        "render_mode": int(number("m_RenderMode", 0)),
+        "plane_distance": number("m_PlaneDistance", 100.0),
+        "pixel_perfect": boolean("m_PixelPerfect", False),
+        "sorting_order": int(number("m_SortingOrder", 0)),
+        "target_display": int(number("m_TargetDisplay", 0)),
+        "apply_root_motion": boolean("m_ApplyRootMotion", False),
         "direction": int(number("m_Direction", 1)),
         "mass": number("m_Mass", 1.0),
         "use_gravity": boolean("m_UseGravity", True),
@@ -159,6 +169,17 @@ def material_summary(record, texture_files):
             "name": record["name"], "color": color, "metallic": metallic,
             "smoothness": smoothness, "main_texture": main_texture,
             "references": refs}
+
+def vec2(value, default):
+    if not isinstance(value, dict):
+        return default
+    result = []
+    for i, key in enumerate(("x", "y")):
+        try:
+            result.append(float(value.get(key, default[i])))
+        except (TypeError, ValueError):
+            result.append(default[i])
+    return result
 
 def quat(value):
     if not isinstance(value, dict):
@@ -315,6 +336,14 @@ for transform in transforms:
         "active": bool(go_data.get("m_IsActive", True)),
         "layer": int(go_data.get("m_Layer", 0) or 0),
         "transform_id": transform["path_id"],
+        "is_rect_transform": transform["type"] == "RectTransform",
+        "anchor_min": vec2(data.get("m_AnchorMin"), [0.0, 0.0]),
+        "anchor_max": vec2(data.get("m_AnchorMax"), [1.0, 1.0]),
+        "anchored_position": vec2(data.get("m_AnchoredPosition"), [0.0, 0.0]),
+        "size_delta": vec2(data.get("m_SizeDelta"), [0.0, 0.0]),
+        "pivot": vec2(data.get("m_Pivot"), [0.5, 0.5]),
+        "offset_min": vec2(data.get("m_OffsetMin"), [0.0, 0.0]),
+        "offset_max": vec2(data.get("m_OffsetMax"), [0.0, 0.0]),
         "parent_transform_id": parent["path_id"] if parent else 0,
         "position": vec(data.get("m_LocalPosition"), [0.0, 0.0, 0.0]),
         "rotation": quat(data.get("m_LocalRotation")),
@@ -337,7 +366,11 @@ for key, go in gameobjects.items():
         "name": str(data.get("m_Name") or go["name"]),
         "active": bool(data.get("m_IsActive", True)),
         "layer": int(data.get("m_Layer", 0) or 0),
-        "transform_id": 0, "parent_transform_id": 0,
+        "transform_id": 0, "is_rect_transform": False,
+        "anchor_min": [0.0, 0.0], "anchor_max": [1.0, 1.0],
+        "anchored_position": [0.0, 0.0], "size_delta": [0.0, 0.0],
+        "pivot": [0.5, 0.5], "offset_min": [0.0, 0.0], "offset_max": [0.0, 0.0],
+        "parent_transform_id": 0,
         "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0],
         "scale": [1.0, 1.0, 1.0], "mesh": None, "mesh_ref": None,
         "renderer": None, "material_refs": [], "material_records": [],
