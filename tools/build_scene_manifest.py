@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a source-aware Unity object graph and report unresolved PPtr links."""
 import json
+import hashlib
 import re
 import sys
 from collections import Counter
@@ -16,7 +17,7 @@ OUT = ROOT / "Metadata" / "scene_manifest.json"
 DIAGNOSTICS = ROOT / "Metadata" / "reference_diagnostics.json"
 
 def safe_name(value):
-    return re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", str(value or "unnamed")).strip(" ._") or "unnamed"
+    return (re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", str(value or "unnamed")).strip(" ._") or "unnamed")[:100]
 
 def pptrs(value, trail="$"):
     """Return every serialized PPtr, retaining fileID as well as pathID."""
@@ -113,6 +114,13 @@ for path in META.glob("*.json"):
     lookup[(row["source"], row["path_id"])] = row
 
 # Match exported OBJ files to their original source and Unity path ID.
+sources = {r["source"] for r in records}
+source_prefixes = {}
+for source in sources:
+    legacy = safe_name(Path(source).name)
+    tagged = legacy + "_" + hashlib.sha1(source.encode("utf-8")).hexdigest()[:8]
+    source_prefixes[tagged] = source
+    source_prefixes.setdefault(legacy, source)
 mesh_files = {}
 for path in (ROOT / "Meshes").rglob("*.obj"):
     match = re.search(r"__(-?\d+)\.obj$", path.name)
@@ -120,24 +128,32 @@ for path in (ROOT / "Meshes").rglob("*.obj"):
         continue
     path_id = int(match.group(1))
     prefix = path.name.split("__", 1)[0]
-    for source in {r["source"] for r in records}:
-        if safe_name(Path(source).name) == prefix:
-            mesh_files[(source, path_id)] = "Assets/Recovered/Meshes/" + path.relative_to(ROOT / "Meshes").as_posix()
+    source = source_prefixes.get(prefix)
+    if source:
+        mesh_files[(source, path_id)] = "Assets/Recovered/Meshes/" + path.relative_to(ROOT / "Meshes").as_posix()
 
 gameobjects = {(r["source"], r["path_id"]): r for r in records if r["type"] == "GameObject"}
+materials = {(r["source"], r["path_id"]): r for r in records if r["type"] == "Material"}
 transforms = [r for r in records if r["type"] in ("Transform", "RectTransform")]
 components_by_go = {}
 unattached_components = []
+non_scene_records = 0
+component_candidates = 0
 for record in records:
     if record["type"] in ("GameObject", "Transform", "RectTransform"):
         continue
+    if "m_GameObject" not in record["data"]:
+        non_scene_records += 1
+        continue
+    component_candidates += 1
     refs = pptrs(record["data"].get("m_GameObject", {}))
     local = next((x for x in refs if x["file_id"] == 0 and x["path_id"]), None)
-    if local:
+    if local and (record["source"], local["path_id"]) in gameobjects:
         components_by_go.setdefault((record["source"], local["path_id"]), []).append(record)
     else:
         unattached_components.append({"source": record["source"], "path_id": record["path_id"],
-                                       "type": record["type"], "gameobject_refs": refs})
+                                       "type": record["type"], "gameobject_refs": refs,
+                                       "reason": "missing_or_unresolved_gameobject_pointer"})
 
 objects = []
 represented = set()
@@ -159,6 +175,7 @@ for transform in transforms:
     mesh_ref = None
     renderer_types = []
     material_refs = []
+    material_records = []
     component_rows = []
     for component in components:
         cdata = component["data"]
@@ -182,6 +199,17 @@ for transform in transforms:
                 material_refs.append(ref)
                 if ref["file_id"] == 0 and ref["path_id"]:
                     relation_counts["material_reference_local"] += 1
+                    material = materials.get((transform["source"], ref["path_id"]))
+                    if material:
+                        material_records.append({
+                            "source": material["source"], "path_id": material["path_id"],
+                            "name": material["name"], "data": material["data"],
+                            "references": pptrs(material["data"])
+                        })
+                        relation_counts["material_metadata_resolved"] += 1
+                    else:
+                        unresolved.append({"kind": "material_metadata_missing", "source": transform["source"],
+                                           "owner_path_id": component["path_id"], "target": ref})
                 elif ref["path_id"]:
                     unresolved.append({"kind": "material_cross_file", "source": transform["source"],
                                        "owner_path_id": component["path_id"], "target": ref})
@@ -204,7 +232,7 @@ for transform in transforms:
         "scale": vec(data.get("m_LocalScale"), [1.0, 1.0, 1.0]),
         "mesh": mesh, "mesh_ref": mesh_ref,
         "renderer": renderer_types[0] if renderer_types else None,
-        "material_refs": material_refs,
+        "material_refs": material_refs, "material_records": material_records,
         "components": sorted({c["type"] for c in components}),
         "component_records": component_rows,
     })
@@ -223,11 +251,9 @@ for key, go in gameobjects.items():
         "transform_id": 0, "parent_transform_id": 0,
         "position": [0.0, 0.0, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0],
         "scale": [1.0, 1.0, 1.0], "mesh": None, "mesh_ref": None,
-        "renderer": None, "material_refs": [],
+        "renderer": None, "material_refs": [], "material_records": [],
         "components": sorted({c["type"] for c in components}),
-        "component_records": [
-            {"source": c["source"], "path_id": c["path_id"], "type": c["type"],
-             "name": c["name"], "enabled": bool(c["data"].get("m_Enabled", True))} for c in components],
+        "component_records": [component_summary(c) for c in components],
     })
 
 # Preserve all PPtrs from serialized records so later passes can resolve references
@@ -246,6 +272,7 @@ manifest = {
     "mesh_link_count": sum(bool(x["mesh"]) for x in objects),
     "local_mesh_reference_count": relation_counts["mesh_reference_local"],
     "local_material_reference_count": relation_counts["material_reference_local"],
+    "resolved_material_metadata_count": relation_counts["material_metadata_resolved"],
     "objects": objects,
     "serialized_references": all_references,
 }
@@ -254,17 +281,20 @@ diagnostics = {
     "record_count": len(records), "gameobject_count": len(gameobjects),
     "transform_count": len(transforms), "reconstructed_object_count": len(objects),
     "component_count": sum(len(v) for v in components_by_go.values()),
+    "component_candidate_count": component_candidates,
+    "non_scene_asset_record_count": non_scene_records,
     "unattached_component_count": len(unattached_components),
     "relation_counts": dict(relation_counts),
     "unresolved_reference_count": len(unresolved),
     "unresolved_references": unresolved,
     "unattached_components": unattached_components,
-    "note": "file_id=0 references are resolved within the owning serialized source. Nonzero file_id references are retained but not guessed because Unity external-file tables are not yet decoded."
+    "note": "Only records carrying m_GameObject are counted as scene-component candidates. file_id=0 references are resolved within the owning serialized source. Nonzero file_id references are retained but not guessed because Unity external-file tables are not yet decoded."
 }
 DIAGNOSTICS.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2), encoding="utf-8")
 print("SCENE MANIFEST:", len(objects), "objects;", len(transforms), "transforms;",
       len(gameobjects), "decoded GameObjects;", manifest["mesh_link_count"], "exported mesh links")
 print("REFERENCES:", len(all_references), "serialized;", dict(relation_counts),
-      "| unresolved:", len(unresolved), "| unattached components:", len(unattached_components))
+      "| unresolved:", len(unresolved), "| unattached scene components:", len(unattached_components),
+      "| non-scene asset records:", non_scene_records)
 if not objects:
     raise SystemExit("Manifest kosong: tidak ditemukan Transform/GameObject metadata.")
