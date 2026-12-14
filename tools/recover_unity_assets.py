@@ -64,10 +64,19 @@ errors = []
 seen = set()
 metadata_types = {
     "GameObject", "Transform", "RectTransform", "MeshFilter", "MeshRenderer",
-    "SkinnedMeshRenderer", "Material", "MonoBehaviour", "Animator", "Animation",
-    "AnimationClip", "Avatar", "Rigidbody", "BoxCollider", "SphereCollider",
-    "CapsuleCollider", "Terrain", "TerrainData", "Camera", "Light", "SceneAsset",
-    "PrefabInstance", "AssetBundle", "LODGroup", "WheelCollider", "ParticleSystem",
+    "SkinnedMeshRenderer", "Mesh", "Material", "MonoBehaviour", "MonoScript",
+    "Animator", "AnimatorController", "Animation", "AnimationClip", "Avatar",
+    "Rigidbody", "BoxCollider", "SphereCollider", "CapsuleCollider", "Terrain",
+    "TerrainData", "Camera", "Light", "SceneAsset", "PrefabInstance", "AssetBundle",
+    "LODGroup", "WheelCollider", "ParticleSystem", "Canvas", "CanvasRenderer",
+    "CanvasGroup", "SpriteRenderer", "VideoPlayer", "AudioSource", "AudioListener",
+    "AudioMixer", "AudioMixerController", "AudioMixerGroupController",
+    "AudioMixerSnapshotController", "EventSystem", "GraphicRaycaster",
+    "RectMask2D", "CanvasScaler", "LayoutElement", "ContentSizeFitter",
+    "HorizontalLayoutGroup", "VerticalLayoutGroup", "GridLayoutGroup",
+    "ScrollRect", "Mask", "Selectable", "Button", "Toggle", "Slider",
+    "Scrollbar", "Dropdown", "InputField", "Text", "Image", "RawImage",
+    "TextMeshProUGUI", "TextMeshPro", "TMP_Text", "EventTrigger",
 }
 raw_types = {"VideoClip", "ComputeShader", "ComputeProgram", "NavMeshData", "OcclusionCullingData"}
 
@@ -136,19 +145,56 @@ for obj in objects:
     try:
         if kind == "Texture2D":
             data = obj.read()
-            if getattr(data, "m_Width", 0):
-                data.image.save(DIRS[kind] / f"{stem}.png")
+            image = getattr(data, "image", None)
+            if getattr(data, "m_Width", 0) and image is not None:
+                image.save(DIRS[kind] / f"{stem}.png")
                 totals["files_exported"] += 1
+            else:
+                raw = obj.get_raw_data()
+                if raw:
+                    (DIRS["Raw"] / f"{stem}__texture.bin").write_bytes(raw)
+                    totals["files_exported"] += 1
+                    totals["raw_fallbacks"] += 1
         elif kind == "Sprite":
             data = obj.read()
-            data.image.save(DIRS[kind] / f"{stem}.png")
-            totals["files_exported"] += 1
+            image = getattr(data, "image", None)
+            if image is not None:
+                image.save(DIRS[kind] / f"{stem}.png")
+                totals["files_exported"] += 1
+            else:
+                raw = obj.get_raw_data()
+                if raw:
+                    (DIRS["Raw"] / f"{stem}__sprite.bin").write_bytes(raw)
+                    totals["files_exported"] += 1
+                    totals["raw_fallbacks"] += 1
         elif kind == "Mesh":
             data = obj.read()
-            mesh_text = data.export()
-            if mesh_text and mesh_text.strip():
-                (DIRS[kind] / f"{stem}.obj").write_text(mesh_text, encoding="utf-8", newline="")
-                totals["files_exported"] += 1
+            exported = False
+            try:
+                mesh_text = data.export()
+                if isinstance(mesh_text, str) and mesh_text.strip():
+                    (DIRS[kind] / f"{stem}.obj").write_text(mesh_text, encoding="utf-8", newline="")
+                    totals["files_exported"] += 1
+                    exported = True
+                elif isinstance(mesh_text, dict):
+                    dump_json(DIRS[kind] / f"{stem}.mesh.json", mesh_text)
+                    totals["files_exported"] += 1
+                    exported = True
+            except Exception as mesh_exc:
+                errors.append({"file": source_name, "path_id": int(obj.path_id),
+                               "type": kind, "name": name, "error": "mesh export: " + str(mesh_exc)})
+            mesh_data = parsed(obj)
+            if mesh_data is not None:
+                dump_json(DIRS["Metadata"] / f"{stem}.json",
+                          {"source": source_name, "path_id": int(obj.path_id),
+                           "type": kind, "name": name, "data": mesh_data})
+                totals["metadata_exported"] += 1
+            if not exported:
+                raw = obj.get_raw_data()
+                if raw:
+                    (DIRS["Raw"] / f"{stem}__mesh.bin").write_bytes(raw)
+                    totals["files_exported"] += 1
+                    totals["raw_fallbacks"] += 1
         elif kind in ("MeshRenderer", "SkinnedMeshRenderer"):
             # Renderer export can resolve a mesh plus its linked materials/textures.
             # Keep this as a fallback for streamed meshes that do not export directly.
@@ -160,9 +206,22 @@ for obj in objects:
             totals["files_exported"] += len(exported_files)
         elif kind == "AudioClip":
             data = obj.read()
-            for sample_name, sample_data in data.samples.items():
+            samples = getattr(data, "samples", {}) or {}
+            for sample_name, sample_data in samples.items():
                 (DIRS[kind] / f"{stem}__{safe(sample_name)}.wav").write_bytes(sample_data)
                 totals["files_exported"] += 1
+            if not samples:
+                raw = obj.get_raw_data()
+                if raw:
+                    (DIRS["Raw"] / f"{stem}__audio.bin").write_bytes(raw)
+                    totals["files_exported"] += 1
+                    totals["raw_fallbacks"] += 1
+            audio_meta = parsed(obj)
+            if audio_meta is not None:
+                dump_json(DIRS["Metadata"] / f"{stem}.json",
+                          {"source": source_name, "path_id": int(obj.path_id),
+                           "type": kind, "name": name, "data": audio_meta})
+                totals["metadata_exported"] += 1
         elif kind == "TextAsset":
             data = obj.read()
             raw = data.m_Script.encode("utf-8", "surrogateescape")
@@ -184,10 +243,19 @@ for obj in objects:
         elif kind in metadata_types:
             data = parsed(obj)
             if data is not None:
+                if kind == "GameObject" and isinstance(data, dict):
+                    name = safe(data.get("m_Name") or name)
                 dump_json(DIRS["Metadata"] / f"{stem}.json",
                           {"source": source_name, "path_id": int(obj.path_id),
                            "type": kind, "name": name, "data": data})
                 totals["metadata_exported"] += 1
+            elif kind in {"GameObject", "MonoScript", "MonoBehaviour", "Canvas",
+                          "CanvasRenderer", "RectTransform", "Transform"}:
+                raw = obj.get_raw_data()
+                if raw:
+                    (DIRS["Raw"] / f"{stem}__{safe(kind)}.bin").write_bytes(raw)
+                    totals["files_exported"] += 1
+                    totals["raw_fallbacks"] += 1
         elif kind in raw_types:
             raw = obj.get_raw_data()
             if raw:
@@ -215,10 +283,17 @@ with (ASSETS / "Metadata" / "object_inventory.csv").open("w", newline="", encodi
 # reconnect GameObjects, transforms, renderers, meshes and materials later.
 meta_dir = DIRS["Metadata"]
 manifest_types = {"GameObject", "Transform", "RectTransform", "MeshFilter",
-                  "MeshRenderer", "SkinnedMeshRenderer", "Material", "MonoBehaviour",
-                  "Animator", "Animation", "Rigidbody", "BoxCollider", "SphereCollider",
-                  "CapsuleCollider", "Terrain", "TerrainData", "Camera", "Light",
-                  "LODGroup", "WheelCollider", "ParticleSystem"}
+                  "MeshRenderer", "SkinnedMeshRenderer", "Mesh", "Material", "MonoBehaviour",
+                  "MonoScript", "Canvas", "CanvasRenderer", "CanvasGroup", "SpriteRenderer",
+                  "Animator", "AnimatorController", "Animation", "Rigidbody", "BoxCollider",
+                  "SphereCollider", "CapsuleCollider", "Terrain", "TerrainData", "Camera",
+                  "Light", "LODGroup", "WheelCollider", "ParticleSystem", "AudioSource",
+                  "AudioListener", "VideoPlayer", "CanvasScaler", "GraphicRaycaster",
+                  "RectMask2D", "LayoutElement", "ContentSizeFitter", "HorizontalLayoutGroup",
+                  "VerticalLayoutGroup", "GridLayoutGroup", "ScrollRect", "Mask", "Selectable",
+                  "Button", "Toggle", "Slider", "Scrollbar", "Dropdown", "InputField",
+                  "Text", "Image", "RawImage", "TextMeshProUGUI", "TextMeshPro", "TMP_Text",
+                  "EventSystem", "EventTrigger"}
 manifest_objects = []
 by_key = {}
 for meta_path in meta_dir.glob("*.json"):
@@ -276,6 +351,73 @@ summary = {
     "note": "This manifest is the input for an Editor-side reconstruction pass; it is not an original Unity scene."
 }
 dump_json(meta_dir / "reconstruction_summary.json", summary)
+
+# Resolve MonoBehaviour script pointers into readable class/namespace/assembly names.
+script_catalog = []
+script_lookup = {}
+for row in manifest_objects:
+    if row["type"] != "MonoScript":
+        continue
+    data = row.get("data", {}) if isinstance(row.get("data"), dict) else {}
+    script = {
+        "source": row["source"], "path_id": row["path_id"],
+        "name": row.get("name", ""),
+        "class_name": data.get("m_ClassName", ""),
+        "namespace": data.get("m_Namespace", ""),
+        "assembly": data.get("m_AssemblyName", ""),
+    }
+    script_catalog.append(script)
+    script_lookup[(script["source"], int(script["path_id"]))] = script
+dump_json(meta_dir / "script_catalog.json", {
+    "count": len(script_catalog), "scripts": script_catalog,
+    "note": "This is recovered MonoScript metadata, not original C# source code."
+})
+
+# Build a UI-focused index from Canvas/RectTransform and script-bearing components.
+def first_pptr(value):
+    if isinstance(value, dict):
+        if "m_PathID" in value:
+            try: return int(value.get("m_PathID", 0) or 0)
+            except Exception: return 0
+        for child in value.values():
+            found = first_pptr(child)
+            if found: return found
+    elif isinstance(value, list):
+        for child in value:
+            found = first_pptr(child)
+            if found: return found
+    return 0
+
+ui_components = []
+for row in manifest_objects:
+    typ = row["type"]
+    if typ not in {"Canvas", "CanvasRenderer", "CanvasGroup", "RectTransform",
+                   "MonoBehaviour", "GraphicRaycaster", "CanvasScaler", "ScrollRect",
+                   "Button", "Toggle", "Slider", "Scrollbar", "Dropdown", "InputField",
+                   "Text", "Image", "RawImage", "TextMeshProUGUI", "TextMeshPro",
+                   "TMP_Text", "EventSystem"}:
+        continue
+    data = row.get("data", {}) if isinstance(row.get("data"), dict) else {}
+    script_id = first_pptr(data.get("m_Script", {}))
+    script = script_lookup.get((row["source"], script_id), {})
+    ui_components.append({
+        "source": row["source"], "path_id": row["path_id"], "type": typ,
+        "gameobject_path_id": first_pptr(data.get("m_GameObject", {})),
+        "script": script.get("class_name") or script.get("name") or "",
+        "namespace": script.get("namespace", ""),
+        "assembly": script.get("assembly", ""),
+        "name": row.get("name", ""),
+        "data": data if typ in {"RectTransform", "Canvas", "MonoBehaviour"} else {}
+    })
+dump_json(meta_dir / "ui_hierarchy.json", {
+    "component_count": len(ui_components),
+    "canvas_count": sum(1 for x in ui_components if x["type"] == "Canvas"),
+    "rect_transform_count": sum(1 for x in ui_components if x["type"] == "RectTransform"),
+    "scripted_component_count": sum(1 for x in ui_components if x["type"] == "MonoBehaviour"),
+    "components": ui_components,
+    "note": "UI component index derived from recovered serialized objects; exact visual layout may need Unity Editor validation."
+})
+print("SCRIPT CATALOG:", len(script_catalog), "| UI COMPONENTS:", len(ui_components), flush=True)
 print("REKONSTRUKSI MANIFEST:", json.dumps(summary, ensure_ascii=False), flush=True)
 
 version = next(iter(unity_versions), "2021.3.0f1")
