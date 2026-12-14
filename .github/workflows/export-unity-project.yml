@@ -49,6 +49,16 @@ jobs:
           test -d "$PROJECT/Assets/Recovered"
           REPORT="$PROJECT/Assets/Recovered/Metadata/recovery_report.json"
           test -s "$REPORT"
+          MANIFEST="$PROJECT/Assets/Recovered/Metadata/scene_manifest.json"
+          test -s "$MANIFEST"
+          python - <<'PY'
+          import json
+          p = "output/ExportedProject/Assets/Recovered/Metadata/scene_manifest.json"
+          d = json.load(open(p, encoding="utf-8"))
+          print("Scene manifest:", d.get("object_count"), "GameObjects")
+          if d.get("object_count", 0) < 1:
+              raise SystemExit("Validasi gagal: scene manifest kosong.")
+          PY
           python - <<'PY'
           import json
           p = "output/ExportedProject/Assets/Recovered/Metadata/recovery_report.json"
