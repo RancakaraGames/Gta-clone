@@ -2,13 +2,6 @@ name: Recover Unity project assets from APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/export-unity-project.yml'
-      - 'tools/recover_unity_assets.py'
-      - 'tools/build_scene_manifest.py'
-      - 'tools/RecoveredSceneBuilder.cs'
 
 permissions:
   contents: read
