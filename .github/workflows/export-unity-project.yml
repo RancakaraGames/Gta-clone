@@ -58,18 +58,18 @@ jobs:
         run: |
           set -euo pipefail
           echo "Memeriksa struktur APK..."
-          find input -type f \\( -name 'globalgamemanagers' -o -name 'data.unity3d' -o -name 'globalgamemanagers.assets' -o -name '*.assets' -o -name '*.bundle' \\) -printf '%p %s bytes\\n' | head -200 || true
+          find input -type f \( -name 'globalgamemanagers' -o -name 'data.unity3d' -o -name 'globalgamemanagers.assets' -o -name '*.assets' -o -name '*.bundle' \) -printf '%p %s bytes\n' | head -200 || true
 
-          DATA_DIR="$(find input -type f -name 'globalgamemanagers' -printf '%h\\n' -quit)"
+          DATA_DIR="$(find input -type f -name 'globalgamemanagers' -printf '%h\n' -quit)"
           if [ -z "$DATA_DIR" ]; then
-            DATA_DIR="$(find input -type f -name 'data.unity3d' -printf '%h\\n' -quit)"
+            DATA_DIR="$(find input -type f -name 'data.unity3d' -printf '%h\n' -quit)"
           fi
           if [ -z "$DATA_DIR" ]; then
             echo "Folder Unity Data tidak ditemukan; mencoba folder hasil ekstraksi APK."
             DATA_DIR="$GITHUB_WORKSPACE/input"
           fi
           echo "Folder yang akan dimuat AssetRipper: $DATA_DIR"
-          find "$DATA_DIR" -maxdepth 2 -type f -printf '%f\\n' | head -100 || true
+          find "$DATA_DIR" -maxdepth 2 -type f -printf '%f\n' | head -100 || true
 
           APP="/tmp/assetripper/AssetRipper.GUI.Free"
           PORT=8765
