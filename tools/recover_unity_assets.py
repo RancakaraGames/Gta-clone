@@ -100,21 +100,21 @@ source_by_object = {id(obj): source_for(obj) for obj in objects}
 counts_by_source = Counter(source_by_object.values())
 versions_by_source = {}
 for obj in objects:
-source_name = source_by_object[id(obj)]
-version = getattr(getattr(obj, "assets_file", None), "unity_version", "") or ""
-if version:
-    versions_by_source[source_name] = version
-    unity_versions[version] += 1
+    source_name = source_by_object[id(obj)]
+    version = getattr(getattr(obj, "assets_file", None), "unity_version", "") or ""
+    if version:
+        versions_by_source[source_name] = version
+        unity_versions[version] += 1
 
 for source in files:
-relative = source.relative_to(SRC).as_posix()
-file_rows.append({
-    "file": relative,
-    "bytes": source.stat().st_size,
-    "objects": counts_by_source.get(relative, 0),
-    "unity_version": versions_by_source.get(relative, ""),
-})
-print(f"FILE UNITY: {relative} | {counts_by_source.get(relative, 0)} objek", flush=True)
+    relative = source.relative_to(SRC).as_posix()
+    file_rows.append({
+        "file": relative,
+        "bytes": source.stat().st_size,
+        "objects": counts_by_source.get(relative, 0),
+        "unity_version": versions_by_source.get(relative, ""),
+    })
+    print(f"FILE UNITY: {relative} | {counts_by_source.get(relative, 0)} objek", flush=True)
 
 totals["files_read"] = len(files)
 totals["objects_seen"] = len(objects)
