@@ -69,7 +69,6 @@ seen = set()
 def record_raw_fallback(kind):
     totals["raw_fallbacks"] += 1
     raw_fallback_counts_by_type[kind] += 1
-    raw_fallback_counts_by_type[kind] += 1
 metadata_types = {
     "GameObject", "Transform", "RectTransform", "MeshFilter", "MeshRenderer",
     "SkinnedMeshRenderer", "Mesh", "Material", "MonoBehaviour", "MonoScript",
