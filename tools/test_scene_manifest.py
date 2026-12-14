@@ -9,6 +9,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 BUILDER = REPO / "tools" / "build_scene_manifest.py"
+SUMMARIZER = REPO / "tools" / "summarize_recovery.py"
 
 def pptr(path_id, file_id=0):
     return {"m_FileID": file_id, "m_PathID": path_id}
@@ -92,4 +93,17 @@ with tempfile.TemporaryDirectory() as tmp:
     audio = next(x for x in car["component_records"] if x["type"] == "AudioSource")
     assert audio["volume"] == 0.5 and audio["pitch"] == 1.2 and audio["spatial_blend"] == 0.8
 
-print("PASS: scene objects, components, mesh, material, texture, and asset-only records.")
+    (recovered / "Metadata" / "recovery_report.json").write_text(json.dumps({
+        "totals": {"objects_seen": 10, "files_exported": 2},
+        "type_counts": {"GameObject": 2, "Mesh": 1},
+        "error_counts_by_type": {}, "raw_fallback_counts_by_type": {}
+    }), encoding="utf-8")
+    diagnostics_dir = Path(tmp) / "Diagnostics"
+    subprocess.run([sys.executable, str(SUMMARIZER), str(project), str(diagnostics_dir)],
+                   capture_output=True, text=True, check=True)
+    summary = json.loads((diagnostics_dir / "recovery_summary.json").read_text(encoding="utf-8"))
+    assert summary["scene_manifest"]["mesh_link_count"] == 1
+    assert summary["reference_diagnostics"]["component_count"] == 6
+    assert summary["asset_inventory"]["Meshes"]["files"] == 1
+
+print("PASS: scene graph, components, mesh/material/texture links, and compact diagnostics.")
