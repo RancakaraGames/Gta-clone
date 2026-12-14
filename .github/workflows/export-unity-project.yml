@@ -42,7 +42,7 @@ jobs:
 
       - name: Build scene reconstruction manifest
         run: |
-          python tools/build_scene_manifest.py
+          python tools/build_scene_manifest.py output/ExportedProject
 
       - name: Validate recovered project and package
         shell: bash
@@ -73,15 +73,15 @@ jobs:
           if d.get("totals", {}).get("files_exported", 0) < 1:
               raise SystemExit("Validasi gagal: tidak ada aset yang berhasil diekspor.")
           PY
-          cd output
-          zip -qr ../Unity-Project-Export.zip ExportedProject
-          test -s ../Unity-Project-Export.zip
-          ls -lh ../Unity-Project-Export.zip
+          echo "Project siap di output/ExportedProject"
+          du -sh "$PROJECT"
 
       - name: Upload recovered Unity project
         uses: actions/upload-artifact@v4
         with:
           name: Unity-Project-Export
-          path: Unity-Project-Export.zip
+          path: output/ExportedProject/
+          if-no-files-found: error
+          retention-days: 7
           if-no-files-found: error
           retention-days: 7
