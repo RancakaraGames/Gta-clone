@@ -18,7 +18,7 @@ jobs:
 
       - name: Validate recovery scripts before downloading APK
         run: |
-          python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/analyze_apk_ads.py tools/test_scene_manifest.py tools/summarize_recovery.py
+          python -m py_compile tools/recover_unity_assets.py tools/build_scene_manifest.py tools/analyze_apk_ads.py tools/test_scene_manifest.py tools/summarize_recovery.py tools/recover_il2cpp.py
           python tools/test_scene_manifest.py
 
       - name: Download APK from Git LFS only after script validation
@@ -40,6 +40,25 @@ jobs:
           unzip -q "$APK" -d input
           echo "APK valid dan berhasil diekstrak."
           find input -type f \( -name 'data.unity3d' -o -name '*.bundle' -o -name '*.assets' -o -name 'globalgamemanagers' \) -printf '%p %s bytes\n' | head -100
+
+      - name: Install .NET runtime for IL2CPP metadata recovery
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Download official Il2CppDumper
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/il2cppdumper
+          curl -fsSL -o /tmp/Il2CppDumper.zip https://github.com/Perfare/Il2CppDumper/releases/download/v6.7.46/Il2CppDumper-net6-v6.7.46.zip
+          unzip -q /tmp/Il2CppDumper.zip -d /tmp/il2cppdumper
+          DUMPER_DLL="$(find /tmp/il2cppdumper -type f -iname 'Il2CppDumper.dll' -print -quit)"
+          test -n "$DUMPER_DLL" || { echo "Il2CppDumper.dll tidak ditemukan."; exit 1; }
+          echo "IL2CPP_DUMPER_DLL=$DUMPER_DLL" >> "$GITHUB_ENV"
+
+      - name: Recover IL2CPP type and method metadata
+        run: python tools/recover_il2cpp.py input "$IL2CPP_DUMPER_DLL" output/ExportedProject/Assets/Recovered/IL2CPP
 
       - name: Install UnityPy
         run: |
