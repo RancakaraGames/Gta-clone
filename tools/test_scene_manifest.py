@@ -88,7 +88,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "m_Interactable": 1, "m_BlocksRaycasts": 1, "m_IgnoreParentGroups": 0
     })
 
-    source_tag = Path(source).name + "_" + hashlib.sha1(source.encode("utf-8")).hexdigest()[:8]
+    source_tag = Path(source).name
     (meshes / f"{source_tag}__CarMesh__101.obj").write_text("# synthetic mesh\\n", encoding="utf-8")
     (meshes / f"{source_tag}__JsonOnlyMesh__102.mesh.json").write_text(json.dumps({"vertices": []}), encoding="utf-8")
     raw_dir = recovered / "Raw"
