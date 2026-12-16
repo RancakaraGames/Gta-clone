@@ -310,9 +310,11 @@ for transform in transforms:
             refs = pptrs(cdata.get("m_Mesh", {}))
             mesh_ref = next((x for x in refs if x["path_id"]), None)
             if mesh_ref and mesh_ref["file_id"] == 0:
-                mesh = mesh_files.get((transform["source"], mesh_ref["path_id"]))
+                resolved_mesh = mesh_files.get((transform["source"], mesh_ref["path_id"]))
+                if resolved_mesh:
+                    mesh = resolved_mesh
                 relation_counts["mesh_reference_local"] += 1
-                if not mesh:
+                if not resolved_mesh:
                     if (transform["source"], mesh_ref["path_id"]) in mesh_json_files:
                         missing_kind = "mesh_json_export_not_importable_obj"
                     elif (transform["source"], mesh_ref["path_id"]) in raw_mesh_files:
