@@ -51,6 +51,8 @@ with tempfile.TemporaryDirectory() as tmp:
         "m_Radius": 0.5, "m_Height": 2.0, "m_SlopeLimit": 60.0,
         "m_StepOffset": 0.4, "m_SkinWidth": 0.08
     })
+    write_record(meta, source, 24, "MeshFilterJsonOnly", "JsonOnlyFilter", {"m_GameObject": pptr(1), "m_Mesh": pptr(102)})
+    write_record(meta, source, 25, "MeshFilterRawOnly", "RawOnlyFilter", {"m_GameObject": pptr(1), "m_Mesh": pptr(103)})
     write_record(meta, source, 8, "AudioSource", "EngineAudio", {
         "m_GameObject": pptr(1), "m_Enabled": 1, "m_Volume": 0.5,
         "m_Pitch": 1.2, "Loop": 1, "m_PlayOnAwake": 0, "m_SpatialBlend": 0.8
@@ -88,6 +90,10 @@ with tempfile.TemporaryDirectory() as tmp:
 
     source_tag = Path(source).name + "_" + hashlib.sha1(source.encode("utf-8")).hexdigest()[:8]
     (meshes / f"{source_tag}__CarMesh__101.obj").write_text("# synthetic mesh\\n", encoding="utf-8")
+    (meshes / f"{source_tag}__JsonOnlyMesh__102.mesh.json").write_text(json.dumps({"vertices": []}), encoding="utf-8")
+    raw_dir = recovered / "Raw"
+    raw_dir.mkdir(parents=True)
+    (raw_dir / f"{source_tag}__RawOnlyMesh__103__mesh.bin").write_bytes(b"raw-mesh")
     (textures / f"{source_tag}__CarPaintTexture__301.png").write_bytes(b"synthetic")
 
     subprocess.run([sys.executable, str(BUILDER), str(project)], capture_output=True, text=True, check=True)
@@ -98,14 +104,19 @@ with tempfile.TemporaryDirectory() as tmp:
     assert manifest["mesh_link_count"] == 1, manifest["mesh_link_count"]
     assert manifest["local_material_reference_count"] == 1, manifest["local_material_reference_count"]
     assert manifest["resolved_material_metadata_count"] == 1, manifest["resolved_material_metadata_count"]
-    assert diagnostics["component_count"] == 8, diagnostics["component_count"]
+    assert diagnostics["component_count"] == 10, diagnostics["component_count"]
+    assert diagnostics["mesh_export_inventory"]["mesh_json_files"] == 1
+    assert diagnostics["mesh_export_inventory"]["raw_mesh_fallback_files"] == 1
+    assert diagnostics["mesh_export_inventory"]["local_mesh_references_json_only"] == 1
+    assert diagnostics["mesh_export_inventory"]["local_mesh_references_raw_only"] == 1
+    assert diagnostics["mesh_export_inventory"]["local_mesh_references_without_export"] == 0
     assert diagnostics["unattached_component_count"] == 0, diagnostics["unattached_component_count"]
     assert diagnostics["non_scene_asset_record_count"] == 4, diagnostics["non_scene_asset_record_count"]
     car = next(x for x in manifest["objects"] if x["name"] == "Car")
     assert car["material_records"][0]["color"] == [0.2, 0.4, 0.8, 1.0]
     assert car["material_records"][0]["metallic"] == 0.7
     assert car["material_records"][0]["main_texture"].endswith(source_tag + "__CarPaintTexture__301.png")
-    assert len(car["component_records"]) == 6
+    assert len(car["component_records"]) == 8
     hud = next(x for x in manifest["objects"] if x["name"] == "HUD")
     assert hud["is_rect_transform"] is True
     assert hud["anchor_min"] == [0.1, 0.2] and hud["anchor_max"] == [0.9, 0.8]
@@ -139,7 +150,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert summary["il2cpp_recovery"]["status"] == "success"
     assert summary["il2cpp_recovery"]["dummy_dll_count"] == 2
     assert summary["scene_manifest"]["mesh_link_count"] == 1
-    assert summary["reference_diagnostics"]["component_count"] == 8
+    assert summary["reference_diagnostics"]["component_count"] == 10
     assert summary["asset_inventory"]["Meshes"]["files"] == 1
 
 with tempfile.TemporaryDirectory() as empty_tmp:
