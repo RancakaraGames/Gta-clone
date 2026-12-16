@@ -165,4 +165,55 @@ with tempfile.TemporaryDirectory() as empty_tmp:
     assert il2cpp_report["status"] == "missing_inputs"
     assert il2cpp_report["binary_candidates"] == 0 and il2cpp_report["metadata_candidates"] == 0
 
-print("PASS: scene graph, components, materials, diagnostics, and IL2CPP missing-input handling.")
+
+with tempfile.TemporaryDirectory() as valid_tmp:
+    root = Path(valid_tmp)
+    apk_input = root / "apk"
+    arm64_dir = apk_input / "lib" / "arm64-v8a"
+    metadata_dir = apk_input / "assets" / "bin" / "Data" / "Managed" / "Metadata"
+    arm64_dir.mkdir(parents=True)
+    metadata_dir.mkdir(parents=True)
+    # Minimal ELF64/AArch64 header sufficient to test signature and architecture parsing.
+    elf = bytearray(64)
+    elf[:4] = bytes.fromhex("7f454c46")
+    elf[4] = 2
+    elf[5] = 1
+    elf[18:20] = (183).to_bytes(2, "little")
+    (arm64_dir / "libil2cpp.so").write_bytes(elf)
+    # IL2CPP metadata magic followed by a synthetic version number.
+    (metadata_dir / "global-metadata.dat").write_bytes(bytes.fromhex("af1bb1fa") + (29).to_bytes(4, "little") + b"synthetic")
+    dumper = root / "Il2CppDumper.dll"
+    dumper.write_bytes(b"synthetic test placeholder")
+    fake_bin = root / "fake-bin"
+    fake_bin.mkdir()
+    fake_dotnet = fake_bin / "dotnet"
+    fake_dotnet.write_text(
+        "#!/usr/bin/env python3\\n"
+        "import pathlib, sys\\n"
+        "if len(sys.argv) == 2 and sys.argv[1] == '--version':\\n"
+        " print('6.0.999-test'); raise SystemExit(0)\\n"
+        "out = pathlib.Path(sys.argv[4]); out.mkdir(parents=True, exist_ok=True)\\n"
+        "(out / 'dump.cs').write_text('// synthetic dump')\\n"
+        "print('synthetic dumper success')\\n",
+        encoding="utf-8"
+    )
+    fake_dotnet.chmod(0o755)
+    il2cpp_output = root / "output"
+    import os
+    env = os.environ.copy()
+    env["PATH"] = str(fake_bin) + os.pathsep + env.get("PATH", "")
+    subprocess.run(
+        [sys.executable, str(IL2CPP_RUNNER), str(apk_input), str(dumper), str(il2cpp_output)],
+        capture_output=True, text=True, check=True, env=env
+    )
+    report = json.loads((il2cpp_output / "il2cpp_recovery_report.json").read_text(encoding="utf-8"))
+    assert report["status"] == "success", report
+    assert report["binary_info"]["is_elf"] is True, report["binary_info"]
+    assert report["binary_info"]["elf_architecture"] == "AArch64", report["binary_info"]
+    assert report["metadata_info"]["has_il2cpp_metadata_magic"] is True, report["metadata_info"]
+    assert report["metadata_info"]["metadata_version"] == 29, report["metadata_info"]
+    assert report["dotnet_version"] == "6.0.999-test", report["dotnet_version"]
+    assert report["dummy_dll_count"] == 0
+    assert "dump.cs" in report["output_files"]
+
+print("PASS: scene graph, materials, diagnostics, IL2CPP missing-input handling, ELF/metadata parsing, and mocked Dumper execution.")
