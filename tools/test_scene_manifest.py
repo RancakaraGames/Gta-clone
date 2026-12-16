@@ -51,8 +51,8 @@ with tempfile.TemporaryDirectory() as tmp:
         "m_Radius": 0.5, "m_Height": 2.0, "m_SlopeLimit": 60.0,
         "m_StepOffset": 0.4, "m_SkinWidth": 0.08
     })
-    write_record(meta, source, 24, "MeshFilterJsonOnly", "JsonOnlyFilter", {"m_GameObject": pptr(1), "m_Mesh": pptr(102)})
-    write_record(meta, source, 25, "MeshFilterRawOnly", "RawOnlyFilter", {"m_GameObject": pptr(1), "m_Mesh": pptr(103)})
+    write_record(meta, source, 24, "MeshFilter", "JsonOnlyFilter", {"m_GameObject": pptr(1), "m_Mesh": pptr(102)})
+    write_record(meta, source, 25, "MeshFilter", "RawOnlyFilter", {"m_GameObject": pptr(1), "m_Mesh": pptr(103)})
     write_record(meta, source, 8, "AudioSource", "EngineAudio", {
         "m_GameObject": pptr(1), "m_Enabled": 1, "m_Volume": 0.5,
         "m_Pitch": 1.2, "Loop": 1, "m_PlayOnAwake": 0, "m_SpatialBlend": 0.8
