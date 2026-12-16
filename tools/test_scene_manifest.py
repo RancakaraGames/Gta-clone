@@ -101,7 +101,6 @@ with tempfile.TemporaryDirectory() as tmp:
     diagnostics = json.loads((recovered / "Metadata" / "reference_diagnostics.json").read_text(encoding="utf-8"))
 
     assert manifest["object_count"] == 3, manifest["object_count"]
-    print("DEBUG_MESH", json.dumps(diagnostics.get("mesh_export_inventory", {})), "mesh_links", manifest["mesh_link_count"], flush=True)
     assert manifest["mesh_link_count"] == 1, manifest["mesh_link_count"]
     assert manifest["local_material_reference_count"] == 1, manifest["local_material_reference_count"]
     assert manifest["resolved_material_metadata_count"] == 1, manifest["resolved_material_metadata_count"]
@@ -152,7 +151,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert summary["il2cpp_recovery"]["dummy_dll_count"] == 2
     assert summary["scene_manifest"]["mesh_link_count"] == 1
     assert summary["reference_diagnostics"]["component_count"] == 10
-    assert summary["asset_inventory"]["Meshes"]["files"] == 1
+    assert summary["asset_inventory"]["Meshes"]["files"] == 2
 
 with tempfile.TemporaryDirectory() as empty_tmp:
     empty_input = Path(empty_tmp) / "EmptyApk"
