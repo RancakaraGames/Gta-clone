@@ -229,15 +229,33 @@ for path in (ROOT / "Textures").rglob("*.png"):
         texture_files[(source, int(match.group(1)))] = "Assets/Recovered/Textures/" + path.relative_to(ROOT / "Textures").as_posix()
 
 mesh_files = {}
-for path in (ROOT / "Meshes").rglob("*.obj"):
+mesh_json_files = {}
+raw_mesh_files = {}
+for path in (ROOT / "Meshes").rglob("*"):
+    if not path.is_file():
+        continue
     match = re.search(r"__(-?\d+)\.obj$", path.name)
+    kind = "obj"
+    if not match:
+        match = re.search(r"__(-?\d+)\.mesh\.json$", path.name)
+        kind = "mesh_json"
     if not match:
         continue
     path_id = int(match.group(1))
     prefix = path.name.split("__", 1)[0]
     source = source_prefixes.get(prefix)
     if source:
-        mesh_files[(source, path_id)] = "Assets/Recovered/Meshes/" + path.relative_to(ROOT / "Meshes").as_posix()
+        target = mesh_files if kind == "obj" else mesh_json_files
+        target[(source, path_id)] = "Assets/Recovered/Meshes/" + path.relative_to(ROOT / "Meshes").as_posix()
+
+for path in (ROOT / "Raw").rglob("*__mesh.bin"):
+    match = re.search(r"__(-?\d+)__mesh\.bin$", path.name)
+    if not match:
+        continue
+    prefix = path.name.split("__", 1)[0]
+    source = source_prefixes.get(prefix)
+    if source:
+        raw_mesh_files[(source, int(match.group(1)))] = "Assets/Recovered/Raw/" + path.relative_to(ROOT / "Raw").as_posix()
 
 gameobjects = {(r["source"], r["path_id"]): r for r in records if r["type"] == "GameObject"}
 materials = {(r["source"], r["path_id"]): r for r in records if r["type"] == "Material"}
@@ -295,9 +313,16 @@ for transform in transforms:
                 mesh = mesh_files.get((transform["source"], mesh_ref["path_id"]))
                 relation_counts["mesh_reference_local"] += 1
                 if not mesh:
-                    unresolved.append({"kind": "mesh_asset_not_exported", "source": transform["source"],
+                    if (transform["source"], mesh_ref["path_id"]) in mesh_json_files:
+                        missing_kind = "mesh_json_export_not_importable_obj"
+                    elif (transform["source"], mesh_ref["path_id"]) in raw_mesh_files:
+                        missing_kind = "mesh_raw_fallback_only"
+                    else:
+                        missing_kind = "mesh_asset_not_exported"
+                    unresolved.append({"kind": missing_kind, "source": transform["source"],
                                        "owner_path_id": component["path_id"], "owner_type": ctype,
-                                       "target": mesh_ref})
+                                       "target": mesh_ref,
+                                       "alternate_export": mesh_json_files.get((transform["source"], mesh_ref["path_id"])) or raw_mesh_files.get((transform["source"], mesh_ref["path_id"]))})
             elif mesh_ref:
                 unresolved.append({"kind": "mesh_cross_file", "source": transform["source"],
                                    "owner_path_id": component["path_id"], "owner_type": ctype,
@@ -407,6 +432,14 @@ diagnostics = {
     "non_scene_asset_record_count": non_scene_records,
     "unattached_component_count": len(unattached_components),
     "relation_counts": dict(relation_counts),
+    "mesh_export_inventory": {
+        "obj_files": len(mesh_files),
+        "mesh_json_files": len(mesh_json_files),
+        "raw_mesh_fallback_files": len(raw_mesh_files),
+        "local_mesh_references_json_only": sum(1 for x in unresolved if x.get("kind") == "mesh_json_export_not_importable_obj"),
+        "local_mesh_references_raw_only": sum(1 for x in unresolved if x.get("kind") == "mesh_raw_fallback_only"),
+        "local_mesh_references_without_export": sum(1 for x in unresolved if x.get("kind") == "mesh_asset_not_exported"),
+    },
     "unresolved_reference_count": len(unresolved),
     "unresolved_references": unresolved,
     "unattached_components": unattached_components,
