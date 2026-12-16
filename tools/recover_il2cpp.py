@@ -29,7 +29,7 @@ def file_info(path, kind):
         head = stream.read(64)
     info["first_16_bytes_hex"] = head[:16].hex()
     if kind == "elf":
-        info["is_elf"] = head.startswith(b"\\x7fELF")
+        info["is_elf"] = head.startswith(bytes.fromhex("7f454c46"))
         if info["is_elf"] and len(head) >= 20:
             elf_class = head[4]
             endian = "<" if head[5] == 1 else ">" if head[5] == 2 else None
